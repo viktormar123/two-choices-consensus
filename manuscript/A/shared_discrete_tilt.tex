@@ -1,0 +1,300 @@
+\section{One discrete rare-path estimate for every fixed sample count}
+\label{dt:section}
+
+The next lemma concerns a single comparison process that can both gain
+and lose holders. It supplies the rare-path probability used in the
+quadratic and higher-sample arguments. The population concentration
+estimate and the witness construction remain separate steps. A fixed
+neighborhood of coefficients is allowed, which is needed for the
+uniform quadratic bound.
+
+\begin{aplemma}[Uniform discrete path estimate]\label{dt:lemma}
+Fix an integer \(q\ge2\). In this lemma write
+\(\ell=\log n\), \(N=n^{q-1}\), and \(a_n=N/\ell^{q-1}\).
+Fix \(T>0\), continuous functions
+\(d:[0,T]\to(0,\infty)\) and \(p:[0,T]\to[0,\infty)\), and a solution
+\[
+ x'=x^q e^p-dx e^{-p},\qquad x(0)=x_0.
+\]
+Suppose the path lies strictly inside a fixed band \((\alpha,\beta)\)
+with \(0<\alpha<\beta\), and \(x(T)>R>x_0\). Define
+\begin{equation}\label{dt:action}
+ \begin{split}
+ \mathcal H_d(y,p)&=y^q(e^p-1)+dy(e^{-p}-1),\\
+ I&=\int_0^T\{p(u)x'(u)-\mathcal H_{d(u)}(x(u),p(u))\}\,du.
+ \end{split}
+\end{equation}
+If \(I<1\), then for every fixed \(I<\rho<1\) there exist
+\(\delta>0\) and \(n_0\) with the following property. Put
+\(H=\lceil Ta_n\rceil\) and \(J=\lceil R\ell\rceil\).
+For every \(n\ge n_0\), every integer \(j_0\), and every deterministic
+schedule \((d_t)_{t<H}\) satisfying
+\begin{equation}\label{dt:neighborhood}
+ |j_0/\ell-x_0|\le\delta,\qquad
+ \max_{t<H}|d_t/\ell^{q-1}-d(t/a_n)|\le\delta,
+\end{equation}
+the chain absorbed at \(0,J\), with independent-binomial interior row
+\begin{equation}\label{dt:kernel}
+ K_t(j)=\min\!\left\{J,
+   \operatorname{Bin}(n-j,j^q/n^q)
+   +\operatorname{Bin}(j,1-d_t/N+j^q/n^q)\right\},
+\end{equation}
+is legal and has probability at least \(n^{-\rho}\) of hitting \(J\)
+by \(H\) from \(j_0\). The same \(\delta,n_0\) work for all the
+starts and schedules in \eqref{dt:neighborhood}.
+\end{aplemma}
+
+\begin{proof}
+Fix \(I<\rho_1<\rho\) and put \(\Delta=\rho_1-I>0\). With
+\(g_1(p)=pe^p-e^p+1\) and \(g_2(p)=1-(p+1)e^{-p}\), the action
+integrand is
+\[
+ \phi(u,y,D)=y^q g_1(p(u))+Dy\,g_2(p(u)),\qquad
+ I=\int_0^T\phi(u,x(u),d(u))\,du,
+\]
+because \(px'-\mathcal H_d(x,p)=\phi\) along the ODE. For \(p\ge0\),
+\(0\le g_1(p)=\int_0^p se^s\,ds\le pe^p\) and \(0\le g_2(p)<1\).
+
+\paragraph{Explicit constants.}
+Extend \(d,p\) constantly past \(T\). Put \(h=1/a_n\) and
+\(u_t=th\), so \(Hh\in[T,T+h]\). Let \(\bar p=\max p\),
+\(\bar d=\max d\), \(\underline d=\min d\), and let \(\omega\) be a
+common modulus of continuity of \(p\) and \(d\) on \([0,T+1]\). Since
+\(x\) is continuous and lies strictly inside the band on \([0,T]\),
+\[
+ m_0=\min\Bigl\{\min_{[0,T]}(x-\alpha),\ \min_{[0,T]}(\beta-x),\
+ x(T)-R\Bigr\}>0 .
+\]
+Throughout, \(\delta\le\min\{1,\underline d/2,(R-x_0)/2,m_0/4\}\).
+For \(y\in[\alpha,\beta]\), \(0\le D\le\bar d+1\) and
+\(0\le\pi\le\bar p\), write \(F_D(y,\pi)=y^qe^\pi-Dye^{-\pi}\) and
+\[
+ \begin{gathered}
+ V=\beta^q+(\bar d+1)\beta,\qquad
+ B_F=\beta^qe^{\bar p}+(\bar d+1)\beta,\qquad
+ L_F=q\beta^{q-1}e^{\bar p}+\bar d+1,\\
+ B_\phi=\bar p\beta^qe^{\bar p}+(\bar d+1)\beta,\qquad
+ L_\phi=q\beta^{q-1}\bar pe^{\bar p}+\bar d+1,\qquad
+ \Gamma=e^{L_F(T+1)}.
+ \end{gathered}
+\]
+Then \(|F|\le B_F\), \(|\partial_yF|\le L_F\),
+\(|\partial_DF|\le\beta\), \(0\le\partial_\pi F\le B_F\);
+also \(0\le\phi\le B_\phi\), \(|\partial_y\phi|\le L_\phi\),
+\(0\le\partial_D\phi\le\beta\) and
+\(0\le\partial_\pi\phi=\pi\cdot(y^qe^\pi+Dye^{-\pi})\le\bar pB_F\).
+Define the three vanishing errors
+\[
+ \begin{aligned}
+ \varepsilon_n&=2e^{2\bar p}(T+1)\left(\beta^{q+1}\frac{\ell}{n}
+   +V^2\frac{\ell^q}{N}\right),\\
+ r_n&=\varepsilon_n+(T+1)\bigl[(B_F+\beta)\,\omega(h)+L_FB_Fh\bigr],\\
+ s_n&=(1+\bar p)\varepsilon_n
+   +(T+1)\bigl[(\bar pB_F+\beta)\,\omega(h)+L_\phi B_Fh\bigr]+B_\phi h.
+ \end{aligned}
+\]
+They depend only on \(q,T,\alpha,\beta,d,p\) and \(n\), not on the
+start or schedule; this is the uniformity in the statement.
+
+\paragraph{Exact rows and change of measure.}
+Take \(n\) so large that
+\begin{equation}\label{dt:legal}
+ (\beta\ell)^q\le\tfrac12\underline d\,n\ell^{q-1},\qquad
+ (\bar d+1)\ell^{q-1}\le\tfrac12N,\qquad
+ (\beta\ell/n)^qe^{\bar p}\le\tfrac12 .
+\end{equation}
+Since \(\delta\le\underline d/2\), every permitted schedule has
+\(\tfrac12\underline d\ell^{q-1}\le d_t\le(\bar d+1)\ell^{q-1}\).
+For \(j\le\beta\ell\), the row parameters \(\pi_1=j^q/n^q\) and
+\(\pi_2=d_t/N-\pi_1\) therefore lie in \([0,\frac12]\), which proves
+row legality in the band and below \(J\). Since \(\delta<m_0\) and
+\(\delta\le(R-x_0)/2\), also \(0<j_0<J<\beta\ell<n\) once
+\(\ell\ge2/(R-x_0)\).
+
+Let \(P\) be the law of the raw chain \(X\) before the \(J\)-cap,
+frozen after \(\sigma=\inf\{t:X_t/\ell\notin(\alpha,\beta)\}\).
+Retain the full entering row, including its overshoot. Identical draws
+couple the raw and capped chains until the first target hit or band
+exit. Every raw target hit therefore forces a capped target hit.
+
+At an active old count \(j\), gains and losses are independent
+binomials, with exact increment log moment generating function
+\begin{equation}\label{dt:normalizer}
+ \begin{split}
+ \Lambda_t(j,p)={}&(n-j)\log[1+(j^q/n^q)(e^p-1)]\\
+ &+j\log[1+(d_t/N-j^q/n^q)(e^{-p}-1)].
+ \end{split}
+\end{equation}
+Put \(\lambda=j^q/N\), \(\mu=d_tj/N\),
+\(c_j=j^{q+1}/n^q\), and \(v=\lambda+\mu\), so that
+\((n-j)\pi_1=\lambda-c_j\) and \(j\pi_2=\mu-c_j\). With
+\(z_1=\pi_1(e^p-1)\) and \(z_2=\pi_2(e^{-p}-1)\), exact algebra gives
+\[
+ \begin{aligned}
+ \Lambda_t-\lambda(e^p-1)-\mu(e^{-p}-1)
+ &=(n-j)[\log(1+z_1)-z_1]+j[\log(1+z_2)-z_2]\\
+ &\quad-c_j(e^p+e^{-p}-2),\\
+ \partial_p\Lambda_t-\lambda e^p+\mu e^{-p}
+ &=-(\lambda-c_j)e^p\frac{z_1}{1+z_1}
+   +(\mu-c_j)e^{-p}\frac{z_2}{1+z_2}-c_j(e^p-e^{-p}).
+ \end{aligned}
+\]
+For \(0\le p\le\bar p\), \eqref{dt:legal} gives
+\(|z_1|\le\pi_1e^{\bar p}\le\frac12\) and
+\(|z_2|\le\pi_2\le\frac12\). Use
+\(|\log(1+z)-z|\le z^2\) and \(|1+z|^{-1}\le2\) for
+\(|z|\le\frac12\), together with
+\((n-j)\pi_1^2\le\lambda^2/n\) and \(j\pi_2^2\le\mu^2/j\le\mu^2\).
+Since \(\lambda^2/n+\mu^2\le v^2\), this proves
+\begin{equation}\label{dt:rows}
+ \begin{aligned}
+ |\Lambda_t-\lambda(e^p-1)-\mu(e^{-p}-1)|&\le 2e^{2\bar p}(c_j+v^2),\\
+ |\partial_p\Lambda_t-\lambda e^p+\mu e^{-p}|&\le 2e^{2\bar p}(c_j+v^2),\\
+ 0\le\partial_p^2\Lambda_t
+ =\sum_{i=1,2}\frac{k_i\pi_i(1-\pi_i)e^{\pm p}}{(1+z_i)^2}
+ &\le 4e^{\bar p}v,
+ \end{aligned}
+\end{equation}
+with \(k_1=n-j\), \(k_2=j\) and signs \(+,-\). In the band,
+\(c_j\le\beta^{q+1}\ell^{q+1}/n^q\) and, writing
+\(D_t=d_t/\ell^{q-1}\le\bar d+1\),
+\(\lambda=\ell h(j/\ell)^q\), \(\mu=\ell hD_t(j/\ell)\) and
+\(v\le V\ell h\). Since \(H\le(T+1)a_n\),
+\begin{equation}\label{dt:rowerror}
+ \sum_{t<H,\,t<\sigma}2e^{2\bar p}(c_{X_t}+v_t^2)
+ \le\ell\varepsilon_n
+ =O(\ell^2/n+\ell^{q+1}/N).
+\end{equation}
+
+Tilt each active row by
+\(e^{p_t\Delta X_t-\Lambda_t(X_t,p_t)}\), where
+\(p_t=p(u_t)\), and call the resulting stopped law \(Q\).
+Under \(Q\) the active increment has conditional mean
+\(\partial_p\Lambda_t(X_t,p_t)\) and conditional variance
+\(\partial_p^2\Lambda_t(X_t,p_t)\).
+The identical supports give the exact likelihood
+\begin{equation}\label{dt:likelihood}
+ \log\frac{dP}{dQ}
+ =-\sum_{t<H,\,t<\sigma}p_t\Delta X_t
+   +\sum_{t<H,\,t<\sigma}\Lambda_t(X_t,p_t).
+\end{equation}
+No row is conditioned on remaining in the band.
+
+\paragraph{One concentration event for the path and its cost.}
+Under \(Q\), define the stopped martingale differences
+\(\xi_t=\mathbf1_{\{t<\sigma\}}
+(\Delta X_t-\EE_Q[\Delta X_t\mid\Fil_t])\), and put
+\[
+ M_k=\ell^{-1}\sum_{t<k}\xi_t,\qquad
+ W=\ell^{-1}\sum_{t<H}p_t\xi_t.
+\]
+By \eqref{dt:rows}, each active conditional variance is at most
+\(4e^{\bar p}V\ell h\), so
+\(\EE_Q[M_H^2]+\EE_Q[W^2]\le4e^{\bar p}V(T+1)(1+\bar p^2)/\ell\).
+Doob's maximal inequality and Chebyshev therefore give, for \(\eta>0\),
+\[
+ G=\{\max_{k\le H}|M_k|\le\eta,\ |W|\le\eta\},
+ \qquad Q(G^c)\le\frac{4e^{\bar p}V(T+1)(1+\bar p^2)}{\ell\eta^2}.
+\]
+
+For \(t<\sigma\wedge H\) write \(y_t=X_t/\ell\) and
+\(e_t=y_t-x(u_t)\). The expressions for \(\lambda,\mu\) and
+\eqref{dt:rows} give
+\[
+ y_{t+1}-y_t=hF_{D_t}(y_t,p_t)+\ell^{-1}\vartheta_t+\ell^{-1}\xi_t,
+ \qquad|\vartheta_t|\le2e^{2\bar p}(c_{X_t}+v_t^2).
+\]
+Extend \(x\) past \(T\) by its ODE. If \(B_Fh\le m_0/4\), then \(x\)
+stays in the band on \([0,T+h]\), so for every \(t<H\)
+\[
+ x(u_{t+1})-x(u_t)=hF_{d(u_t)}(x(u_t),p_t)+\tau_t,\qquad
+ |\tau_t|\le h\bigl[(B_F+\beta)\,\omega(h)+L_FB_Fh\bigr].
+\]
+Also
+\(|F_{D_t}(y_t,p_t)-F_{d(u_t)}(x(u_t),p_t)|\le\beta\delta+L_F|e_t|\).
+Summing these one-step identities, the step into time \(k\) uses only
+\(y_{k-1}\), which is in the band. Hence for every \(k\le H\wedge\sigma\),
+including the entering row,
+\[
+ |e_k|\le A+hL_F\sum_{t<k}|e_t|,\qquad
+ A=\delta\bigl(1+\beta(T+1)\bigr)+\max_{k\le H}|M_k|+r_n,
+\]
+using \(|e_0|\le\delta\), \(\sum_{t<H}h\le T+1\) and
+\eqref{dt:rowerror}. Induction gives \(|e_k|\le A(1+hL_F)^k\le\Gamma A\):
+\begin{equation}\label{dt:gronwall}
+ \max_{k\le H\wedge\sigma}|X_k/\ell-x(k/a_n)|
+ \le\Gamma\Bigl(\delta\bigl(1+\beta(T+1)\bigr)
+       +\max_{k\le H}|M_k|+r_n\Bigr).
+\end{equation}
+On \(G\) the right side is at most
+\(e_n=\Gamma[\delta(1+\beta(T+1))+\eta+r_n]\). Suppose
+\(e_n\le m_0/2\). For \(k\le H\), \(x(u_k)\) is at distance at
+least \(3m_0/4\) from the band edges, so every \(y_k\) with
+\(k\le H\wedge\sigma\) lies inside the band, and \(\sigma>H\). Moreover
+\[
+ y_H\ge x(Hh)-\tfrac{m_0}2\ge x(T)-B_Fh-\tfrac{m_0}2\ge R+\tfrac{m_0}4,
+\]
+so \(X_H\ge J\) once \(\ell\ge4/m_0\).
+
+On \(G\), therefore, all \(t<H\) are active. Substituting
+\(\Delta X_t=\partial_p\Lambda_t+\xi_t\) into \eqref{dt:likelihood},
+\[
+ \ell^{-1}\log\frac{dP}{dQ}
+ =-W+\ell^{-1}\sum_{t<H}\bigl[\Lambda_t-p_t\partial_p\Lambda_t\bigr](X_t,p_t).
+\]
+The leading terms satisfy the exact identity
+\(\lambda(e^p-1)+\mu(e^{-p}-1)-p(\lambda e^p-\mu e^{-p})
+=-\ell h\,\phi(u_t,y_t,D_t)\), and \eqref{dt:rows} bounds the rest by
+\((1+\bar p)2e^{2\bar p}(c_{X_t}+v_t^2)\). Thus
+\[
+ \Bigl\lvert\ell^{-1}\log\frac{dP}{dQ}
+   +h\sum_{t<H}\phi(u_t,y_t,D_t)\Bigr\rvert
+ \le\eta+(1+\bar p)\varepsilon_n.
+\]
+For the Riemann sum, split \(\int_0^{Hh}\) into the rounds and bound
+\(\int_T^{Hh}\phi\le B_\phi h\). On each round,
+\(|\phi(u_t,y_t,D_t)-\phi(u_t,x(u_t),d(u_t))|\le L_\phi|e_t|+\beta\delta\)
+and, for \(u\in[u_t,u_{t+1}]\),
+\(|\phi(u_t,x(u_t),d(u_t))-\phi(u,x(u),d(u))|
+\le(\bar pB_F+\beta)\,\omega(h)+L_\phi B_Fh\).
+Consequently, on \(G\),
+\begin{equation}\label{dt:costcontrol}
+ \left\lvert\ell^{-1}\log(dP/dQ)+I\right\rvert
+ \le\eta+(T+1)(\beta\delta+L_\phi e_n)+s_n .
+\end{equation}
+No derivative of \(p\) or \(d\) is used.
+
+\paragraph{Choice of tolerances.}
+Take \(\eta=\delta\), and choose \(\delta>0\) satisfying the standing
+restriction above and
+\[
+ \Gamma\delta\bigl(2+\beta(T+1)\bigr)\le\frac{m_0}4,\qquad
+ \delta\Bigl[1+(T+1)\Bigl(\beta+L_\phi\Gamma\bigl(2+\beta(T+1)\bigr)\Bigr)\Bigr]
+ \le\frac\Delta2 .
+\]
+Then choose \(n_0\) so that for \(n\ge n_0\): \eqref{dt:legal} holds;
+\(B_Fh\le m_0/4\); \(\ell\ge\max\{4/m_0,2/(R-x_0)\}\);
+\(\Gamma r_n\le m_0/4\);
+\(s_n+(T+1)L_\phi\Gamma r_n\le\Delta/2\);
+\(8e^{\bar p}V(T+1)(1+\bar p^2)\le\ell\delta^2\); and
+\(n^{\rho-\rho_1}\ge2\). These conditions involve only the fixed data,
+\(\rho\) and \(\delta\), so \(n_0\) is uniform over all permitted
+starts and schedules. They give \(e_n\le m_0/2\), \(Q(G)\ge\frac12\),
+a raw target hit by \(H\) on \(G\), and a right side of
+\eqref{dt:costcontrol} at most \(\Delta\). Thus
+\(dP/dQ\ge n^{-\rho_1}\) on \(G\), and
+\[
+ \Pr_{j_0}(\text{capped hit by }H)
+ \ge P(G)=\EE_Q\Bigl[\frac{dP}{dQ}\mathbf1_G\Bigr]
+ \ge\tfrac12 n^{-\rho_1}\ge n^{-\rho}.
+\]
+If \(p\) and \(d\) are Lipschitz, \(\omega(h)=O(1/a_n)\), and all three
+errors are \(O(\ell/n+\ell^q/N+1/a_n)\).
+\end{proof}
+
+All tolerances in this lemma precede \(n\). Sequential convergence
+of the normalized schedule and start is sufficient because it
+eventually enters the fixed neighborhood. A conditional application
+is also valid when the observed history fixes a permitted deterministic
+schedule and start. The lemma does not allow a schedule adapted to
+future scalar randomness.

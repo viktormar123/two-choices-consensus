@@ -1,0 +1,468 @@
+\section{Completion from an observed large group}
+\label{fin:section}
+\label{sec:finish}
+Reset time at the observed entry state and let $T$ be its remaining
+consensus time. Bounds are uniform over histories satisfying the entry
+conditions. Write
+\[
+ J_t=\max_iN_i(t),\qquad D_t=\frac1n\sum_iN_i(t)^q,
+ \qquad M=J_0,\qquad \theta=\log(3/2).
+\]
+The elementary bounds
+\begin{equation}
+ \frac{J_t^q}{n}\le D_t\le J_t^{q-1}
+ \label{fin:normrange}
+\end{equation}
+hold at every state. We turn a large maximum into a large norm, then
+eliminate labels that were small at entry, without specifying a winner.
+
+\subsection{A maximum-to-norm gate}
+Define
+\begin{equation}
+ \begin{split}
+ G(q)&=\frac{24\,2^q}{1-2^{-b}}+2,\qquad
+ H_M=\left\lceil\frac{G(q)N}{M^b}\right\rceil,\\
+ \varepsilon_g(M)&=\min\left\{1,
+          \frac{2e^{-M/6}}{1-e^{-M/6}}\right\},\qquad
+ \sigma=\inf\{t:D_t\ge J_t^b/2\}.
+ \end{split}
+ \label{fin:gateparameters}
+\end{equation}
+\begin{approposition}[A bounded observed gate]
+\label{fin:gate}
+For every entry state with maximum $M\ge1$, there are a stopping time
+$\rho\le H_M$ and an event $S\in\mathcal F_\rho$ such that
+\[
+ \PP(S^c\mid\mathcal F_0)\le\varepsilon_g(M).
+\]
+On $S$,
+\begin{equation}
+ \rho=\sigma,\qquad D_\rho\ge J_\rho^b/2,
+ \qquad J_t\ge M/2\quad(0\le t\le\rho).
+ \label{fin:gatesuccess}
+\end{equation}
+If $D_0\ge M^b/2$, take $\rho=0$ and $S$ certain.
+For $M\ge5$, one may replace $\varepsilon_g(M)$ by $4e^{-M/6}$.
+\end{approposition}
+\begin{proof}
+At an old state outside the gate, select a largest label of size
+$j=J_t$ using a deterministic tie rule. Its increment $I-E$ has
+independent incoming and departing binomials with means
+\begin{equation}
+ a=(1-j/n)j^q/N,
+ \qquad e=jD_t/N-j^{q+1}/n^q.
+ \label{fin:selectedmeans}
+\end{equation}
+Put $x=j/n$ and $r=D_t/j^b$. By~\eqref{fin:normrange},
+$x\le r<1/2$, so $j<n/2$, $a\ge j^q/(2N)$, and
+\[
+ \frac ea=\frac{r-x}{1-x}\le r<\frac12.
+\]
+The ratio is nonnegative; its displayed upper bound follows from
+$r\le1$. The exact binomial generating functions and
+$\log(1+u)\le u$ imply
+\[
+ \E[e^{-\theta(I-E)}\mid\mathcal F_t]
+ \le\exp(-a/3+e/2)
+ \le\exp(-a/12)
+ \le\exp[-j^q/(24N)].
+\]
+Since the new maximum is at least this label's new count and the
+exponential is decreasing,
+\begin{equation}
+ \E[e^{-\theta(J_{t+1}-J_t)}\mid\mathcal F_t]
+       \le\exp[-J_t^q/(24N)]
+       \quad\text{when }t<\sigma.
+ \label{fin:maxmgf}
+\end{equation}
+Reselecting a largest label makes this bound valid each round.
+
+Start a stage at an observed maximum $x$ outside the gate and set
+\[
+ h_x=\left\lceil\frac{24\,2^qN}{x^b}\right\rceil,
+ \qquad v_x=\frac{x^q}{24\,2^qN}.
+\]
+Stop at the first full row entering the gate, $J\ge2x$, or $J<x/2$,
+or at the deadline $h_x$. A lower exit is failure even when it coincides
+with a norm crossing. At the deadline an upper or norm crossing without
+a lower exit counts as progress; only absence of such progress is a
+timeout. Let $s_*$ be this relative stopping time. Before it, $J\ge x/2$
+and the norm gate is false. Hence~\eqref{fin:maxmgf} makes
+\begin{equation}
+ \exp\{-\theta(J_{s\wedge s_*}-x)+v_x(s\wedge s_*)\}
+ \label{fin:stagesm}
+\end{equation}
+a nonnegative supermartingale started at one, frozen only after the
+complete entering row.
+
+On a lower exit its value is at least $e^{\theta x/2}$. On a timeout,
+$J_{h_x}<2x$ and $v_xh_x\ge x$, so its value is at least
+$e^{(1-\theta)x}$. Bounded stopping, followed by Markov's inequality,
+and $1/3\le\theta<1/2$ give
+\begin{equation}
+ \PP(\text{stage failure}\mid\text{stage entry})
+ \le e^{-\theta x/2}+e^{-(1-\theta)x}\le2e^{-x/6}.
+ \label{fin:stagefailure}
+\end{equation}
+After an upper crossing outside the gate, restart at the actual
+overshot maximum. The stage starts satisfy $x_r\ge2^rM$ and $x_r<n/2$,
+so there are at most $1+\log_2(n/M)\le2n/M$ stages. Even on
+histories ending with failure, their scheduled durations satisfy
+\begin{align}
+ \sum_r h_{x_r}
+ &\le \frac{24\,2^q}{1-2^{-b}}\frac{N}{M^b}
+           +\frac{2n}{M}
+ \le G(q)\frac{N}{M^b}.                 \label{fin:gatebudget}
+\end{align}
+Here $n/M\le(n/M)^b=N/M^b$. Restarts terminate because $J\ge n/2$
+implies the gate by~\eqref{fin:normrange}. Conditioning at observed
+stage entries gives
+\[
+ \PP(\text{some stage fails}\mid\mathcal F_0)
+ \le2\sum_{r\ge0}e^{-2^rM/6}
+ \le\frac{2e^{-M/6}}{1-e^{-M/6}}.
+\]
+Take $\rho$ to be the first success or failure and $S$ the observed
+success event. Then $\rho\le H_M$; on $S$ it equals the first gate
+time and every completed row has $J_t\ge M/2$. For $M\ge5$,
+$e^{-M/6}\le1/2$ gives the simpler error bound.
+\end{proof}
+
+\subsection{Entropy restart scales}
+For an integer $2\le K\le n$, define
+\begin{equation}
+ B_K=\left\lceil144nK^{q-2}\log K\right\rceil,
+ \qquad B_n=\lceil144N\ell\rceil.
+ \label{fin:entropyblocks}
+\end{equation}
+The reduced-label entropy bound, Lemma~\ref{ne:entropy}, supplies for
+any observed state with at most $K$ labels
+\begin{equation}
+ \begin{split}
+ \E[T\mid\mathcal F_0]&\le72nK^{q-2}\log K,\\
+ \PP(T>jB_K\mid\mathcal F_0)&\le2^{-j}\quad(j=0,1,\ldots),\\
+ \E[T^r\mid\mathcal F_0]&\le C_r B_K^r\quad(r>0).
+ \end{split}
+ \label{fin:entropyinput}
+\end{equation}
+Constants $C_r$ depend only on $r$ and may be enlarged. For one label
+$T=0$. Taking $K=n$ gives expectation $72N\ell$ and the $B_n$ moment
+bound, the coarse costs of an observed exceptional-state restart.
+
+\subsection{Eliminating weak labels after a norm gate}
+Suppose now that the observed entry state satisfies
+\begin{equation}
+ 32\le M\le n,\qquad D_0\ge M^b/2.
+ \label{fin:normentry}
+\end{equation}
+Define
+\begin{equation}
+ \begin{split}
+ m&=\lfloor M/16\rfloor,\qquad B=\lfloor M/4\rfloor,\qquad
+ K=\lfloor16n/M\rfloor,\qquad \delta=\frac{M^b}{16N},\\
+ \gamma_q&=\frac{2^{-1/q}-8^{-1/q}}2>0,\\
+ \eta_q(M)&=\min\{1,
+     \exp[-\gamma_q(nM^b)^{1/q}]+n e^{-\theta M/8}\}.
+ \end{split}
+ \label{fin:weakparameters}
+\end{equation}
+Freeze the set $\mathcal W$ of entry-present labels whose entry counts
+are at most $m$. All other labels start with more than $M/16$ holders,
+so at most $K$ of them exist. Notice $16\le K\le n/2$ and
+$0<\delta\le1/16$.
+
+\begin{approposition}[Conditional norm-gate finisher]
+\label{fin:normfinisher}
+For each integer $h\ge0$ there is an event $G_h\in\mathcal F_h$ on
+which every label in $\mathcal W$ is absent, and
+\begin{equation}
+ \PP(G_h^c\mid\mathcal F_0)
+       \le\eta_q(M)+n e^{-\delta h}.
+ \label{fin:weakgone}
+\end{equation}
+For all integers $h,j\ge0$ and every fixed $r>0$,
+\begin{align}
+ \PP(T>h+jB_K\mid\mathcal F_0)
+ &\le\eta_q(M)+n e^{-\delta h}+2^{-j},
+                                  \label{fin:normtail}\\
+ \E[T\mid\mathcal F_0]
+ &\le h+72nK^{q-2}\log K
+       +72N\ell\{\eta_q(M)+n e^{-\delta h}\},
+                                  \label{fin:normmean}\\
+ \E[T^r\mid\mathcal F_0]
+ &\le C_r\{h^r+B_K^r+B_n^r[\eta_q(M)+n e^{-\delta h}]\}.
+                                  \label{fin:normmoment}
+\end{align}
+Probability bounds may always be capped at one.
+\end{approposition}
+\begin{proof}
+Let
+\[
+ \sigma_- =\inf\{t:D_t<M^b/8\}.
+\]
+Apply the norm-persistence bound of Lemma~\ref{ne:norm} to
+$\|N(t)\|_q=(nD_t)^{1/q}$. Its exponential parameter $1/2$ gives
+\begin{equation}
+ \PP(\sigma_-<\infty\mid\mathcal F_0)
+ \le\exp\left\{-\frac12
+       [(nM^b/2)^{1/q}-(nM^b/8)^{1/q}]\right\}
+ =e^{-\gamma_q(nM^b)^{1/q}}.
+ \label{fin:normescape}
+\end{equation}
+Pay this probability without conditioning on future norm survival.
+
+For an old count $z$, write $z'=z+I-E$ with independent incoming
+and departing binomials of means
+\[
+ a=\frac{z^q}{N}-\frac{z^{q+1}}{n^q},\qquad
+ e=\frac{Dz}{N}-\frac{z^{q+1}}{n^q}.
+\]
+The departure parameter $D/N-z^q/n^q$ is in $[0,1]$, and the
+full-row generating function gives
+\begin{equation}
+ \log\E[e^{\theta(z'-z)}\mid\mathcal F_t]
+ \le\frac a2-\frac e3
+ =\frac{z^q}{2N}-\frac{Dz}{3N}-\frac{z^{q+1}}{6n^q}.
+ \label{fin:weakmgf}
+\end{equation}
+Before $\sigma_-$, for $z<B$ the assumption $q\ge3$ implies
+\begin{equation}
+ z^b\le\frac{M^b}{4^b}\le\frac{M^b}{16}\le\frac D2.
+ \label{fin:weakrange}
+\end{equation}
+Thus~\eqref{fin:weakmgf} is at most $-Dz/(12N)$. For
+$i\in\mathcal W$, set $\tau_i=\inf\{t:N_i(t)\ge B\}$.
+Stop $e^{\theta N_i(t)}$ at $\tau_i\wedge\sigma_-$ and a bounded
+horizon. It is a nonnegative supermartingale, including the full
+entering row. Letting the horizon increase gives
+\begin{equation}
+ \begin{split}
+ \PP(\tau_i<\infty,\ \tau_i\le\sigma_-\mid\mathcal F_0)
+ &\le e^{-\theta(B-N_i(0))}
+ \le e^{-\theta M/8}.
+ \end{split}
+ \label{fin:labelescape}
+\end{equation}
+Indeed $B-m\ge3M/16-1\ge M/8$ for $M\ge32$.
+A simultaneous cap and norm crossing is included by the non-strict
+inequality in~\eqref{fin:labelescape}; large jumps are not truncated.
+
+Let $\tau=\sigma_-\wedge\min_{i\in\mathcal W}\tau_i$, using infinity
+for an empty minimum. A union bound over at most $n$ weak labels and
+\eqref{fin:normescape} give
+\begin{equation}
+ \PP(\tau<\infty\mid\mathcal F_0)\le\eta_q(M).
+ \label{fin:badstop}
+\end{equation}
+On an old history before $\tau$, the exact mean and
+\eqref{fin:weakrange} also give
+\[
+ \E[z'\mid\mathcal F_t]
+   =z+\frac{z(z^b-D)}{N}\le(1-\delta)z.
+\]
+Let $W_t=\sum_{i\in\mathcal W}N_i(t)$ be the actual weak-label mass
+and kill it at the observed boundary:
+$Y_t=W_t\mathbf1_{\{\tau>t\}}$.
+Killing on a crossing row can only decrease the nonnegative mass. Summing
+the exact mean bounds, without conditioning on future safety, yields
+\begin{equation}
+ \E[Y_{t+1}\mid\mathcal F_t]\le(1-\delta)Y_t,
+ \qquad \E[Y_h\mid\mathcal F_0]
+          \le n(1-\delta)^h\le n e^{-\delta h}.
+ \label{fin:killedmass}
+\end{equation}
+Take $G_h=\{\tau>h,\ W_h=0\}$. Its complement is contained in
+$\{\tau\le h\}\cup\{Y_h\ge1\}$, so
+\eqref{fin:badstop} and Markov's inequality prove
+\eqref{fin:weakgone}. This is an event observed at time $h$.
+
+At time $h$, apply~\eqref{fin:entropyinput} to the actual state:
+on $G_h$ at most $K$ labels remain, since extinct labels cannot
+reappear; on $G_h^c$ use the all-state bound. This gives
+\eqref{fin:normtail} and~\eqref{fin:normmean}. For moments, use
+\[
+ (u+v)^r\le\max\{1,2^{r-1}\}(u^r+v^r)
+ \qquad(u,v\ge0).
+\]
+The conditional residual moments are at most $C_rB_K^r$ on $G_h$
+and $C_rB_n^r$ otherwise, proving~\eqref{fin:normmoment}.
+Earlier consensus has zero residual time.
+\end{proof}
+
+\subsection{The quantitative scales at a norm gate}
+For the required uniform asymptotic bounds, fix $R>0$ and choose
+\begin{equation}
+ h_R=\left\lceil\frac{16(R+1)N\ell}{M^b}\right\rceil.
+ \label{fin:horizon}
+\end{equation}
+Then
+\begin{equation}
+ n e^{-\delta h_R}\le n^{-R},\qquad
+ B_K\le\frac{144\,16^{q-2}N\ell}{M^{q-2}}+1.
+ \label{fin:scales}
+\end{equation}
+For fixed $q\ge3$, $c>0$, and $p>1$, both terms in $\eta_q(M)$ are
+smaller than every fixed inverse power of $n$, uniformly for
+$M\ge c\ell^p$. Moreover,
+\begin{equation}
+ \frac{h_R}{a_n}
+     =O_{q,R}\left(\frac{\ell^q}{M^b}\right)+o(1),
+ \qquad
+ \frac{B_K}{a_n}
+     =O_q\left(\frac{\ell^q}{M^{q-2}}\right)+o(1).
+ \label{fin:scaledblocks}
+\end{equation}
+If $p>q/(q-2)$, both ratios vanish. In
+\eqref{fin:normmoment} take $h=h_1$. Since
+$B_n/a_n=O(\ell^q)$, its exceptional contribution is bounded by
+\[
+ O_r\bigl([\eta_q(M)+n^{-1}]\ell^{qr}\bigr)=o(1).
+\]
+Consequently, for every fixed $r>0$,
+\begin{equation}
+ \sup_{\substack{\text{observed entries satisfying }\eqref{fin:normentry}\\
+                  M\ge c\ell^p}}
+ \E[(T/a_n)^r\mid\mathcal F_0]\longrightarrow0,
+ \qquad p>\frac{q}{q-2}.
+ \label{fin:polymoment}
+\end{equation}
+In particular $p=4$ is valid for every fixed $q\ge3$.
+
+For polynomial confidence on the coarse time scale, assume
+$M\ge c\ell^4$, take $h=h_{R+2}$, and put
+$j_R=\lceil(R+2)\ell/\log2\rceil$.
+Equation~\eqref{fin:normtail} gives, eventually,
+\begin{equation}
+ \PP(T>h+j_RB_K\mid\mathcal F_0)
+       \le3n^{-R-2}\le n^{-R}.
+ \label{fin:normpoly}
+\end{equation}
+The horizon is at most a constant depending only on $q,c,R$ times
+$a_n$: the entropy blocks cost
+\[
+ j_RB_K=O_{q,R}\left(\frac{N\ell^2}{M^{q-2}}+\ell\right),
+\]
+and $4(q-2)\ge q+1$ for $q\ge3$. The extinction horizon uses
+$4b\ge q$. The ceiling cost $O_R(\ell+1)$ is $o(a_n)$.
+The separate moment proof pays actual exceptional-state moments
+rather than inferring them from this tail bound.
+
+\subsection{Completion from the maximum alone}
+For an observed maximum $M\ge64$, retain $H_M$ and
+$\varepsilon_g(M)$ from~\eqref{fin:gateparameters} and define
+\begin{equation}
+ \begin{split}
+ \overline K&=\lfloor32n/M\rfloor,\qquad
+ \overline\delta=\frac{(M/2)^b}{16N},\\
+ \overline\eta&=\min\{1,
+     e^{-\gamma_q[n(M/2)^b]^{1/q}}+n e^{-\theta M/16}\},\\
+ \overline B&=\left\lceil144n\overline K^{q-2}
+                                     \log\overline K\right\rceil.
+ \end{split}
+ \label{fin:envelopes}
+\end{equation}
+Here $32\le\overline K\le n/2$.
+\begin{aptheorem}[Finite completion bounds from an observed maximum]
+\label{fin:finite}
+For every actual entry state with maximum $M\ge64$, all integers
+$h,j\ge0$, and every $r>0$,
+\begin{align}
+ \PP(T>H_M+h+j\overline B\mid\mathcal F_0)
+ &\le\varepsilon_g(M)+\overline\eta
+                 +n e^{-\overline\delta h}+2^{-j},
+                                      \label{fin:finitetail}\\
+ \E[T\mid\mathcal F_0]
+ &\le H_M+h+72n\overline K^{q-2}\log\overline K\notag\\
+ &\quad+72N\ell\{\varepsilon_g(M)+\overline\eta
+                                +n e^{-\overline\delta h}\},
+                                      \label{fin:finitemean}\\
+ \E[T^r\mid\mathcal F_0]
+ &\le C_r\{H_M^r+h^r+\overline B^r\notag\\
+ &\qquad+B_n^r[\varepsilon_g(M)+\overline\eta
+                                  +n e^{-\overline\delta h}]\}.
+                                      \label{fin:finitemoment}
+\end{align}
+No initial norm condition or gap between the largest groups is required.
+\end{aptheorem}
+\begin{proof}
+Proposition~\ref{fin:gate} gives $\rho\le H_M$ and an observed
+success event $S\in\mathcal F_\rho$. On $S$, the norm-gate entry has
+maximum $J=J_\rho\ge M/2\ge32$. The parameters of
+Proposition~\ref{fin:normfinisher} at that actual state satisfy
+\[
+ \lfloor16n/J\rfloor\le\overline K,\qquad
+ \frac{J^b}{16N}\ge\overline\delta,\qquad
+ \eta_q(J)\le\overline\eta.
+\]
+Since $x^{q-2}\log x$ increases for $x\ge2$, its entropy block is
+at most $\overline B$. Conditional on the complete observed history at
+$\rho$, apply~\eqref{fin:normtail}--\eqref{fin:normmoment} with these
+envelopes. The finisher splits again at the observed relative deadline
+$h$, at the actual state at absolute time $\rho+h$.
+
+On $S^c$, restart the all-state entropy bound at the actual state at
+$\rho$, with first and $r$th residual moments bounded by
+$72N\ell$ and $C_rB_n^r$.
+Since $\rho\le H_M$, the threshold $H_M+h+j\overline B$ dominates the
+one based on $\rho$; paying $\PP(S^c)\le\varepsilon_g(M)$ proves
+\eqref{fin:finitetail}. Integrating the conditional means gives
+\eqref{fin:finitemean}, and the preceding power inequality gives
+\eqref{fin:finitemoment}. Both restarts use observed events, never
+future norm survival.
+\end{proof}
+
+\begin{apcorollary}[A polylogarithmic maximum suffices for coarse completion]
+\label{fin:maximum}
+Fix $q\ge3$ and $c,R>0$. There is a finite $C(q,c,R)$ such that,
+uniformly over all observed states with $M\ge c\ell^4$, for all
+sufficiently large $n$,
+\begin{equation}
+ \PP(T>C(q,c,R)a_n\mid\mathcal F_0)\le n^{-R}.
+ \label{fin:maximumtail}
+\end{equation}
+For each fixed $r>0$, also
+\begin{equation}
+ \sup_{\text{observed states with }M\ge c\ell^4}
+       \E[(T/a_n)^r\mid\mathcal F_0]\longrightarrow0.
+ \label{fin:maximummoment}
+\end{equation}
+\end{apcorollary}
+\begin{proof}
+The entry condition implies $M\ge64$ eventually. In
+Theorem~\ref{fin:finite}, choose
+\[
+ h=\left\lceil\frac{16(R+4)N\ell}{(M/2)^b}\right\rceil,
+ \qquad j=\left\lceil\frac{(R+3)\ell}{\log2}\right\rceil.
+\]
+The gate error and $\overline\eta$ are superpolynomially small,
+while $n e^{-\overline\delta h}\le n^{-R-3}$ and
+$2^{-j}\le n^{-R-3}$. Thus the four errors in
+\eqref{fin:finitetail} sum to at most $n^{-R}$ eventually.
+The time bound follows from the norm-gate calculation with $c$ replaced
+by $c/2$, together with
+\[
+ \frac{H_M}{a_n}
+       =G(q)(\ell/M)^b+o(1).
+\]
+All ceilings are included in the same $O_R(\ell+1)=o(a_n)$ allowance.
+
+For the moment assertion, make a separate choice
+\[
+ h=\left\lceil\frac{32N\ell}{(M/2)^b}\right\rceil,
+ \qquad n e^{-\overline\delta h}\le n^{-1}.
+\]
+Then $H_M/a_n$, $h/a_n$, and $\overline B/a_n$ all vanish uniformly
+for $M\ge c\ell^4$, by~\eqref{fin:scaledblocks}. The exceptional term
+in~\eqref{fin:finitemoment}, divided by $a_n^r$, is at most
+\[
+ O_r\bigl([\varepsilon_g(M)+\overline\eta+n^{-1}]
+                                     \ell^{qr}\bigr)=o(1).
+\]
+This pays the actual time on failed paths and proves
+\eqref{fin:maximummoment} for every fixed $r>0$.
+\end{proof}
+
+These estimates begin at a large observed maximum. An all-profile
+bound still needs a support-entry argument, including its observed
+failures. All asymptotics fix $q$ independently of $n$; no winning label
+or sharp completion constant is asserted.

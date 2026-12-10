@@ -1,0 +1,24 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=\dimexpr\linewidth-12pt\relax, height=3.6cm, xmin=0, xmax=3.05, ymin=0, ymax=2.75, clip=false,
+  xlabel={$\lambda=M/\log n$}, ylabel={median of $T\log n/n$},
+  axis lines=left, axis line style={inkmuted}, tick style={inkmuted},
+  xtick={0,0.4053,1,2,3}, xticklabels={$0$,$\frac{4}{\pi^2}$,$1$,$2$,$3$},
+  ytick={0,1,2,2.4674}, yticklabels={$0$,$1$,$2$,$\pi^2/4$},
+  tick label style={font=\small}, label style={font=\small},
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.98,0.98)}, anchor=north east},
+  legend cell align=left,
+]
+\addplot[inkmuted, densely dashed, forget plot] coordinates {(0.4053,0) (0.4053,2.4674)};
+\addplot[black, line width=1.1pt, forget plot] coordinates {(0,2.4674) (0.4053,2.4674)};
+\addplot[black, line width=1.1pt, domain=0.4053:3, samples=150] {1/x};
+\addlegendentry{limit}
+\addplot[seriesorange, line width=1.3pt] table[x=lambda, y=pred] {figures/seed_pred.dat};
+\addlegendentry{prediction}
+\addplot[seriesblue, only marks, mark=*, mark size=1.5pt,
+  error bars/.cd, y dir=both, y explicit, error bar style={seriesblue, line width=0.6pt}]
+  table[x=lambda, y=median, y error plus expr=\thisrow{hi}-\thisrow{median},
+    y error minus expr=\thisrow{median}-\thisrow{lo}] {figures/seed.dat};
+\addlegendentry{simulation}
+\end{axis}
+\end{tikzpicture}

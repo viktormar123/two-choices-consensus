@@ -1,0 +1,1194 @@
+
+\documentclass{article}
+
+\providecommand{\harvardroot}{latex}
+\input{\harvardroot/preamble-report.tex}
+
+\theoremstyle{plain}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{lemma}[theorem]{Lemma}
+\newtheorem{corollary}[theorem]{Corollary}
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{conjecture}[theorem]{Conjecture}
+\theoremstyle{definition}
+
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepgfplotslibrary{fillbetween}
+\definecolor{seriesblue}{HTML}{2A78D6}
+\definecolor{seriesorange}{HTML}{EB6834}
+\definecolor{seriesaqua}{HTML}{1BAF7A}
+\definecolor{inkmuted}{HTML}{52514E}
+
+\newcommand{\Bin}{\operatorname{Bin}}
+
+\title{The Sharp Worst-Case Consensus Time of 2-Choices}
+
+\author{%
+  Viktor Már Guðmundsson \\
+  Harvard University \\
+  \texttt{viktorgudmundsson@g.harvard.edu}
+}
+\date{December 10, 2026}
+
+\renewcommand{\headeright}{}
+\renewcommand{\undertitle}{CS 2242: Probabilistic Analysis and Algorithms, Fall 2026}
+\renewcommand{\shorttitle}{The Sharp Worst-Case Consensus Time of 2-Choices}
+
+\hypersetup{
+  pdftitle={The Sharp Worst-Case Consensus Time of 2-Choices},
+  pdfauthor={Viktor Már Guðmundsson},
+  pdfkeywords={consensus dynamics, 2-Choices, pure birth processes, exponential tilting, formal verification}
+}
+
+\begin{document}
+\maketitle
+
+
+\begin{abstract}
+We study \mbox{2-Choices} on the complete graph with $n$ agents. In each synchronous round, every agent samples two agents and adopts their opinion if the two agree. When every opinion starts with
+$O(\log n)$ holders, consensus is known to require $\Omega(n/\log n)$ rounds, but prior
+upper bounds are larger by polylogarithmic factors. We show that the expected consensus time from the worst initial configuration is
+$(\pi^2/4+o(1))\cdot n/\log n$, which determines the asymptotic order and the leading constant. When every group starts with $o(\log n)$ holders, the consensus time is $(\pi^2/4+o(1))\cdot n/\log n$ in expectation and in probability.
+For each fixed $\varepsilon>0$ and uniformly over
+starts, consensus takes more than $(\pi^2/4+\varepsilon)\cdot n/\log n$ rounds only with polynomially
+small probability. We then determine the consensus time when one opinion starts with $(\lambda+o(1))\cdot\log n$ holders for a fixed $\lambda>0$ and all other opinions start with $o(\log n)$ holders. For starts whose largest group has $o(\log n)$ holders, with probability $1-o(1)$ almost every opinion still has holders after any fixed fraction of the consensus time.
+For the lower bound, we compare each opinion with a pure birth process. For the upper bound, we split a group to isolate a part that only gains holders, compare it with a pure birth process and combine many groups via a product bound. When every group starts with $o(\log n)$ holders, the lower bound extends to the rule that requires $q$ agreeing samples, where it gives $(\mathcal C_q-o(1))\cdot(n/\log n)^{q-1}$ rounds for an explicit constant $\mathcal C_q$. A Lean proof, not written out here, shows that this bound is also sharp. All theorems, corollaries and the proposition are also formalized in Lean~4 with Mathlib (Appendix~\ref{app:lean}).
+In simulations at $n=2^{26}$ in which each agent starts with its own opinion, the median consensus time in units of $n/\log n$ rounds was $2.200$, below $\pi^2/4\approx2.47$ but close to a finite-$n$ prediction of $2.204$.
+\end{abstract}
+
+\keywords{Consensus dynamics \and 2-Choices \and Pure birth processes \and Exponential tilting \and Formal verification}
+
+\section{Introduction}
+\label{sec:intro}
+
+Consensus dynamics describe how a population comes to agree on one opinion without a
+leader. In each round, every agent samples a few random agents and updates its
+opinion. Such rules are studied in distributed computing and as
+models of opinion formation \citep{becchetti2020overview}. The 2-Choices rule,
+defined below, is one of the simplest.
+
+Suppose each agent starts with its own opinion (the all-distinct start), so a winner must first emerge
+from many small groups. \citet[Theorem~5]{berenbrink2017ignore}
+showed that consensus requires $\Omega(n/\log n)$ rounds from any start in which each group has $O(\log n)$ holders, including the all-distinct start. \citet[Theorem~5]{darchivio2026density} proved a bound of the same order for these starts. However, the known upper bounds \citep{shimizu2025many,darchivio2026density} are larger by
+polylogarithmic factors, and neither the order nor the constant of the worst-case consensus time was known. Here we determine to leading order how many rounds consensus takes from the all-distinct start, and we show that no other start is slower in expectation by more than a factor $1+o(1)$.
+
+\paragraph{Model and notation.}
+There are $n$ agents. In each round, every agent independently samples two
+agents uniformly at random with replacement, possibly including itself. If the two sampled agents hold the same opinion, the agent adopts it. Otherwise it keeps its own.
+All agents update simultaneously, based on the opinions held at the end of the previous round. We call the agents that hold an opinion its holders, and together they form the group of that opinion. A start $\mathbf c$ is an initial configuration. It specifies
+the group sizes, which sum to $n$, and $\Prob_{\mathbf c}$ and $\E_{\mathbf c}$ denote probability and expectation from the start $\mathbf c$. Let $N_i(t)$ be the number of holders
+of opinion $i$ after $t$ rounds. For $J\le n$, let $T_J:=\min\qty{t:\max_iN_i(t)\ge J}$ be the first round after which some group has at least $J$ holders, and let
+$T:=T_n$ be the consensus time. Let $M:=\max_iN_i(0)$ be the largest initial group size. A start has small groups if $M=o(\log n)$.
+The collision statistic $D_t:=n^{-1}\sum_iN_i(t)^2$ determines how fast groups lose holders. Indeed, $D_t/n$ is the probability that two independent uniform samples hold the same opinion, and a holder of a group of size $j$ leaves it with probability $D_t/n-j^2/n^2$ per round.
+
+Throughout, $\log$ denotes the natural logarithm. We write $n^{-\Omega(1)}$ for a quantity that is at most a fixed negative power of $n$ for all sufficiently large $n$, and similarly
+$e^{-\Omega(M)}$. When a bound holds for every start in a class, the constant hidden in $\Omega(\cdot)$ and the threshold on $n$ depend only on the fixed
+parameters and not on the start. An event holds with high probability if its probability is at least $1-n^{-\Omega(1)}$.
+
+\paragraph{Main result.}
+Our main result is the following.
+\begin{theorem}
+\label{thm:main}
+The worst-case expected consensus time satisfies
+\[
+ \max_{\mathbf c}\E_{\mathbf c}[T]=\qty(\frac{\pi^2}{4}+o(1))\cdot\frac{n}{\log n}.
+\]
+If the largest initial group has $o(\log n)$ holders, then
+$T\log n/n\to\pi^2/4$ in probability, and $\E[(T\log n/n)^\gamma]\to(\pi^2/4)^\gamma$ for any fixed $\gamma>0$. Moreover, for any fixed $\varepsilon>0$, there are $c_\varepsilon,\eta_\varepsilon>0$ such that the following two bounds hold for sufficiently large $n$.
+\begin{enumerate}[label=(\alph*)]
+\item \emph{Uniform upper bound.} We have
+\[
+ \sup_{\mathbf c}\Prob_{\mathbf c}\qty(T>\qty(\frac{\pi^2}{4}+\varepsilon)\cdot\frac{n}{\log n})
+ \le n^{-c_\varepsilon}.
+\]
+\item \emph{Lower bound.} For every start $\mathbf c$ whose largest group has at most $\eta_\varepsilon\log n$ holders, we have $\Prob_{\mathbf c}(T\le(\pi^2/4-\varepsilon)\cdot n/\log n)\le n^{-c_\varepsilon}$.
+\end{enumerate}
+\end{theorem}
+
+Thus the lower bound of \citet[Theorem~5]{berenbrink2017ignore} is tight up to a constant factor, and the leading constant of the worst-case mean is $\pi^2/4\approx2.47$. By Theorem~\ref{thm:main}, every start with small groups achieves the worst-case expected consensus time to leading order. This includes the all-distinct start, which is the unique slowest start for $n\le10$ (Section~\ref{sec:experiments}).
+
+
+\paragraph{Our contributions.}
+\begin{enumerate}[label=(\roman*)]
+\item A sharp lower bound for starts with small groups, by a Chernoff bound and a comparison of each opinion with a pure birth process (Section~\ref{sec:lower}).
+\item A matching upper bound for every start (Section~\ref{sec:upper}). Our main new ingredient is Lemma~\ref{lem:tilt}, proved in Section~\ref{sec:tilt}. It shows that a Markov chain that models the size of a suitably chosen group, which we call its comparison chain, reaches $\Theta(\log n)$ holders within slightly more than $(\pi^2/4)\cdot n/\log n$ rounds with probability at least $n^{-\rho}$ for some $\rho<1$.
+\item For the rule that requires $q$ agreeing samples, with $q\ge2$ fixed, a sharp bound of $(\mathcal C_q+o(1))\cdot(n/\log n)^{q-1}$ rounds in probability for starts with small groups, with an explicit constant $\mathcal C_q$ and $\mathcal C_2=\pi^2/4$ (Proposition~\ref{prop:qlower} and, for $q\ge3$, Theorem~\ref{thm:qupper}, which we prove in Lean).
+\item The consensus time when one opinion, the seed, starts with $M$ holders, where $M/\log n\to\lambda>0$, and all other groups have $o(\log n)$ holders. Then $T\log n/n\to\min\{\pi^2/4,\,1/\lambda\}$ in probability (Corollary~\ref{cor:seed}). For starts with small groups, almost every opinion survives past any fixed fraction of the consensus time (Corollary~\ref{cor:diversity}).
+\item An exact simulator, checked against direct simulation, and a search for slow starts (Section~\ref{sec:experiments}).
+\end{enumerate}
+\paragraph{Relation to the proposal.}
+Theorem~\ref{thm:main} answers the first and third questions of the proposal, the third being its stretch goal, and Corollary~\ref{cor:seed} answers the second. The fourth, an experimental comparison with 3-Majority and D\'ej\`aVu, was the fallback in case the proofs failed. Since they succeeded, we instead extended the lower bound to samples of size $q$.
+
+\paragraph{Related work.}
+For two opinions, 2-Choices coincides with the median rule of \citet{doerr2011stabilizing}, and \citet{cooper2014power} studied it under the name two-sample voting.
+For many opinions, \citet{becchetti2016stabilizing,becchetti2017simple} analyzed 3-Majority and \citet{elsasser2017rapid} gave the first bound for 2-Choices, which assumes an initial bias toward one opinion. \citet{ghaffari2018nearly} removed the bias assumption and allowed more opinions. \citet{cooper2025async} studied asynchronous 3-Majority and \citet{cooper2026undecided} the undecided-state dynamics with many opinions. D\'ej\`aVu \citep{damore2026dejavu} is an adaptive variant of 2-Choices.
+Table~\ref{tab:prior} lists the prior bounds for many opinions.
+
+\begin{table}[!h]
+\centering
+\caption{Bounds on the 2-Choices consensus time. Prior bounds hold with high probability. Here $k$ is the number of opinions, the bias is the gap between the two largest groups, $\theta>0$ is a small constant and $\widetilde\Theta$ hides polylogarithmic factors, so its constant is not determined. The proof of Theorem~5 of Berenbrink et al.\ (arXiv version) gives $1/324$ when $M\le9\log n$.}
+\label{tab:prior}
+\small
+\begin{tabular}{@{}llll@{}}
+\toprule
+Work & Start & Bound & Constant \\
+\midrule
+\citet{elsasser2017rapid} & $k=O(n^{\theta})$, bias $\Omega(\sqrt{n\log n})$ & $O((n/M)\cdot\log n)$ & implicit \\
+\citet{berenbrink2017ignore} & $M=O(\log n)$ & $\Omega(n/\log n)$ & see caption \\
+\citet{ghaffari2018nearly} & $k=O(\sqrt{n/\log n})$ & $O(k\log n)$ & implicit \\
+\citet{shimizu2025many} & $k=o(n/\log^2 n)$ & $O(k\log n)$ & implicit \\
+ & any start & $O(n\log^3 n)$ & implicit \\
+\citet{darchivio2026density} & $M<n$ & $\widetilde\Theta(n/M)$ & none \\
+This work & worst case (mean), or $M=o(\log n)$ (w.h.p.) & $(\pi^2/4+o(1))\cdot n/\log n$ & sharp \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Our proof uses two results from prior work. For the final phase, once some group has at least $C_0\log^2n$ holders for a sufficiently large constant $C_0$, we use the upper bound of D'Archivio (Theorem~\ref{thm:completion}). We also use Bernstein's inequality for martingales, in the form of Shimizu and Shiraga (Lemma~\ref{lem:bernstein}), in Lemmas~\ref{lem:supportincrement} and~\ref{lem:largecenter}.
+
+Without losses, a single opinion with $j\ll n$ holders would grow approximately like the pure birth process with rate
+$j^2/n$, the quadratic pure birth process of \citet{john1961quadratic}. \citet{feigin1982extreme} study extreme values of the
+explosion times of pure birth processes, and \citet{waclaw2012explosive} argue heuristically that the fastest of $n$ independent explosions with rates $j^\gamma$, where $\gamma>2$, occurs after a time of order $(\log n)^{1-\gamma}$. \citet[Section~2]{janson1999paths} writes first-passage times on a complete graph with random weights as sums of independent exponential variables, as we do for the growth time in Section~\ref{sec:lower}.
+The main
+difficulty is that in 2-Choices a group also loses holders, and the rate at which it loses them depends on the sizes of all other groups.
+
+
+\input{figures/race_and_growth.tex}
+
+\paragraph{Proof overview.}
+\label{sec:overview}
+
+The lower bound compares each group with a pure birth process, and the constant $\pi^2/4$ comes from the first explosion among $n$ independent such processes (Figure~\ref{fig:race}). A group of $j\ll n$ holders gains about $j^2/n$ holders per round. Consider a simple model in which it only gains holders, one at a time, at rate $j^2/n$. It then waits $n\cdot E_j/j^2$ rounds at size $j$, where the $E_j$ are independent exponential random variables of mean one. If it starts from one holder, it explodes, that is, reaches infinitely many holders, after $n\cdot S$ rounds, where $S:=\sum_{j\ge1}E_j/j^2$. For any $u,s>0$, the Chernoff bound gives
+\[
+ \Prob(S\le u)\le e^{su}\cdot\E\qty[e^{-sS}]=\exp\qty(su-\sum_{j\ge1}\log\qty(1+\frac{s}{j^2})) .
+\]
+For large $s$, the sum is approximately $\int_0^\infty\log(1+s/x^2)\,dx=\pi\sqrt s$. Then the exponent is roughly $su-\pi\sqrt s$ and its minimum is $-\pi^2/(4u)$, attained at $\sqrt s=\pi/(2u)$.
+
+The process explodes within $c\cdot n/\log n$ rounds exactly when $S\le c/\log n$. For this horizon, we take $u=c/\log n$, and the bound on the probability that one process explodes within the horizon is roughly $e^{-\pi^2/(4u)}=n^{-\pi^2/(4c)}$. The probability is at least $n^{-\pi^2/(4c)-o(1)}$ by Lemma~\ref{lem:shortclock}. Thus the Chernoff bound is sharp in the exponent. If there were $n$ independent copies of this process, then with probability $1-o(1)$ some copy would explode within the horizon when $c>\pi^2/4$, and none would when $c<\pi^2/4$. Indeed, the expected number of copies that explode within the horizon is $n^{1-\pi^2/(4c)+o(1)}$, which tends to infinity in the first case and to zero in the second. This threshold is the constant in Theorem~\ref{thm:main}.
+
+The optimal $s$ also suggests how a fast group grows. Consider the exponential tilt that reweights each outcome by the factor $e^{-sS}$ of the Chernoff bound \citep[Section~4.2]{mitzenmacher2017probability}. Under the tilted distribution, the waiting time at size $j$ has mean $n/(j^2+s)$ instead of $n/j^2$. Hence the group spends much less time than usual at sizes far below $\sqrt s$ and nearly the usual time at sizes far above $\sqrt s$. We use this tilt in the proof of Lemma~\ref{lem:shortclock}. Appendix~\ref{app:proofs} describes the resulting tilted growth curve as an illustration.
+
+
+For every start with equal groups, including the all-distinct start, the expected gain of each group equals its expected loss (Section~\ref{sec:losses}). As a result, the expected change of the group sizes cannot determine the constant.
+
+A seed of $\lambda\log n$ holders skips the small sizes, where a group waits longest for each gain. A pure birth process with $M=\lambda\log n$ holders explodes after $n\cdot\sum_{j\ge M}E_j/j^2$ rounds, which is close to its mean of roughly $n/M$. The model thus gives roughly $n/(\lambda\log n)$ rounds for the seed. This explains the term $1/\lambda$ in Corollary~\ref{cor:seed}.
+
+Most of the work is in the upper bound. Prior upper bounds \citep{shimizu2025many,darchivio2026density} use drift and concentration estimates. In addition, we compare each group with an explicit Markov chain, called its comparison chain. Fix $\varepsilon>0$ and a large constant $L$ that depends on $\varepsilon$. The collision statistic $D_t$ determines the loss rate of all groups. The trajectory of a group is a deterministic approximation of its size. It follows the expected change of the group with $D_t$ replaced by $\overline D_t$, the collision statistic of the trajectories (Section~\ref{sec:concentration}). We argue in four steps.
+\begin{enumerate}[label=(\arabic*)]
+\item \emph{Completion from a large group} (Section~\ref{sec:casea}). It suffices to show that some group reaches $L\log n$ holders, since consensus then takes at most $\varepsilon\cdot n/\log n$ additional rounds with high probability (Lemma~\ref{lem:largefinish}). If $M\ge L\log n$, this already holds at the start. We may assume $M<L\log n$. In the proof, the target is $J:=\lceil2L\log n\rceil$.
+\item \emph{Bulk and excess} (Section~\ref{sec:tilt}). We approximate the comparison chain of one group by a Markov chain in continuous time and split it so that a part of it grows like the pure birth process above. We write its size as $\mathcal B+\mathcal E$, where the excess $\mathcal E$ starts from one holder and the bulk $\mathcal B$ contains the remaining holders. The excess gains holders at rate $\mathcal E^2/n$ and never loses holders. The bulk receives the remaining gains and part of the losses, and its expected change is still at least that of a group of $\mathcal B$ holders under the same deterministic upper bound on $D_t$, which we call the schedule. The remaining losses are assigned to a separate clock, which we call the killing clock. When it rings, the comparison chain loses a holder and the split ends.
+\item \emph{One comparison chain} (Section~\ref{sec:tilt}). By construction, the excess starts from one holder and only gains holders, whatever the start $\mathbf c$ is. Hence the calculation above for a pure birth process applies to it. Under the condition on the trajectory in step (4), given the excess path, the killing clock does not ring before the target or the horizon is reached with probability at least $n^{-o(1)}$. For a horizon slightly above $(\pi^2/4)\cdot n/\log n$, the comparison chain of the group reaches the target within the horizon with probability at least $n^{-\rho}$ for some $\rho<1$ (Lemma~\ref{lem:tilt}).
+\item \emph{Many groups} (Sections~\ref{sec:trials} and~\ref{sec:casec}). Unless some trajectory reaches $3L\log n$, Lemma~\ref{lem:trials} gives a size $j_0$ for which Lemma~\ref{lem:tilt} applies. We use the comparison chain started at $j_0$ for each group with at least $j_0$ initial holders. These groups contain at least $n/\log n$ agents and each has fewer than $L\log n$ holders, so there are at least $n/(L\log^2n)$ of them. It suffices that one of the selected groups reaches the target. The probability that no group reaches the target within the horizon while $D_t$ remains below the schedule is at most the product of the failure probabilities of the comparison chains of the selected groups (Lemma~\ref{lem:witness}). This product is at most $(1-n^{-\rho})^{n/(L\log^2n)}\le\exp\qty(-n^{1-\rho}/(L\log^2n))$. By Lemma~\ref{lem:energy}, $D_t$ exceeds the schedule before the target is reached only with probability $O(\log^2n/n)$. Since $\rho<1$, with high probability some group reaches the target within the horizon. The polylogarithmic factor in the number of selected groups does not change the constant $\pi^2/4$, because our argument depends only on the exponent of $n$.
+\end{enumerate}
+If instead the trajectory of some group reaches $3L\log n$ within the horizon, then with high probability an initially largest group remains within $L\log n/2$ of its trajectory until some group reaches the target (Lemma~\ref{lem:largecenter}). Hence some group reaches the target within the horizon, and no unusually fast group is needed.
+
+Most tools come from \citet[Chapters 3 to 5, 7, 8, 12 and 13]{mitzenmacher2017probability}. We also use three standard facts from outside the book, namely Dynkin's formula (Lemma~\ref{lem:survival}), Gronwall's inequality (Lemmas~\ref{lem:survival} and~\ref{lem:largecenter}) and Doob's maximal inequality (Lemma~\ref{lem:energy}).
+
+\paragraph{Organization.}
+Sections~\ref{sec:lower} and~\ref{sec:upper} prove the two bounds of Theorem~\ref{thm:main}. Sections~\ref{sec:corollaries}, \ref{sec:experiments} and~\ref{sec:discussion} give further results, experiments and open questions. Appendices~\ref{app:proofs}, \ref{sec:moments} and~\ref{app:lean} contain the deferred proofs, moment bounds and Lean details.
+
+
+\section{The lower bound}
+\label{sec:lower}
+
+We improve the argument of \citet[Theorem~5]{berenbrink2017ignore}, who bound the growth rate of each group by its value at the largest size the group may reach.
+
+For a lower bound on $T$, we may ignore losses. We compare each group with a pure birth process, in which a group of $j$ holders gains one holder at rate $j^2/n$. Its waiting time at size $j$ is $n\cdot E_j/j^2$ with independent exponential variables $E_j$ of mean one
+\citep[Section~8.3]{mitzenmacher2017probability}. This representation of the waiting times is the exponential embedding used for balls and bins with feedback \citep{drinea2002balls} \citep[Section~8.3.2]{mitzenmacher2017probability} and for explosive processes \citep[proof of Theorem~1]{mitzenmacher2004scaling}. Then the time to grow from $k$ to $J$
+holders is $n\cdot S_{k,J}$. We call $S_{k,J}$ the growth time from $k$ to $J$, in units of $n$ rounds. The growth time $S$ from one holder to infinitely many is the explosion time, which \citet[Section~8.3.2]{mitzenmacher2017probability} call the saturation time. That is,
+\begin{equation}\label{eq:clock-sum}
+ S=\sum_{j\ge1}\frac{E_j}{j^2},\qquad S_{k,J}:=\sum_{j=k}^{J-1}\frac{E_j}{j^2},\qquad \E[nS]=\frac{\pi^2}{6}\cdot n .
+\end{equation}
+
+
+The mean $\E[nS]$ is of order $n$, far larger than $n/\log n$, but consensus requires only one opinion to grow large. We instead bound the probability that the explosion time is small. Since
+$\E[e^{-sE_j/j^2}]=(1+s/j^2)^{-1}$ for $s>0$, the moment generating function of $S_{k,J}$ at $-s$ is
+\begin{equation}\label{eq:mgf-product}
+ \E\qty[e^{-sS_{k,J}}]=\prod_{j=k}^{J-1}\qty(1+\frac{s}{j^2})^{-1} .
+\end{equation}
+
+In Lemma~\ref{lem:comparison}, we first transfer the Chernoff bound $\Prob(S\le u)\le e^{su}\cdot\E[e^{-sS}]$ from the pure birth process to 2-Choices itself, in which an opinion may gain many holders in one round and the groups are dependent. We then bound the moment generating function of the growth time (Lemma~\ref{lem:laplace}) and combine the two bounds in Theorem~\ref{thm:lower}. Finally, Lemma~\ref{lem:shortclock} gives a lower bound on the probability of an early explosion for Section~\ref{sec:upper}.
+
+\begin{lemma}[Growth bound]
+\label{lem:comparison}
+Let $J$ and $H$ be integers with $2\le J\le n$ and $H\ge0$. For every start, every set of
+opinions with initial sizes $1\le k_i<J$ and every $s>0$, the probability that one
+of these opinions reaches $J$ holders within $H$ rounds is at most $e^{sH/n}\cdot\sum_i\E[e^{-sS_{k_i,J}}]$.
+\end{lemma}
+
+\begin{proof}
+By the union bound, it suffices to show that one opinion $i$, starting at $k<J$
+holders, reaches $J$ holders within $H$ rounds with probability at most
+$e^{sH/n}\cdot\E[e^{-sS_{k,J}}]$. By \eqref{eq:mgf-product}, the moment generating function $\E[e^{-sS_{k,J}}]$ is a product of factors $(1+s/j^2)^{-1}$, and we track the product of their reciprocals along the path of the opinion.
+Let $\phi(j)$ be the product of $1+s/r^2$ over
+$k\le r<j$, so $\phi(j)=1$ for $0\le j\le k$. Each additional holder multiplies $\phi$ by
+a factor of at least one, so $\phi$ is nondecreasing, and $\phi(J)=1/\E[e^{-sS_{k,J}}]$. We show that in each round the conditional expectation of $\phi(N_i(t))$ grows by at most a factor of $e^{s/n}$.
+
+Let $\mathcal F_t$ be the history of the first $t$ rounds. If the opinion has no holders after round $t$, it has none after round $t+1$, and the final bound of \eqref{eq:one-step} below holds because $\phi(0)=1\le e^{s/n}$. Otherwise let the opinion have
+$j\ge1$ holders after round $t$.
+Ignoring losses gives $N_i(t+1)\le j+\Gamma$, where $\Gamma\sim\Bin(n-j,(j/n)^2)$ is the number of new holders. Thus $\phi(N_i(t+1))\le\phi(j+\Gamma)$. The step to $j+\Gamma$
+multiplies $\phi$ by at most $\Gamma$ factors $1+s/r^2$ with $r\ge j$, each at most
+$1+s/j^2$. By the binomial moment generating function and $1+s/n^2\le e^{s/n^2}$, we obtain
+\begin{equation}\label{eq:one-step}
+ \E\qty[\phi(N_i(t+1))\given\mathcal F_t]\le\phi(j)\cdot\E\qty[\qty(1+\frac{s}{j^2})^\Gamma]
+ =\phi(j)\cdot\qty(1+\frac{s}{n^2})^{n-j}\le\phi(j)\cdot e^{s\cdot(n-j)/n^2}\le\phi(j)\cdot e^{s/n}.
+\end{equation}
+
+Hence $Z_t:=e^{-st/n}\cdot\phi(N_i(t))$ is a nonnegative supermartingale with $Z_0=\phi(k)=1$. Let $\tau$ be the first round with $N_i(\tau)\ge J$, and write $r\wedge t:=\min\{r,t\}$. The increment $Z_{\tau\wedge(t+1)}-Z_{\tau\wedge t}=\mathbf 1_{\{\tau>t\}}\cdot(Z_{t+1}-Z_t)$ has nonpositive conditional expectation given $\mathcal F_t$. Induction on $H$ yields $\E[Z_{\tau\wedge H}]\le\E[Z_0]$. This is the supermartingale analogue of the martingale stopping theorem \citep[Theorem~13.2]{mitzenmacher2017probability} for a bounded stopping time. On the event $\tau\le H$, we have $Z_{\tau\wedge H}\ge e^{-sH/n}\cdot\phi(J)$, because $\phi$ is nondecreasing and $N_i(\tau)\ge J$, and $Z_{\tau\wedge H}\ge0$ otherwise. Thus $1\ge e^{-sH/n}\cdot\phi(J)\cdot\Prob(\tau\le H)$. This proves the claim, because $\phi(J)=1/\E[e^{-sS_{k,J}}]$.
+\end{proof}
+
+From Euler's product $\sinh(\pi y)=\pi y\prod_{j\ge1}(1+y^2/j^2)$ we get
+$\E[e^{-sS}]=\pi\sqrt s/\sinh(\pi\sqrt s)=e^{-\pi\sqrt s+O(\log s)}$ as $s\to\infty$, and the next lemma gives an upper bound of this form for the finite sum $S_{k,J}$.
+
+\begin{lemma}[Moment generating function of the growth time $S_{k,J}$]\label{lem:laplace}
+For $s>0$ and integers $1\le k<J$,
+\[
+ \E\qty[e^{-sS_{k,J}}]\le\exp\qty[-\pi\sqrt s+k\cdot\log\qty(1+\frac{s}{k^2})+2k+\frac sJ] .
+\]
+\end{lemma}
+\begin{proof}
+By \eqref{eq:mgf-product}, we have $-\log\E[e^{-sS_{k,J}}]=\sum_{j=k}^{J-1}g(j)$ with $g(x)=\log(1+s/x^2)$, and we compare this sum with the integral of $g$. The integral of $g$ over $(0,\infty)$ is $\pi\sqrt s$ by integration by parts. As $g$ is decreasing, we have $\sum_{j=k}^{J-1}g(j)\ge\int_k^J g$. The integral of $g$ over $(0,k)$ equals $k\cdot g(k)+2\sqrt s\cdot\arctan(k/\sqrt s)\le k\cdot g(k)+2k$, and the integral over $(J,\infty)$ is at most $s/J$. Exponentiating yields the bound.
+\end{proof}
+
+An opinion with no initial holders never gains any. Hence the next theorem concerns opinions with at least one holder.
+\begin{theorem}[Lower bound]
+\label{thm:lower}
+Let $0<c<\pi^2/4$, and let the target $J$ be an integer with $\log n\le J\le n$. For every start and every
+set of opinions whose largest initial size is $o(\log n)$, the probability that one
+of these opinions reaches $J$ holders within $c\cdot n/\log n$ rounds is at most
+\[
+ n^{1-\pi^2/(4c)+\pi^2\log n/(4c^2J)+o(1)} .
+\]
+For any $\delta>0$, there is $\eta\in(0,1)$ such that, for sufficiently large $n$ depending only on $c$ and $\delta$, the same holds with $\delta$ in place of $o(1)$ for every start and every set of opinions whose largest initial size is at most $\eta\log n$. In particular, if
+the largest initial group has $o(\log n)$ holders, then $\Prob(T\le c\cdot n/\log n)\to0$.
+\end{theorem}
+
+The term $1$ in the exponent comes from the union bound over at most $n$ opinions. For targets with $J/\log n\to\infty$, the exponent converges to $1-\pi^2/(4c)$, which is negative because $c<\pi^2/4$. The term $\pi^2\log n/(4c^2J)$ comes from the sizes $j\ge J$, which $S_{k,J}$ omits. We prove the theorem by combining Lemmas~\ref{lem:comparison} and~\ref{lem:laplace}.
+
+\begin{proof}
+Set $H:=\lfloor c\cdot n/\log n\rfloor$. Then $sH/n\le sc/\log n$ for $s>0$. Let $k$ be the
+largest initial size among the given opinions, so $k=o(\log n)$ and $k<J$ for sufficiently large $n$, as Lemmas~\ref{lem:comparison} and~\ref{lem:laplace} require. Since $k_i\le k$, the sum $S_{k_i,J}$ in \eqref{eq:clock-sum} contains every term of $S_{k,J}$. Hence
+$\E[e^{-sS_{k_i,J}}]\le\E[e^{-sS_{k,J}}]$ for each of these opinions. There are at most $n$ of them. Therefore
+Lemmas~\ref{lem:comparison} and~\ref{lem:laplace} bound the probability by
+\[
+ n\cdot\exp\qty{\frac{sc}{\log n}-\pi\sqrt s+k\cdot\log\qty(1+\frac{s}{k^2})+2k+\frac{s}{J}} .
+\]
+We choose $\sqrt s:=\pi\log n/(2c)$, which minimizes the sum of the first two terms in the exponent. This sum is then $-\frac{\pi^2}{4c}\cdot\log n$. For this $s$, we
+have $s/J=\frac{\pi^2\log n}{4c^2J}\cdot\log n$. For the two terms involving $k$, note that
+$\sqrt s/k\to\infty$ and $\log(1+s/k^2)=o(\sqrt s/k)$ give $k\cdot\log(1+s/k^2)+2k=o(\sqrt s)$, and that $\sqrt s=O(\log n)$.
+For the bound with $\delta$, fix $\eta\in(0,\frac12)$ with $\eta\cdot\qty(2+\log\qty(1+\pi^2/(4c^2\eta^2)))\le\delta/2$, which exists because $\eta\log(1/\eta)\to0$ as $\eta\to0$. Consider $k:=\lceil\eta\log n\rceil$ instead. For sufficiently large $n$, we have $k_i\le k<J$ for every $i$. As $s/k^2\le\pi^2/(4c^2\eta^2)$ and $k\le\eta\log n+1$, the two terms in $k$ sum to at most
+$(\delta/2)\cdot\log n+O(1)\le\delta\log n$ for sufficiently large $n$.
+
+For the last claim, take $J:=n$, for which the term $\pi^2\log n/(4c^2J)$ converges to $0$. Consensus requires some opinion to reach $n$ holders, and
+$1-\pi^2/(4c)<0$ because $c<\pi^2/4$. This proves the claim.
+\end{proof}
+
+
+
+\begin{lemma}[Lower tail of the explosion time]
+\label{lem:shortclock}
+For any $c>0$,
+\[
+ \Prob\qty(S\le\frac{c}{\log n})\ge n^{-\pi^2/(4c)-o(1)},
+\]
+and the same bound holds for $S_{1,J}$ whenever $J\le n$. Here $o(1)$ means that for any $\delta>0$ the bound holds with $\delta$ in place of $o(1)$ for sufficiently large $n$ depending only on $c$ and $\delta$.
+\end{lemma}
+
+We sketch the proof given in Appendix~\ref{app:proofs}. We tilt the distribution of the $E_j$ by the density $e^{-sS}/\E[e^{-sS}]$, with $\sqrt s=\pi\log n/(2c')$ for some $c'<c$ close to $c$. Under the tilted distribution, the $E_j$ remain independent and exponential, with rates $1+s/j^2$. Integral bounds place the mean within $O(1/\log^2n)$ of $c'/\log n$ and give standard deviation $O(1/\log^{3/2}n)$. Both errors are small compared with the half width $(c-c')/\log n$. By Chebyshev's inequality, $S$ lies in $[(2c'-c)/\log n,\ c/\log n]$ with probability at least $1/2$. Undoing the tilt multiplies this probability by at least $\E[e^{-sS}]\cdot e^{s\cdot(2c'-c)/\log n}\ge n^{-\pi^2c/(4c'^2)}$, and letting $c'\to c$ gives the claimed bound.
+
+
+
+
+\section{The upper bound}
+\label{sec:upper}
+
+This section proves the upper bound of Theorem~\ref{thm:main}. Sections~\ref{sec:losses} to~\ref{sec:amplify} treat the losses, the schedule for the collision statistic and the product bound. Sections~\ref{sec:tilt} to~\ref{sec:casec} bound one comparison chain by a split into a bulk and an excess, select many groups, treat the final phase and finish the proof.
+
+\subsection{Losses and the collision statistic}
+\label{sec:losses}
+
+In the pure birth process of Section~\ref{sec:lower}, a group only gains holders. In 2-Choices, a group also loses holders, and its expected loss depends on its own size and on the collision statistic $D_t=n^{-1}\sum_iN_i(t)^2$.
+Here $D_t/n$ is the squared $\ell_2$-norm $\gamma_t$ of \citet{shimizu2025many} and
+\citet{darchivio2026density}, the probability that two samples agree, and $D_t$ is a weighted average of the group sizes. Given the population after
+round $t$, the next size of an opinion with $j$ holders is distributed as
+\begin{equation}\label{eq:next-size}
+ \Bin\qty(n-j,\frac{j^2}{n^2})+\Bin\qty(j,\,1-\frac{D_t}{n}+\frac{j^2}{n^2})
+ \qquad\text{with mean}\quad j+\frac{j^2-jD_t}{n}.
+\end{equation}
+Note that the two binomial random variables are independent. The first counts the new holders of the opinion in round $t+1$. The second counts the holders who remain, including those who sample their own opinion twice. The expected loss is $j\cdot(D_t/n-j^2/n^2)$.
+When all groups have equal sizes, the expected loss equals the expected gain $(n-j)\cdot j^2/n^2$ exactly. Hence an upper bound on the consensus time cannot ignore losses as in the proof of Lemma~\ref{lem:comparison}.
+
+
+\subsection{Tracking the collision statistic}
+\label{sec:concentration}
+
+The product bound of Section~\ref{sec:amplify} (Lemma~\ref{lem:witness}) requires a deterministic schedule $d_t$ with $d_t\ge D_t$.
+By \eqref{eq:next-size}, a group of $j$ holders changes on average by $j\cdot(j-D_t)/n$
+per round. We follow this drift in continuous time, with $D_t$ replaced by the collision statistic $\overline D_t$ of the resulting deterministic paths. In what follows, the index $i$ runs over the groups
+with $N_i(0)\ge1$, since an opinion that has vanished never returns and contributes to no sum. We call nonnegative differentiable functions $\overline N_i(t)$ on an interval $[0,H]$ trajectories if $\overline N_i(0)=N_i(0)$, $\sum_i\overline N_i(t)=n$ and
+\begin{equation}
+ \overline N_i'(t)=\frac{\overline N_i(t)\cdot\qty(\overline N_i(t)-\overline D_t)}{n},
+ \qquad \overline D_t:=\frac1n\sum_i\overline N_i(t)^2 .
+ \label{eq:centers}
+\end{equation}
+Each trajectory models the size $N_i(t)$, and its derivative is the expected change per round from \eqref{eq:next-size} with $D_t$ replaced by $\overline D_t$. For a start with equal groups, the trajectories are constant, since then $\overline N_i(t)=\overline D_t$ for every $i$.
+
+The differential equations \eqref{eq:centers} have a unique solution and preserve initial order. Moreover, while all trajectories are at most $3L\log n$, for a constant $L$, each satisfies $\overline N_i(t)\le N_i(0)\cdot e^{3L\log n\cdot t/n}$
+because $\overline N_i'\le\overline N_i^2/n$. We prove these facts in Appendix~\ref{app:proofs}. The next lemma shows that with high probability $D_t$ remains within $\log^{3/4}n$ of $\overline D_t$ up to the horizon or until some group becomes large. We take the schedule $d_t:=\overline D_t+\log^{3/4}n$.
+
+\begin{lemma}[Tracking]
+\label{lem:energy}
+Fix $K,C\ge1$ and an integer horizon $H\le C\cdot n/\log n$, let $\overline N_i$ be trajectories on $[0,H]$ that remain below
+$K\log n$ and set $J':=\lceil(K+1)\log n\rceil$. For sufficiently large $n$, with probability
+at least $1-O(\log^2n/n)$,
+\[
+ \abs{D_t-\overline D_t}\le\log^{3/4}n\qquad\text{for all }t\le H\text{ with }t<T_{J'}.
+\]
+The constant in $O(\cdot)$ and the threshold on $n$ depend only on $K$ and $C$.
+\end{lemma}
+
+We sketch the proof of Lemma~\ref{lem:energy}. Appendix~\ref{app:proofs} gives it in full. We keep $D_t$ close to $\overline D_t$ by keeping the potential $\Psi_t:=n^{-1}\sum_i(N_i(t)-\overline N_i(t))^2$ bounded. Note that a few groups far from their trajectories contribute little to the potential, because of the factor $n^{-1}$.
+Before $T_{J'}$, all groups have fewer than $(K+2)\log n$ holders, and by Cauchy--Schwarz, $(D_t-\overline D_t)^2\le2\cdot(D_t+\overline D_t)\cdot\Psi_t\le4\cdot(K+2)\cdot\log n\cdot\Psi_t$. Thus a bounded potential keeps $D_t$ within $O(\sqrt{\log n})$ of $\overline D_t$, which is less than $\log^{3/4}n$ for sufficiently large $n$.
+
+This potential remains bounded for two reasons. First, for $t<H\wedge T_{J'}$, let $\tilde\Psi_{t+1}$ be the potential obtained by truncating each new size at $(K+2)\log n$.
+This level is at least $J'$, so no size before $T_{J'}$ is truncated. Then
+\[
+ \E\qty[1+\tilde\Psi_{t+1}\given\mathcal F_t]\le\qty(1+O\qty(\frac{\log n}{n}))\cdot(1+\Psi_t),
+\]
+so over $H\le C\cdot n/\log n$ rounds the mean grows by a bounded factor. Second, we reveal the agents' new opinions one at a time and bound the conditional variance of the truncated potential in each round. Changing the new opinion of one agent changes this potential by $O(\log n/n)$, and each agent changes its opinion with probability $O(\log n/n)$. Hence the variance in one round is $O(n\cdot\log^2n/n^2\cdot\log n/n)=O(\log^3n/n^2)$, and these variances sum to $O(\log^2n/n)$ over all $H=O(n/\log n)$ rounds.
+The deviations of the truncated potential from its conditional means, divided in round $t+1$ by the $(t+1)$st power of the one-round factor above and stopped at $T_{J'}$, sum to a martingale. By Doob's maximal inequality, its absolute value stays below one over all $H$ rounds except with probability $O(\log^2n/n)$. Hence one deterministic schedule serves all groups. The exponent $3/4$ is not special.
+The added term $\log^{3/4}n$ must exceed our $O(\sqrt{\log n})$ bound on the tracking error, and Section~\ref{sec:tilt} needs it to be $o(\log n)$.
+
+
+\subsection{A product bound for dependent groups}
+\label{sec:amplify}
+
+Suppose each of many groups reaches a target within the horizon only with small probability, such as $n^{-\rho}$ with $\rho<1$. If the groups were independent, the probability that all of them fail would be the product of their failure probabilities, and this product is small when their success probabilities
+sum to far more than one. However, the groups share one population and are
+not independent.
+We handle this dependence with a one-round product inequality that yields a supermartingale.
+
+For a group of size $j$, the other sizes enter \eqref{eq:next-size} only through $D_t$. We compare each group with a single group whose next size has the distribution \eqref{eq:next-size} with $D_t$ replaced by the deterministic schedule $d_t$. Its size is then a Markov chain whose transition law depends only on $t$ and $j$. This chain is the comparison chain of the \hyperref[sec:overview]{proof overview}. Note that the conditions $d_t<n$ and $(J-1)^2\le n\cdot d_t$ in the following lemma ensure that $1-d_t/n+j^2/n^2$ is a probability for every $0<j<J$.
+
+\begin{lemma}[Product bound]
+\label{lem:witness}
+Fix integers $1\le J\le n$ and $H\ge0$, and numbers $d_t<n$ for $0\le t\le H$ with $(J-1)^2\le n\cdot d_t$. Consider the Markov chain on $\{0,\dots,J\}$, absorbed at $0$ and $J$, whose size after round $t+1$, given size $0<j<J$ after round $t$, is
+\[
+ \mathcal K_j(t):=\min\qty{J,\ \Bin\qty(n-j,\frac{j^2}{n^2})+\Bin\qty(j,\,1-\frac{d_t}{n}+\frac{j^2}{n^2})}
+\]
+with independent binomial random variables. We set $\mathcal K_0(t):=0$ and $\mathcal K_J(t):=J$. Select some opinions with integers $0\le k_i\le\min\{N_i(0),J\}$, and let $p_i$ be the
+probability that this chain started at $k_i$ reaches $J$
+within $H$ rounds. Then
+\[
+ \Prob\qty(T_J>H,\ D_t\le d_t\text{ for all }t\le H\text{ with }t<T_J)\le\prod_i(1-p_i)\le e^{-\sum_ip_i},
+\]
+and hence
+$\Prob(T_J>H)\le\prod_i(1-p_i)+\Prob\qty(D_t>d_t\text{ for some }t\le H\text{ with }t<T_J)$.
+\end{lemma}
+
+\begin{proof}
+Let $h(t,j)$ be the probability of avoiding $J$ through round $H$ from size $j$ at round $t$, extended by zero for $j\ge J$. Then $h(H,\cdot)=\mathbf1_{[0,J)}$ and, for $t<H$ and $0\le j<J$, $h(t,j)=\E[h(t+1,\mathcal K_j(t))]$. The next size $\mathcal K_j(t)$ is stochastically increasing in $j$. For $j<J$ and $D_t\le d_t$, the next size of an actual group of $j$ holders stochastically dominates $\mathcal K_j(t)$. We show both facts with a coupling in Appendix~\ref{app:proofs}. Backward induction on $t$ shows that every $h(t,\cdot)$ is nonincreasing.
+
+All products and sums over opinions in this proof are over the selected opinions. We compare the conditional expectation of $\prod_ih(t+1,N_i(t+1))$ given the past with $\prod_ih(t,N_i(t))$. We replace each agent's choice by independent Bernoulli indicators with the same opinion probabilities, one agent at a time. Fix all other choices and let $\tilde N_i$ be the size of group $i$ from those choices. Let $\mu_i$ be the agent's probability of choosing opinion $i$. If $h(t+1,\tilde N_i)=0$ for some $i$, the expected product is zero before and after the replacement. Otherwise set $u_i=1-h(t+1,\tilde N_i+1)/h(t+1,\tilde N_i)$, so $0\le u_i\le1$. The agent can increase at most one group size. Hence after dividing by $\prod_ih(t+1,\tilde N_i)$, the expected product is $1-\sum_i\mu_i\cdot u_i$. With independent indicators, it is $\prod_i(1-\mu_i\cdot u_i)$, which is at least as large by the union bound.
+
+After all replacements, the sizes are independent and their marginals are unchanged. While every group has fewer than $J$ holders and $D_t\le d_t$, each actual group dominates its comparison chain, so the expected product after all replacements is at most $\prod_i h(t,N_i(t))$.
+
+We set the product to zero from the first round in which some opinion reaches $J$ or $D_t>d_t$. The resulting process is
+\[
+ Z_t:=\mathbf1_{\{T_J>t,\ D_r\le d_r\text{ for all }r\le t\}}\cdot\prod_ih(t,N_i(t)).
+\]
+Setting the product to zero can only decrease its conditional expectation one round ahead, also in the round in which an opinion first reaches $J$. The indicator also detects a hit by an unselected opinion, which the product alone can miss. Hence $Z_t$ is a nonnegative supermartingale. Its terminal value $Z_H$ is the indicator of the event in the lemma, and its initial value is at most $\prod_i h(0,k_i)$. Taking expectations proves both bounds.
+\end{proof}
+We first bound one success probability $p_i$ from below and then count the groups to which this bound applies.
+
+\subsection{Success probability of one comparison chain}
+\label{sec:tilt}
+\label{sec:control}
+
+We give a lower bound on the probability that the comparison chain of a single group reaches the target within slightly more than $(\pi^2/4)\cdot n/\log n$ rounds. We assume that $\overline D_t$ remains at most a constant above the trajectory of the group, which Lemma~\ref{lem:trials} verifies for a suitable group.
+This hypothesis keeps the killing rate defined below small while the bulk stays near the trajectory.
+
+
+
+To recover the pure birth process of Section~\ref{sec:lower} despite the losses, we split the comparison chain into two parts (Figure~\ref{fig:split}). Recall from Section~\ref{sec:amplify} that each round of the comparison chain at size $j$ adds a holder with probability approximately $j^2/n$ and removes one with probability approximately $j\cdot d_t/n$, where $d_t$ is the schedule. We replace this discrete-time chain by the continuous-time chain with the same rates, whose size changes by one at a time. We write its size as $\mathcal B+\mathcal E$, where the \emph{excess} $\mathcal E$ starts from one holder and the \emph{bulk} $\mathcal B$ contains the remaining holders. We split the birth rate and the death rate as
+\begin{equation}\label{eq:split}
+ \frac{(\mathcal B+\mathcal E)^2}{n}=\frac{\mathcal B^2+2\mathcal B\cdot\mathcal E}{n}+\frac{\mathcal E^2}{n},\qquad
+ \frac{(\mathcal B+\mathcal E)\cdot d_t}{n}=\frac{\mathcal B\cdot d_t+\mathcal E\cdot\min(d_t,2\mathcal B)}{n}+\frac{\mathcal E\cdot(d_t-2\mathcal B)_+}{n}.
+\end{equation}
+Here $x_+:=\max(x,0)$.
+By construction, the excess starts from one holder and has no deaths, and its birth rate $\mathcal E^2/n$ involves neither the bulk nor the schedule. Hence it is exactly the pure birth process of Section~\ref{sec:lower}, whatever the start is. By Lemma~\ref{lem:shortclock}, for any fixed $c>0$, it reaches the target by time $c\cdot n/\log n$ with probability at least $n^{-\pi^2/(4c)-o(1)}$. The bulk receives the cross term $2\mathcal B\cdot\mathcal E/n$ as additional births and absorbs the deaths $\mathcal E\cdot\min(d_t,2\mathcal B)/n$ of the excess. Its drift is thus at least $\mathcal B\cdot(\mathcal B-d_t)/n$, the drift of a group of size $\mathcal B$ on its own.
+We use this inequality to bound the expected shortfall of the bulk below the trajectory of its group. We assign the remaining death rate $\mathcal E\cdot(d_t-2\mathcal B)_+/n$ to a separate clock, the killing clock. This rate is positive only while the bulk is less than $d_t/2$. When the clock rings, the chain loses a holder and the split ends. If the excess reaches the target within the horizon, then the size $\mathcal B+\mathcal E$ reaches it at least as early. We count a success only if the clock has not rung before the size reaches the target.
+
+The main step in the proof of Lemma~\ref{lem:tilt} is to show that, given the entire excess path, the probability that the killing clock has not rung when the target or the horizon is reached is at least $e^{-O(\log^{3/4}n)}=n^{-o(1)}$.
+Indeed, $(d_t-2\mathcal B)_+$ is at most a constant plus $\log^{3/4}n$ plus twice the shortfall of the bulk below the trajectory of the group, and the mean of this shortfall is $O(\log^{3/4}n)$. As $\mathcal E<J=O(\log n)$ and the horizon is $O(n/\log n)$, the integrated killing rate has mean $O(\log^{3/4}n)$, and we conclude by Jensen's inequality. The term $\log^{3/4}n$ in the schedule $d_t=\overline D_t+\log^{3/4}n$ allows for the tracking error of Lemma~\ref{lem:energy}. Hence the losses do not change the exponent in the lower bound.
+
+\input{figures/bulk_excess.tex}
+
+
+\begin{lemma}[Growth of the excess]
+\label{lem:tilt}
+Fix $K\ge1$, $C_1\ge0$, $U>\pi^2/4$ and $\rho>\pi^2/(4U)$, and set $H:=\lfloor U\cdot n/\log n\rfloor$. Let $\overline N_i$ be trajectories on $[0,H]$
+that remain below $K\log n$, set $d_t:=\overline D_t+\log^{3/4}n$ as in Lemma~\ref{lem:energy} and let $J\le K\log n$
+be an integer. Let $i_0$ be a group with $1\le j_0:=N_{i_0}(0)<J$ and
+\[
+ \overline D_t\le\overline N_{i_0}(t)+C_1\qquad\text{for all integers }0\le t\le H .
+\]
+For sufficiently large $n$ depending only on $K$, $C_1$, $U$ and $\rho$, the chain of Lemma~\ref{lem:witness} with target $J$, schedule $d_t$ and initial size $j_0$ reaches $J$ within $H$ rounds with probability at least $n^{-\rho}$.
+\end{lemma}
+
+\begin{proof}
+
+
+We use the schedule $d_t=\overline D_t+\log^{3/4}n$ for all real $t\in[0,H]$. Since $\log^{3/4}n\le d_t\le K\log n+\log^{3/4}n$ and $J\le K\log n$, for sufficiently large $n$, we have $d_t<n$ and $(J-1)^2\le n\cdot d_t$, so the chain is well defined.
+
+We first replace the discrete-time chain by the continuous-time chain with birth rate $j^2/n$ and death rate $j\cdot d_t/n$, absorbed at $0$ and $J$.
+We show in Appendix~\ref{app:proofs} (paragraph ``One round of the comparison chain'') that the total variation distance between the state of the discrete-time chain after one round and the state of the continuous-time chain after one unit of time is $O(\log^4n/n^2)$, uniformly over starting states and rounds.
+We couple the two chains round by round until they first differ.
+Because $J$ is absorbing in both chains, whether a chain reaches $J$ by time $H$ depends only on its values at integer times, and the probabilities that the two chains reach $J$ by time $H$ differ by $O(H\cdot\log^4n/n^2)=O(\log^3n/n)$.
+
+Write the size of the continuous-time chain as $\mathcal B+\mathcal E$, initially $(j_0-1)+1$.
+We run $\mathcal E$ as a pure birth process of rate $\mathcal E^2/n$, stopped at $J$. We give $\mathcal B$ the
+birth and death rates
+\begin{equation}\label{eq:bulk-rates}
+ \frac{\mathcal B^2+2\mathcal B\cdot\mathcal E}{n},\qquad \frac{\mathcal B\cdot d_t+\mathcal E\cdot\min(d_t,2\mathcal B)}{n},
+\end{equation}
+and add a separate killing rate $\mathcal E\cdot(d_t-2\mathcal B)_+/n$. Until the killing clock rings or the size reaches $J$, every birth
+increases the size by one and every bulk death decreases it by one. If killing is treated as a death and the size afterwards follows the original rates of the continuous-time chain, the size has exactly the birth rate $j^2/n$ and the death rate $j\cdot d_t/n$ until it reaches $J$. By \eqref{eq:split}, the birth rates of the bulk and the excess sum to $(\mathcal B+\mathcal E)^2/n$ and the death and killing rates sum to $(\mathcal B+\mathcal E)\cdot d_t/n$, and both sums depend only on the size and the time. Note that the bulk remains nonnegative because its death rate vanishes at zero.
+
+We construct $\mathcal E$ from its own exponential waiting times and the jumps of the bulk from two independent Poisson processes of rate $2K^2\cdot\log^2n/n$, which bounds both rates \eqref{eq:bulk-rates} for sufficiently large $n$. At each arrival, a fresh independent uniform variable decides acceptance with probability equal to the current rate divided by $2K^2\cdot\log^2n/n$, and we stop the bulk once the size reaches $J$. The killing clock rings when the integrated killing rate exceeds an independent exponential variable of mean one. Given the paths of the bulk and the excess generated without killing, the clock has the stated killing rate until it rings or the size reaches $J$.
+Almost surely, no two of these random times coincide. Thus the construction has exactly the stated rates.
+The rate of $\mathcal E$ does not involve $\mathcal B$. Therefore $\mathcal E$ is itself a Markov chain, and given its entire path, the bulk without killing is a birth and death chain whose rates \eqref{eq:bulk-rates} depend on time through that path.
+
+Let $\tau:=H\wedge\inf\{t:\mathcal B+\mathcal E\ge J\}$. By hypothesis, $d_t$ exceeds $\overline N_{i_0}$ by at most about $C_1+\log^{3/4}n$. The killing rate $\mathcal E\cdot(d_t-2\mathcal B)_+/n$ is thus small unless the bulk falls short of the trajectory $\overline N_{i_0}$. We prove the following lemma in Appendix~\ref{app:proofs} by bounding the expected square of the gap $(\overline N_{i_0}-\mathcal B)_+$ with Dynkin's formula and Gronwall's inequality.
+\begin{lemma}[Survival of the killing clock]
+\label{lem:survival}
+With the construction above and for sufficiently large $n$, given any path of the excess, the killing clock does not ring before $\tau$ with probability at least $e^{-O(\log^{3/4}n)}=n^{-o(1)}$. The threshold on $n$ and the constant in $O(\cdot)$ depend only on $K$, $C_1$ and $U$.
+\end{lemma}
+
+Finally, we combine this survival bound with the growth of the excess. We choose a fixed $c<U$ with $\pi^2/(4c)<\min(1,\rho)$, which is possible as $U>\pi^2/4$ and $U>\pi^2/(4\rho)$.
+As $J\le K\log n\le n$, Lemma~\ref{lem:shortclock} implies that $\mathcal E$ reaches $J$ by time $c\cdot n/\log n$ with probability at least $n^{-\pi^2/(4c)-o(1)}$, and $c\cdot n/\log n\le H$ for sufficiently large $n$. On each such path, we have $\mathcal B+\mathcal E\ge J$ by time $H$ as $\mathcal B\ge0$. Hence the size reaches $J$ by time $H$ if it survives until $\tau$. As Lemma~\ref{lem:survival} holds given any path of the excess, the discrete-time chain reaches $J$ within $H$ rounds with probability at least the product of the two bounds minus the coupling error, that is, at least $n^{-\pi^2/(4c)-o(1)}-O(\log^3n/n)$. This lower bound is at least $n^{-\rho}$ for sufficiently large $n$, since $\pi^2/(4c)<\rho$ and since $\pi^2/(4c)<1$ makes the first term much larger than the error $O(\log^3n/n)$.
+\end{proof}
+
+
+\subsection{Many groups from a common initial size}
+\label{sec:trials}
+
+We choose a common initial size $j_0$ for which Lemma~\ref{lem:tilt} applies and many groups have at least $j_0$ holders.
+We take $j_0$ as large as possible such that the groups of at least $j_0$ holders contain at least $n/\log n$ agents. The larger groups then contain fewer than $n/\log n$ agents. While all trajectories remain below $3L\log n$, the trajectories of these larger groups add at most a constant to $\overline D_t$. If $M<L\log n$, at least $n/(L\log^2n)$ groups have at least $j_0$ holders, since together they contain at least $n/\log n$ agents and each has fewer than $L\log n$ holders.
+
+\begin{lemma}[Many groups from a common initial size]
+\label{lem:trials}
+Fix $L\ge1$ and $U>\pi^2/4$, set $H:=\lfloor U\cdot n/\log n\rfloor$ and suppose that $n\ge3$ and that every trajectory remains below $3L\log n$ on $[0,H]$. Let $j_0$ be the largest $j$ with $\sum_{i:N_i(0)\ge j}N_i(0)\ge n/\log n$. Then the following hold.
+\begin{enumerate}[label=(\roman*)]
+\item Some group $i_0$ has exactly $j_0$ holders initially.
+\item With $C_1:=3L\cdot e^{3LU}$, we have
+\begin{equation}\label{eq:center-gap}
+ \overline D_t\le\overline N_{i_0}(t)+C_1\qquad\text{for all real }t\in[0,H].
+\end{equation}
+\item If $M<L\log n$, then at least $n/(L\log^2n)$ groups have $N_i(0)\ge j_0$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+The sum is $n\ge n/\log n$ at $j=1$, so $j_0$ exists. Hence the groups with $N_i(0)>j_0$ contain fewer than $n/\log n$ agents and those with $N_i(0)\ge j_0$ at least $n/\log n$. Thus some group $i_0$ has exactly $j_0$ holders, which is (i).
+
+Recall from Section~\ref{sec:concentration} that the trajectories preserve their initial order. Thus the groups with $N_i(0)\le j_0$ have $\overline N_i\le\overline N_{i_0}$ at all times. Since the trajectories sum to $n$, their contribution to $\overline D_t$ is at most $\overline N_{i_0}$ (that is, $n^{-1}\sum_i\overline N_i^2\le\overline N_{i_0}\cdot n^{-1}\sum_i\overline N_i\le\overline N_{i_0}$, with both sums over these groups). The other groups initially contain fewer than $n/\log n$ agents in total, and $\overline N_i(t)\le e^{3L\log n\cdot H/n}\cdot N_i(0)$ (Section~\ref{sec:concentration}). As $\overline N_i(t)\le3L\log n$, their contribution to $\overline D_t$ is at most $3L\log n\cdot e^{3L\log n\cdot H/n}/\log n\le3L\cdot e^{3LU}$, which gives (ii).
+
+For (iii), the groups with $N_i(0)\ge j_0$ contain at least $n/\log n$ agents, at most $L\log n$ each.
+\end{proof}
+
+The constant $C_1$ does not depend on the start. Section~\ref{sec:casea} treats the time after some group reaches the target. In Section~\ref{sec:casec}, we then apply Lemma~\ref{lem:tilt} using (ii) and Lemma~\ref{lem:witness} to the groups in (iii).
+
+\subsection{Completion from a large group}
+\label{sec:casea}
+
+We show that once some group has $L\log n$ holders for a large constant $L$, consensus is reached within $\varepsilon\cdot n/\log n$ additional rounds with high probability (Lemma~\ref{lem:largefinish}). For the final phase, we use the following result from the literature.
+
+\begin{theorem}[Completion, Theorem~3 of \citealp{darchivio2026density}]
+\label{thm:completion}
+There is a constant $C_0$ such that for sufficiently large $n$, every start whose largest group has $M\ge C_0\log^2n$ holders reaches consensus within $C_0\cdot n\log n/M$ rounds with probability at least
+$1-n^{-2}$.
+\end{theorem}
+
+Note that \citet{darchivio2026density} uses the model of Section~\ref{sec:intro}, with synchronous rounds in which each agent samples two agents independently and uniformly, itself included, for any number of opinions. In that paper, \emph{with high probability} means probability at least $1-n^{-2}$, and Theorems~3 and~5 are Theorems~5.1 and~5.3 of its arXiv version.
+
+\begin{lemma}[Completion from a large group]
+\label{lem:largefinish}
+For any $\varepsilon>0$, there is $L_\varepsilon\ge1$ such that
+the supremum of $\Prob(T>\varepsilon\cdot n/\log n)$ over starts whose largest group has
+at least $L_\varepsilon\log n$ holders is $n^{-\Omega(1)}$. For every start, every integer $J$ with $L_\varepsilon\log n\le J\le n$
+and every integer $H\ge0$, $\Prob(T>H+\varepsilon\cdot n/\log n)$ is at most $\Prob(T_J>H)$ plus this supremum.
+\end{lemma}
+
+The proof iterates the following lemma, which we prove in Appendix~\ref{app:proofs}.
+\begin{lemma}[Growth of the largest group]
+\label{lem:supportincrement}
+Set $\alpha:=10^{-4}$ and fix $C_2\ge C_0$, where $C_0$ is the constant of Theorem~\ref{thm:completion}. For sufficiently large $n$ depending only on $C_2$ and for every start whose largest group has size $m$ with
+$\log n\le m<C_2\cdot\log^2n$, some group reaches $J:=m+b$ holders, where $b:=\lceil\alpha\sqrt{m\cdot\log n}\rceil$,
+within $2\lceil n/m\rceil$ rounds except with probability at most $3n^{-\alpha^2/100}$.
+\end{lemma}
+
+Each application of Lemma~\ref{lem:supportincrement} is one stage. We sketch its proof.
+\begin{itemize}
+\item If we hold the rates fixed, a group of $m$ holders gains about $m$ holders in roughly $n/m$ rounds and loses about $D_t$ holders, where $D_t<m+b$. Its fluctuations are therefore of order $\sqrt m$, and its drift is small only for $D_t$ near $m$.
+\item While $D_t<m-8b$, we follow a group that is largest at the start of the stage, whose drift at size $j\ge m-b$ is $j\cdot(j-D_t)/n\ge7b\cdot(m-b)/n$.
+Except with probability $2n^{-\alpha^2/100}$, some group reaches $J$ or $D_t\ge m-8b$ within $\lceil n/m\rceil$ rounds. If $D_t\ge m-8b$ while all sizes are below $J$, let $\chi$ be the fraction of agents in groups of size at least $m-16b$. Before some group reaches $J$, $D_t$ is the mean size of the group of a uniformly random agent, so $m-8b\le D_t\le m-16b+17b\cdot\chi$ and $\chi\ge8/17$. Hence $\Omega(n/m)$ groups have size close to the maximum.
+For $n/m$ independent identically distributed normal variables with standard deviation of order $\sqrt m$, the maximum typically exceeds the mean by order $\sqrt{m\cdot\log n}$. This suggests the choice of $b$, and Lemma~\ref{lem:supportincrement} proves an increase of at least $b$. Its proof raises the birth probability of a walk from $m-16b$, whose success implies that the comparison chain reaches $J$, to that of a group of $m+20b$ holders. Cauchy--Schwarz bounds the cost, and each comparison chain succeeds with probability at least $n^{-1/4}$. These success probabilities sum to $\Omega(n/m)\cdot n^{-1/4}=\Omega(n^{3/4}/m)$. The product bound then shows that the probability that no group reaches $J$ within the following $\lceil n/m\rceil$ rounds is at most $\exp(-\Omega(n^{3/4}/m))$.
+\end{itemize}
+We stop the stages once some group reaches $\lceil C_2\log^2n\rceil$ holders for a constant $C_2\ge\max\{C_0,2C_0/\varepsilon\}$. Theorem~\ref{thm:completion} then shows that consensus is reached within $\varepsilon\cdot n/(2\log n)$ further rounds, except with probability $n^{-2}$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:largefinish}]
+With this $C_2$, we iterate Lemma~\ref{lem:supportincrement} until the maximum group size reaches $\lceil C_2\cdot\log^2n\rceil$, and each stage starts from the maximum reached by the previous stage.
+A successful stage from $m$ ends at $m'\ge m+b$ and takes at most $4n/m$ rounds. Because $b\le m$, we have
+\[
+ \frac1{\sqrt m}-\frac1{\sqrt{m'}}\ge\frac{b}{4m^{3/2}}
+ \ge\frac{\alpha\sqrt{\log n}}{4m}.
+\]
+Summing yields at most $16n/(\alpha\cdot\sqrt{M\cdot\log n})$ rounds.
+This is at most $\varepsilon\cdot n/(2\log n)$ if $M\ge L_\varepsilon\log n$ and $L_\varepsilon\ge(32/(\alpha\cdot\varepsilon))^2$. Until the first failed stage, at most $\lceil C_2\cdot\log^2n\rceil$ stages start before some group reaches this size. By the strong Markov property and Lemma~\ref{lem:supportincrement}, each stage fails with probability at most $3n^{-\alpha^2/100}$ given the past. These probabilities sum to at most $3\cdot\lceil C_2\cdot\log^2n\rceil\cdot n^{-\alpha^2/100}=n^{-\Omega(1)}$, and the use of Theorem~\ref{thm:completion} adds $n^{-2}$.
+The second claim follows from the first at time $T_J$ on the event $\{T_J\le H\}$, by the strong Markov property.
+\end{proof}
+
+\subsection{Proof of the uniform upper bound}
+\label{sec:casec}
+
+The following lemma handles the case in which some trajectory reaches $3L\log n$ within the horizon. Corollary~\ref{cor:seed} also uses
+this lemma.
+
+\begin{lemma}[A trajectory that reaches $3L\log n$]
+\label{lem:largecenter}
+Fix $\varepsilon>0$, $C\ge1$ and $L\ge L_{\varepsilon/4}$, with $L_{\varepsilon/4}$ from Lemma~\ref{lem:largefinish}. If the largest of the trajectories solving \eqref{eq:centers} first reaches $3L\log n$ at a
+time $t_1\le C\cdot n/\log n$, then $T\le t_1+\varepsilon\cdot n/(4\log n)$ except with probability $n^{-\Omega(1)}$, where the exponent and the threshold depend only on $\varepsilon$, $L$ and $C$.
+\end{lemma}
+
+In the proof (see Appendix~\ref{app:proofs}), we bound the random deviation of an initially largest group from its trajectory by Lemma~\ref{lem:bernstein}, and by a discrete Gronwall inequality, this group remains within $L\log n/2$ of its trajectory until some group reaches $2L\log n$ holders. Since $3L\log n-L\log n/2>2L\log n$, some group reaches $2L\log n$ holders by the time this trajectory reaches $3L\log n$, with high probability.
+Lemma~\ref{lem:largefinish} for $\varepsilon/4$ then bounds $T$, as $2L\ge L_{\varepsilon/4}$.
+
+
+\begin{proof}[Proof of Theorem~\ref{thm:main}(a)]
+Fix $\varepsilon>0$, set $L=\max(1,L_{\varepsilon/4})$, $U=\pi^2/4+\varepsilon/2$ and $H=\lfloor U\cdot n/\log n\rfloor$, and choose $\pi^2/(4U)<\rho<1$. If $M\ge L\log n$, Lemma~\ref{lem:largefinish} with $\varepsilon/4$ in place of $\varepsilon$ shows that $T\le\varepsilon\cdot n/(4\log n)$ with high probability. Otherwise $M<L\log n$, and we consider two cases according to whether some trajectory reaches $3L\log n$ by time $H$. All constants depend only on $\varepsilon$.
+
+\emph{Case 1: Many groups.} Suppose that every trajectory remains below $3L\log n$ on $[0,H]$. Let $j_0$, $i_0$ and $C_1$ be as in Lemma~\ref{lem:trials}, so \eqref{eq:center-gap} holds. Let $K:=3L+1$, $J:=\lceil2L\log n\rceil$ and $d_t:=\overline D_t+\log^{3/4}n$ as in Lemma~\ref{lem:energy}. The trajectories remain below $K\log n$, $J\le K\log n$ and $j_0\le M\le L\log n<J$. Hence
+Lemma~\ref{lem:tilt} shows that the chain of Lemma~\ref{lem:witness} started at $j_0$ reaches $J$ within $H$ rounds with probability at least $n^{-\rho}$. Since $\log^{3/4}n\le d_t\le K\log n+\log^{3/4}n$, the hypotheses $d_t<n$ and $(J-1)^2\le n\cdot d_t$ of Lemma~\ref{lem:witness} hold for sufficiently large $n$.
+
+We select all groups with $N_i(0)\ge j_0$ and set $k_i:=j_0$, keeping the schedule $d_t$ of the original start. By Lemma~\ref{lem:trials}(iii), there are at least $n/(L\log^2n)$ of them. The comparison chain is the same for each selected group, so each $p_i$ is at least $n^{-\rho}$. Hence the $p_i$ sum to at
+least $n^{1-\rho}/(L\log^2n)\ge\log n$ for sufficiently large $n$. Since $J\le J'=\lceil(K+1)\log n\rceil$, we have $T_J\le T_{J'}$, and Lemma~\ref{lem:energy} with $C:=U$ bounds the probability that $D_t>d_t$ for some $t\le H$ with $t<T_J$ by $O(\log^2n/n)$. Lemma~\ref{lem:witness} then yields $\Prob(T_J>H)\le e^{-\log n}+O(\log^2n/n)=n^{-\Omega(1)}$. As $J\ge L_{\varepsilon/4}\log n$ and
+$H+\varepsilon\cdot n/(4\log n)\le(\pi^2/4+3\varepsilon/4)\cdot n/\log n$, Lemma~\ref{lem:largefinish} with $\varepsilon/4$ in place
+of $\varepsilon$ gives the required bound on $T$.
+
+\emph{Case 2: A trajectory reaches $3L\log n$.} Suppose that some trajectory reaches $3L\log n$ by time $H$. Then the largest trajectory first reaches $3L\log n$ at some time $t_1\le H\le U\cdot n/\log n$. Hence
+Lemma~\ref{lem:largecenter} with $C:=U$ gives $T\le H+\varepsilon\cdot n/(4\log n)\le(\pi^2/4+3\varepsilon/4)\cdot n/\log n$ with high probability.
+
+Every start with $M<L\log n$ is in one of these two cases, and in each case the failure probability is $n^{-\Omega(1)}$.
+\end{proof}
+
+\begin{proof}[Proof of the probability bounds in Theorem~\ref{thm:main}]
+Both bounds follow by fixing the constants in Theorem~\ref{thm:lower} and the uniform upper bound.
+For the lower bound, if $\varepsilon\ge\pi^2/4$, set $\eta_\varepsilon:=\frac12$. Every start whose largest group has
+fewer than $n$ holders has $T\ge1$. The event $\{T\le(\pi^2/4-\varepsilon)\cdot n/\log n\}$ is then empty. Otherwise set $c:=\pi^2/4-\varepsilon$ and
+$\delta:=(\pi^2/(4c)-1)/2>0$, and let $\eta_\varepsilon$ be the $\eta$ of Theorem~\ref{thm:lower} for these $c$ and $\delta$.
+For starts whose largest group has at most $\eta_\varepsilon\log n$ holders, that theorem with target $n$ gives
+$\Prob(T\le c\cdot n/\log n)\le n^{1-\pi^2/(4c)+\pi^2\log n/(4c^2n)+\delta}=n^{-\delta+o(1)}$, as $1-\pi^2/(4c)=-2\delta$. Hence both bounds hold for sufficiently large $n$ once $c_\varepsilon$ is less than the exponent in the uniform upper bound and, if $\varepsilon<\pi^2/4$, also below $\delta/2$.
+\end{proof}
+
+For blocks of $\lceil(\pi^2/4+\varepsilon)\cdot n/\log n\rceil$ rounds, let $\beta_n$ be the largest probability over starts of no consensus within one block. By the Markov property, more than $r$ blocks are needed with probability at most $\beta_n^r$. Since $\beta_n=o(1)$, the expected number of blocks is at most $1/(1-\beta_n)=1+o(1)$, and Theorem~\ref{thm:lower} provides the matching lower bound for the all-distinct start. With $\varepsilon=1$, the same argument yields a geometric tail for $T\log n/n$, uniformly over starts (Appendix~\ref{sec:moments}). Thus any fixed positive moment of $T\log n/n$ is bounded uniformly in $n$ and the start, and these moments converge whenever $T\log n/n$ converges in probability to a constant.
+
+\section{Further results}
+\label{sec:corollaries}
+
+Appendix~\ref{app:sec-four} gives the proofs of Corollaries~\ref{cor:seed} and~\ref{cor:diversity} and Proposition~\ref{prop:qlower}.
+
+\subsection{One logarithmic seed}
+
+\begin{corollary}[One logarithmic seed]
+\label{cor:seed}
+Suppose one opinion, the seed, starts with $M$ holders, where
+$M/\log n\to\lambda>0$, and the largest other group has $o(\log n)$ holders.  Then
+$T\log n/n\to\min\{\pi^2/4,\,1/\lambda\}$ in probability, and $\E[(T\log n/n)^\gamma]\to\min\{\pi^2/4,\,1/\lambda\}^\gamma$ for any fixed $\gamma>0$. The seed becomes the consensus opinion with
+probability tending to one if $\lambda>4/\pi^2$ and to zero if $\lambda<4/\pi^2$.
+\end{corollary}
+
+The growth time $S_{M,n}$ of Section~\ref{sec:lower} from $M$ to $n$ holders has mean approximately $1/M$ and relative standard deviation $O(M^{-1/2})$.
+As in the \hyperref[sec:overview]{proof overview}, the pure birth process for the seed thus reaches $n$ holders after roughly $n/M\approx n/(\lambda\log n)$ rounds. For the small groups, the \hyperref[sec:overview]{proof overview} suggests roughly $(\pi^2/4)\cdot n/\log n$ rounds, the time of the first explosion among $n^{1-o(1)}$ pure birth processes.
+The consensus time is close to the smaller of these two times, and they coincide at $\lambda=4/\pi^2$. Fix $c$ strictly between the two constants when they differ. With probability $1-o(1)$, consensus occurs by round $\lfloor c\cdot n/\log n\rfloor$. By that round, with probability $1-o(1)$, the seed has fewer than $n$ holders if $c<1/\lambda$, and each other group does if $c<\pi^2/4$.
+
+In the proof, Lemma~\ref{lem:comparison} gives a lower bound of about $n/M$ rounds for the seed to reach $n$ holders, and Theorem~\ref{thm:lower} gives the lower bound for the other groups. For the upper bound, let $k=o(\log n)$ be the largest initial size among the other groups. Each of their trajectories $z$ satisfies $z'\le z^2/n$, so $z(t)\le k/(1-k\cdot t/n)=o(\log n)$ for $t=O(n/\log n)$. These trajectories sum to at most $n$ and thus add $o(\log n)$ to $\overline D_t$. The seed's trajectory $y$ adds $y^2/n=o(\log n)$ until it reaches $3L\log n$. As $y\ge M$, we obtain $-\dv{t}(1/y)=(1-\overline D_t/y)/n\ge(1-o(1))/n$, so $y$ reaches $3L\log n$ within $(1+o(1))\cdot n/M$ rounds. Lemma~\ref{lem:largecenter} bounds the remaining time, and Theorem~\ref{thm:main} gives $\pi^2/4$.
+
+\subsection{Surviving opinions}
+\label{sec:diversity}
+
+Let $\mathcal N_t:=\#\{i:N_i(t)>0\}$ be the number of opinions present after $t$
+rounds. An opinion that vanishes never returns, so $\mathcal N_t$ is nonincreasing.
+
+\begin{corollary}[Surviving opinions]
+\label{cor:diversity}
+Let $\varepsilon\in(0,1)$. If the largest initial group has $o(\log n)$ holders, then
+$\mathcal N_{\lfloor(1-\varepsilon)\cdot T\rfloor}/\mathcal N_0\to1$ in probability, and there is a constant $R$, depending only on $\varepsilon$, such that with probability $1-o(1)$ every group has
+fewer than $R\log n$ holders at that time.
+\end{corollary}
+
+We sketch the proof. By Theorem~\ref{thm:lower}, for sufficiently large $R$, every group remains below $J:=\lceil R\log n\rceil$ through $H:=\lfloor(1-\varepsilon/2)\cdot(\pi^2/4)\cdot n/\log n\rfloor$ rounds with probability $1-o(1)$. Consider one initial holder of each opinion. An opinion vanishes only after this holder first leaves, which happens in round $t+1$ with conditional probability at most $D_t/n$. In \eqref{eq:collision-mean} of Appendix~\ref{app:proofs}, we show that $\E\qty[D_t\mathbf1_{\{t<T_J\}}]\le e^{3Jt/n}\cdot D_0$. Hence the expected sum of these probabilities over the rounds $t<\min(H,T_J)$ is at most $(H\cdot D_0/n)\cdot e^{3JH/n}=o(1)$,
+as $D_0=o(\log n)$ and $J\cdot H/n=O(R)$. Averaging over the opinions and applying Markov's inequality gives $\mathcal N_H/\mathcal N_0\to1$ in probability.
+By Theorem~\ref{thm:main} and the first step, $\lfloor(1-\varepsilon)\cdot T\rfloor\le H<T_J$ with probability $1-o(1)$. Both claims follow.
+
+\subsection{Samples of size $q$}
+\label{sec:qlower}
+
+The lower bound generalizes to larger samples. Let $q\ge2$ be an integer. In the $q$-sample rule, each agent independently samples $q$ agents uniformly at random with replacement, possibly including itself, and adopts their opinion if all $q$ samples agree. Otherwise it keeps its own. As before, all agents update simultaneously and $T$ is the consensus time. For $q=2$, this is 2-Choices.
+This unanimity condition is that of the nonlinear $q$-voter model of \citet{castellano2009nonlinear}. For fixed $q$, the general lower bound of \citet[Theorem~8.4, Eq.~(52)]{damore2026tradeoff} gives only $\Omega(n/\log n)$ rounds from the all-distinct start.
+A group of $j\ll n$ holders gains approximately $j^q/n^{q-1}$ holders per round. 
+The corresponding pure birth process waits $E_j/j^q$ at size $j$, in units of $n^{q-1}$ rounds.
+
+\begin{proposition}[Lower bound for $q$ samples]
+\label{prop:qlower}
+Let $q\ge2$ be an integer and set
+\[
+ \mathcal C_q:=(q-1)^{q-1}\cdot\qty(\frac{\pi}{q\sin(\pi/q)})^q .
+\]
+In the $q$-sample rule, if all groups start with $o(\log n)$ holders, then $\Prob\qty(T\le c\cdot(n/\log n)^{q-1})\to0$ for any fixed $c<\mathcal C_q$.
+\end{proposition}
+
+Here $\mathcal C_2=\pi^2/4$, so for $q=2$ this is the last claim of Theorem~\ref{thm:lower}. Also $\mathcal C_3=32\pi^3/(81\sqrt3)\approx7.07$ and $\mathcal C_4\approx41.1$.
+
+In the proof, we use the same argument as for Theorem~\ref{thm:lower}, with the factors $1+s/j^q$ in place of $1+s/j^2$. The only new calculation is the integral
+\[
+ \int_0^\infty\log\qty(1+\frac{s}{x^q})\,dx=q\cdot I_q\cdot s^{1/q},\qquad I_q:=\int_0^\infty\frac{dy}{1+y^q}=\frac{\pi}{q\sin(\pi/q)} ,
+\]
+which replaces $\pi\sqrt s$. For $0<c<\mathcal C_q$, we choose $s^{1/q}=(I_q/c)^{1/(q-1)}\cdot\log n$ to minimize the first two terms in the exponent and obtain $\Prob(T\le c\cdot(n/\log n)^{q-1})\le n^{1-(\mathcal C_q/c)^{1/(q-1)}+o(1)}$. Since $c<\mathcal C_q$, the exponent is eventually negative.
+
+\begin{theorem}[Matching upper bound for $q$ samples, proved in Lean]
+\label{thm:qupper}
+Let $q\ge3$ be an integer and $\varepsilon>0$. In the $q$-sample rule, $\Prob\qty(T>(\mathcal C_q+\varepsilon)\cdot(n/\log n)^{q-1})\le n^{-\Omega(1)}$ uniformly over starts, where the exponent depends only on $q$ and $\varepsilon$. In particular, if the largest initial group has $o(\log n)$ holders, then $T\cdot(\log n/n)^{q-1}\to\mathcal C_q$ in probability.
+\end{theorem}
+
+For $q=2$, this is part of Theorem~\ref{thm:main}. We have proved Theorem~\ref{thm:qupper} in Lean (Appendix~\ref{app:lean}), and this report gives only a sketch of that proof. The second claim follows from the first and Proposition~\ref{prop:qlower}.
+
+The Lean proof follows Section~\ref{sec:upper} with $j^q$ in place of $j^2$. The trajectories and the product bound carry over with the new rates. The excess gains one holder per round with probability $1-(1-(\mathcal E/n)^q)^{n-J}$. We compare its geometric waiting times with exponential variables and use the tilt of Lemma~\ref{lem:shortclock} with factors $1+s/j^q$. For fixed $c>\mathcal C_q$ and $J=O(\log n)$, the excess then reaches $J$ within $c\cdot(n/\log n)^{q-1}$ rounds with probability at least $n^{-(\mathcal C_q/c)^{1/(q-1)}-o(1)}$, where $(\mathcal C_q/c)^{1/(q-1)}<1$. The stages of Lemma~\ref{lem:supportincrement} carry over with new constants and run until some group has at least $\log^5n$ holders. The final phase needs a new argument, since \citet{darchivio2026density} covers only $q=2$.  With high probability, the process soon reaches a state whose largest group has $m\ge\log^5n/2$ holders and for which $n^{-1}\sum_iN_i(t)^q$ is at least $m^{q-1}/2$. With high probability, this sum stays above $(\log^5n/2)^{q-1}/8$ and all opinions then of size at most $\log^5n/32$ vanish within $O((n/\log^5n)^{q-1}\cdot\log n)$ rounds. At most $32n/\log^5n$ opinions remain, and a bound on the consensus time in terms of the number of opinions gives $O(n\cdot(32n/\log^5n)^{q-2}\cdot\log^2n)=O((n/\log n)^{q-1}\cdot\log^{11-4q}n)=o((n/\log n)^{q-1})$ further rounds with high probability.
+
+
+\section{Experiments}
+\label{sec:experiments}
+
+Theorem~\ref{thm:main} is asymptotic. Simulations at moderate $n$ cannot confirm its constant. We compare exact means for $n\le10$ and simulated medians of $T\log n/n$ for larger $n$.
+For $n\le10$, we solved the linear system for $\E_{\mathbf c}[T]$ exactly and found that
+the all-distinct start is the unique slowest one. Merging groups can nevertheless slow consensus down. For example, with five agents the start
+$(3,2)$ has a larger expected time than $(3,1,1)$.
+
+For larger $n$, we simulated the process. An agent samples opinion $i$ twice with probability $(N_i(t)/n)^2$, regardless of its own opinion. Thus $\Bin(n,D_t/n)$ agents have agreeing samples in a round. These agents are chosen uniformly, and each adopts opinion $i$ with probability proportional to $N_i(t)^2$. Simulating only these agents preserves the exact distribution of the process, and each round then updates $D_t$ agents in expectation instead of all $n$. This method agreed with a direct simulation on two starts with $12$ and $14$ agents ($30{,}000$ runs each, means within
+$1.86$ standard errors).
+
+At moderate $n$, the all-distinct medians in Table~\ref{tab:sweep} ranged from $2.119$ to $2.229$, below $\pi^2/4\approx2.47$. We also compared them with a finite-$n$ prediction. We treat each group as an independent birth and death chain in continuous time, started from its initial size, with birth rate $j^2/n$ and death rate $j\cdot D_0/n$,
+absorbed at $0$ and at $600$ holders. The matrix exponential of the rate matrix of each chain gives
+the exact distribution of the time at which that chain reaches $600$, and the prediction is the median of the
+smallest of these times plus $n\log(600/(600-D_0))/D_0$ rounds. Here the added term is the time in which the solution of $y'=y\cdot(y-D_0)/n$ grows from $600$ to infinity, and it approximates the time from $600$ holders to consensus. It is approximately $n/600$ rounds, at most $4.3\%$ of each simulated median consensus time in Table~\ref{tab:sweep}. We computed the predicted medians by linear interpolation on a grid of $1{,}600$ times.
+
+\begin{table}[!htb]
+\centering
+\caption{Median of $T\log n/n$ by start, with the finite-$n$ prediction in parentheses. Each entry used $200$ runs at $n=2^{16}$, $100$ at $n=2^{18}$ and $40$ at each larger $n$.}
+\label{tab:sweep}
+\small
+\setlength{\tabcolsep}{4pt}
+\begin{tabular}{@{}lccccc@{}}
+\toprule
+Start & $n=2^{16}$ & $n=2^{18}$ & $n=2^{20}$ & $n=2^{22}$ & $n=2^{24}$ \\
+\midrule
+All distinct & 2.119 (2.105) & 2.152 (2.131) & 2.127 (2.153) & 2.186 (2.173) & 2.229 (2.190) \\
+One seed, $0.95\cdot(4/\pi^2)\log n$ & 2.106 (2.088) & 2.147 (2.100) & 2.131 (2.139) & 2.157 (2.147) & 2.216 (2.177) \\
+Equal pairs & 1.695 (1.649) & 1.725 (1.689) & 1.729 (1.725) & 1.781 (1.757) & 1.793 (1.786) \\
+Equal groups, $\approx0.5\log n$ & 1.014 (0.993) & 1.058 (1.034) & 1.009 (0.991) & 0.970 (0.958) & 0.992 (0.990) \\
+Equal groups, $\approx\log n$ & 0.729 (0.710) & 0.726 (0.708) & 0.686 (0.677) & 0.685 (0.677) & 0.667 (0.654) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+We ran 6{,}340 simulations across 75 combinations of start and population size, from $n=2^{16}$ to $n=2^{24}$. Table~\ref{tab:sweep} shows five of these starts. In the seeded start, all other opinions are distinct. The sample standard deviation of $T\log n/n$ was at most $0.23$, and bootstrap
+standard errors of the medians were at most $0.06$. The decrease of the all-distinct median from $n=2^{18}$ to $n=2^{20}$ is smaller than the bootstrap standard error of either median.
+We found no clear evidence of a start slower than the all-distinct start. Only starts with one sub-threshold seed had larger medians than the all-distinct start at the same $n$, by at most $0.05$, and in each case the $95\%$ bootstrap confidence intervals for the two medians overlapped. The
+sub-threshold seed of Table~\ref{tab:sweep} ($M=4$, $5$, $5$, $6$ and $6$ at the five sizes) had medians within $0.03$ of the all-distinct medians. This agreement is consistent with Corollary~\ref{cor:seed}. This comparison does not test the threshold $\lambda=4/\pi^2$, because at these $n$ the estimate $n/M$ is at least $2.49\cdot n/\log n$ rounds.
+
+In separate runs over the seed size at $n=2^{18}$, with 80 runs for each seed size (Figure~\ref{fig:experiments}(b)), the median remained at the all-distinct level up to $M=5$ ($\lambda=0.40$), fell to $2.00$ at $M=6$ ($\lambda=0.48$) and then remained within $0.06$ of the prediction. For $\lambda\ge0.56$, the prediction exceeded $1/\lambda$ at this $n$. In these runs, the seed won $0$, $9$, $42$, $42$, $70$ and $79$ runs for $M=3$, $5$, $6$, $7$, $9$ and $12$, respectively. The transition in Corollary~\ref{cor:seed} was spread over $\lambda$ between about $0.4$ and $1$. Equal groups of
+about $0.5\log n$ or $\log n$ holders were faster, with medians of $T\log n/n$ close to $1.0$ and $0.7$, respectively (Table~\ref{tab:sweep}).
+
+The prediction was within $0.05$ of the
+simulated median for 74 of the 75 combinations, including those for the start in which each of the sizes $1,2,4,\dots$ up to the largest power of $2$ below $\log n$ accounts for approximately equally many agents. The exception, not in Table~\ref{tab:sweep}, was the seed of $5$ holders at $n=2^{24}$, with simulated median $2.265$ and prediction $2.187$. In the separate batch of $100$ runs at $n=2^{26}$ in Figure~\ref{fig:experiments}(a), the simulated median was $2.200$ and the prediction was $2.204$. At $n\approx10^{60}$, the all-distinct prediction reaches only $2.41$. The finite-$n$ prediction is therefore consistent with the gap of about $0.3$ between the medians and $\pi^2/4$ at moderate $n$. The simulation code and the Lean files are available online.\footnote{\url{https://github.com/viktormar123/two-choices-consensus}}
+
+\input{figures/experiments.tex}
+
+\section{Discussion and open questions}
+\label{sec:discussion}
+
+Figure~\ref{fig:race} illustrates how one unusually fast group can determine the consensus time while most groups remain small. For starts with small groups, most opinions survive almost to the end because an initial holder is unlikely to leave its group before any fixed fraction of the consensus time (Corollary~\ref{cor:diversity}).
+
+The order $n/\log n$ has a simple heuristic explanation. In the pure birth model, a group that starts from one holder typically needs order $n$ rounds to explode, and the probability that it does so within $u\cdot n$ rounds is roughly $e^{-\pi^2/(4u)}$ for small $u$. Among $n$ independent copies, the expected number of explosions reaches one when this probability is $1/n$, that is, when $u$ is about $\pi^2/(4\log n)$. Thus the factor $\log n$ is the logarithm of the number of competing groups.
+
+We believe that the slow convergence of the medians in Section~\ref{sec:experiments} is mainly due to a polylogarithmic factor. The probability that one pure birth process explodes within the horizon $c\cdot n/\log n$ is approximately $2\sqrt{\pi\log n/c}\cdot n^{-\pi^2/(4c)}$ (the explicit series in Appendix~\ref{app:proofs}). Setting $n$ times this probability equal to one yields a value of $c$ below $\pi^2/4$ by a relative amount of order $\log\log n/\log n$. We have not proved this rate, but the finite-$n$ prediction is consistent with it.
+
+We do not know the lower-order term or the fluctuations of $T$, or whether the all-distinct start is slowest for all sufficiently large $n$. The limit of the seed's winning probability at the threshold $\lambda=4/\pi^2$ is also unknown. Our results do not cover samples whose size grows with $n$, asynchronous updates or other graphs.
+
+As in prior upper bounds,
+our bound on the consensus time in Theorem~\ref{thm:main} fails only with probability $n^{-\Omega(1)}$, uniformly over starts.
+We have not tried to optimize this exponent or the other constants. In Lemma~\ref{lem:supportincrement}, each stage fails with probability at most $3n^{-\alpha^2/100}=3n^{-10^{-10}}$. In particular, our proof yields $c_\varepsilon$ below $10^{-10}$ in Theorem~\ref{thm:main}. The union bound over the stages in the proof of Lemma~\ref{lem:largefinish} is thus useful only for extremely large $n$.
+
+Our argument for the product bound (Lemma~\ref{lem:witness}) carries over to
+other rates, but the split into bulk and excess \eqref{eq:split} needs a cross term for the deaths of the excess. Rules like 3-Majority, which copy a sample when
+all samples differ, give small groups an expected number of new holders linear rather than quadratic in their size and need a new analysis.
+
+A written proof of Theorem~\ref{thm:qupper}, which uses the tilt of Lemma~\ref{lem:shortclock} with factors $1+s/j^q$, is left for future work.
+
+Theorems~\ref{thm:main} and~\ref{thm:lower}, Corollaries~\ref{cor:seed} and~\ref{cor:diversity}, Proposition~\ref{prop:qlower}, Theorem~\ref{thm:qupper} and Lemma~\ref{lem:shortclock} have also been formalized in the proof assistant Lean~4 with its library Mathlib (see Appendix~\ref{app:lean}). We also proved the cited Theorem~\ref{thm:completion} in Lean.
+
+\section{Use of AI}
+\label{sec:ai}
+
+The proofs were developed jointly by me and AI systems (ChatGPT Astra~6.2,
+Claude Opus~5.5 and Gemini~4 Neon). I proposed approaches and proof steps and
+used AI for literature search, for developing and simplifying arguments, for the simulation
+code and for drafting. AI systems drafted most of the text. I read all of it, directed the revisions and rewrote passages in my own wording. AI reviewers also checked the arguments, and AI systems wrote the Lean proofs described in Appendix~\ref{app:lean}. Simulations check the scale and
+finite-$n$ behavior, not the asymptotic constant. I have reviewed all proofs and all text in
+this report.
+
+\clearpage
+\bibliographystyle{plainnat}
+\bibliography{\harvardroot/../refs}
+
+\appendix
+
+\section{Deferred proofs}
+\label{app:proofs}
+
+We first state the cited concentration inequality. We then give the deferred proofs and several calculations used in the main text. We make no attempt to optimize constants that do not affect the leading term, and we sketch the most routine estimates.
+
+\subsection{A cited concentration inequality}
+In the proofs of Lemmas~\ref{lem:supportincrement} and~\ref{lem:largecenter}, we need exponential bounds for processes whose change in one round is
+at most a sum of small terms that are independent given the past, such as one term for each agent.
+We obtain them from Bernstein's inequality for martingales. We use it in the form of \citet{shimizu2025many}, who derive it from Freedman's inequality \citep{freedman1975tail}. The lemma numbers that we cite refer to the arXiv version of their paper.
+
+\begin{lemma}[Bernstein's inequality for martingales, from Lemmas~3.4 and~3.5 of \citealp{shimizu2025many}]
+\label{lem:bernstein}
+Let $\mathcal X_t$ be adapted to a filtration $(\mathcal F_t)$ with $\mathcal X_0=0$, let $\tau$ be a
+stopping time and let $\mathcal M,\mathcal V>0$ be numbers. Suppose that for every $t\ge0$, on $\{t<\tau\}$, the increment $\mathcal X_{t+1}-\mathcal X_t$ is at
+most a sum of finitely many terms that are independent given $\mathcal F_t$. Suppose also that each term is at most
+$\mathcal M$ in absolute value and has conditional mean $0$, and that their conditional second moments sum to at
+most $\mathcal V$. Then for every $v>0$ and every integer $H\ge1$,
+\[
+ \Prob\qty(\mathcal X_t\ge v\text{ for some }t\le H\wedge\tau)
+ \le\exp\qty(-\frac{v^2}{2\cdot(H\cdot\mathcal V+\mathcal M\cdot v/3)}) .
+\]
+\end{lemma}
+
+\begin{proof}
+By Lemma~3.4(i), (v) and~(ii) of \citet{shimizu2025many}, the sum of the terms satisfies their $(\mathcal M,\mathcal V)$-Bernstein condition given $\mathcal F_t$, and their Lemma~3.4(iv) implies that the increment, which is at most this sum, satisfies the one-sided form of this condition.
+Moreover, the increment has conditional mean at most $0$. Hence their Lemma~3.5(i), with drift $R=0$, horizon $H$, level $v$ and stopping time $\tau$, yields the claim.
+\end{proof}
+
+
+
+
+
+\subsection{Proofs and calculations for Sections~\ref{sec:intro} to~\ref{sec:upper}}
+\begin{proof}[Proof of Lemma~\ref{lem:shortclock}]
+We change the distribution of the $E_j$ by an exponential tilt, chosen so that the mean of $S$ lies just below $c/\log n$ and the event $S\le c/\log n$ becomes likely. The moment generating function then converts a lower bound on the probability of this event under the new distribution into one under the original distribution. Fix $\delta>0$ and $c'\in(0,c)$, depending only on $c$ and $\delta$, with $\pi^2c/(4c'^2)\le\pi^2/(4c)+\delta/2$. Such a $c'$ exists because the left side converges to $\pi^2/(4c)$ as $c'\to c$. We set $\sqrt s=\pi\log n/(2c')$.
+We show below that the mean of $S$ under the tilt is close to $c'/\log n$.
+
+The function $g(x)=\log(1+s/x^2)$ is decreasing on $(0,\infty)$ with integral $\pi\sqrt s$. Hence $g(j)\le\int_{j-1}^jg$, and summing yields $-\log\E[e^{-sS}]=\sum_{j\ge1}g(j)\le\pi\sqrt s$. That is, $\E[e^{-sS}]\ge e^{-\pi\sqrt s}$.
+
+Define the tilted distribution $\mathbb Q$ by $d\mathbb Q/d\Prob=e^{-sS}/\E[e^{-sS}]$. Note that this density is positive since $S<\infty$ almost surely. Thus an event has probability zero under $\mathbb Q$ if and only if it has probability zero under $\Prob$. The density is a product of one factor for each $E_j$. Under $\mathbb Q$, the $E_j$ therefore remain independent, and $E_j$ is exponential with rate $1+s/j^2$. Hence
+\[
+ \E_{\mathbb Q}[S]=\sum_{j\ge1}\frac{1}{j^2+s},\qquad \operatorname{Var}_{\mathbb Q}(S)=\sum_{j\ge1}\frac{1}{(j^2+s)^2}\le\frac{\E_{\mathbb Q}[S]}{s} .
+\]
+Since $x\mapsto1/(x^2+s)$ decreases, the sum $\E_{\mathbb Q}[S]$ lies between the integrals of this function over $(1,\infty)$ and $(0,\infty)$. The latter is $\pi/(2\sqrt s)=c'/\log n$, and the two integrals differ by the integral over $(0,1)$, which is at most $1/s$. Hence
+\[
+ \frac{c'}{\log n}-\frac1s\le\E_{\mathbb Q}[S]\le\frac{c'}{\log n},\qquad \operatorname{Var}_{\mathbb Q}(S)\le\frac{c'}{s\cdot\log n}=\frac{4c'^3}{\pi^2\log^3n} .
+\]
+
+Let $A=\{(2c'-c)/\log n\le S\le c/\log n\}$.  For sufficiently large $n$, we have $1/s\le(c-c')/(2\log n)$. Then $A$ contains the event that $S$ lies within $(c-c')/(2\log n)$ of its mean under $\mathbb Q$. Chebyshev's inequality yields $\mathbb Q(A^c)\le16c'^3/\qty(\pi^2\cdot(c-c')^2\cdot\log n)\le1/2$ for sufficiently large $n$.
+
+The definition of $\mathbb Q$ implies $\Prob(A)=\E[e^{-sS}]\cdot\E_{\mathbb Q}[e^{sS}\mathbf 1_A]$, and $e^{sS}\ge e^{s\cdot(2c'-c)/\log n}$ on $A$. Since $-\pi\sqrt s+s\cdot(2c'-c)/\log n=-\pi^2c\cdot\log n/(4c'^2)$, we obtain
+\[
+ \Prob\qty(S\le\frac c{\log n})\ge\Prob(A)\ge\frac12\cdot\exp\qty(-\pi\sqrt s+\frac{s\cdot(2c'-c)}{\log n})=\frac12\cdot n^{-\pi^2c/(4c'^2)}\ge n^{-\pi^2/(4c)-\delta}
+\]
+once $n^{\delta/2}\ge2$. Every threshold depends only on $c$ and $\delta$. Finally, $S_{1,J}\le S_{1,n}\le S$ for $J\le n$, which implies the same bound for $S_{1,J}$.
+\end{proof}
+
+\paragraph{Separate time windows.}
+We compare the bound on the entire sum $S$ in the \hyperref[sec:overview]{proof overview} with the bound obtained by giving each size $j$ its own time window $u_j$ and requiring $E_j/j^2\le u_j$ for every $j$. The best separate windows, found with a Lagrange multiplier, are $u_j=\log(1+j^2/s)/j^2$ for a parameter $s>0$. These windows give $\Prob(E_j/j^2\le u_j)=j^2/(j^2+s)$ and sum to approximately $\pi/\sqrt s$. Moreover, the logarithm of the product of these probabilities is roughly $-\pi\sqrt s$. For a total time $u$, choosing $s$ so that the separate windows sum to $u$ gives a probability of roughly $e^{-\pi^2/u}$, compared to $e^{-\pi^2/(4u)}$ when we bound the entire sum at once.
+
+\paragraph{One round of the comparison chain.}
+In the proof of Lemma~\ref{lem:tilt}, we replace the discrete-time chain by the continuous-time chain with birth rate $j^2/n$ and death rate $j\cdot d_t/n$, absorbed at $0$ and $J$. As in that proof, the schedule $d_t=\overline D_t+\log^{3/4}n$ is defined for $t\in[0,H]$, every trajectory is less than $K\log n$, and the proof of Lemma~\ref{lem:survival} below shows $\abs{\overline D_t'}\le2K^2\cdot\log^2n/n$. We show that the total variation distance between the distributions of one round of the discrete-time chain and of one unit of time of the continuous-time chain is $O(\log^4n/n^2)$.
+For $0<j<J$, a round of the discrete-time chain moves from $j$ to $j+1$ with probability $j^2/n+O(\log^4n/n^2)$, to $j-1$ with probability $j\cdot d_t/n+O(\log^4n/n^2)$, 
+and to a state outside $\{j-1,j,j+1\}$ with probability $O(\log^4n/n^2)$.
+The expected number of new holders is $j^2/n-j^3/n^2$ and the expected number of holders who leave is $j\cdot d_t/n-j^3/n^2$. These differ from $j^2/n$ and $j\cdot d_t/n$ by $j^3/n^2=O(\log^3n/n^2)$, and the probability that two or more agents in total join or leave the group is $O(\log^4n/n^2)$. Similarly, the contribution of two or more changes to each mean is $O(\log^4n/n^2)$, since for a sum $X$ of independent indicators we have $\E[X\cdot\mathbf 1_{X\ge2}]\le\E[X\cdot(X-1)]\le\E[X]^2$.
+
+The continuous-time chain satisfies the same three bounds over one unit of time. Indeed, until the first jump its birth rate is $j^2/n$ and its death rate at time $r\in[t,t+1]$ differs from $j\cdot d_t/n$ by at most $j\cdot\abs{d_r-d_t}/n=O(\log^3n/n^2)$, since $\abs{\overline D_t'}\le 2K^2\cdot\log^2n/n$. Throughout the interval, its total rate is $O(\log^2n/n)$, and hence its number of jumps is dominated by a Poisson variable of mean $O(\log^2n/n)$.
+Hence the total variation distance between the two distributions is $O(\log^4n/n^2)$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:survival}]
+Write $y=\overline N_{i_0}$ and use the schedule $d_t=\overline D_t+\log^{3/4}n$ for $t\in[0,H]$, as in the proof of Lemma~\ref{lem:tilt}. We use two derivative bounds below to extend the hypothesis on $\overline D_t$ from integer times to all times. By \eqref{eq:centers}, as all trajectories are less than $K\log n$ and so $\overline D_t\le K\log n$, we have $\abs{y'}\le K^2\cdot\log^2n/n$ and $\abs{\overline D_t'}=\abs{2\sum_i\overline N_i^2\cdot(\overline N_i-\overline D_t)}/n^2\le2K^2\cdot\log^2n/n$.
+
+We bound, given the excess path, the expected square of the gap $(y-\mathcal B)_+$ between the trajectory and the bulk, because the killing rate is large only when the bulk falls short of the trajectory. Fix the entire excess path and run the bulk without killing until $\tau$. Let $\E_{\mathcal E}$ denote the conditional expectation given this path. We write the squared gap $(y-\mathcal B)_+^2$ as $g(\zeta)$, where $\zeta=y-\mathcal B$ and $g(x)=x_+^2$.
+We have $g(z\pm1)\le g(z)\pm2z_++1$, because $x\mapsto2x_+$ is $2$-Lipschitz.
+
+Let $r_{\mathrm b}$ and $r_{\mathrm d}$ be the bulk birth and death rates in \eqref{eq:bulk-rates}. Then
+\[
+ r_{\mathrm b}-r_{\mathrm d}=\frac{\mathcal B\cdot(\mathcal B-d_t)+\mathcal E\cdot(2\mathcal B-d_t)_+}{n}\ge\frac{\mathcal B\cdot(\mathcal B-d_t)}{n},
+\]
+and $y'=y\cdot(y-d_t+\log^{3/4}n)/n$ by \eqref{eq:centers}.
+Between jumps, $\zeta$ changes at rate $y'$. A bulk birth decreases it by one and a bulk death increases it by one. As $y\cdot(y-d_t+\log^{3/4}n)-\mathcal B\cdot(\mathcal B-d_t)=\zeta\cdot(y+\mathcal B-d_t)+y\cdot \log^{3/4}n$ and $2\zeta_+\ge0$, the expected rate of change of $g(\zeta)$ along the excess path is at most
+\[
+ \frac{2\zeta_+\cdot\qty[\zeta\cdot(y+\mathcal B-d_t)+y\cdot \log^{3/4}n]}{n}+r_{\mathrm b}+r_{\mathrm d} .
+\]
+Since the factor $y+\mathcal B-d_t$ multiplies $\zeta_+^2\ge0$, an upper bound on it suffices. When $\zeta>0$, we have $\mathcal B<y\le K\log n$ and hence $y+\mathcal B-d_t\le2K\log n$. Before $\tau$, and for $\log n\ge1$, we also have $r_{\mathrm b}+r_{\mathrm d}\le3K^2\cdot\log^2n/n$, and $2\zeta_+\cdot y\cdot \log^{3/4}n\le K\log n\cdot(\zeta_+^2+\log^{3/2}n)$. Hence this rate is at most $(7K^2\cdot\log n/n)\cdot\qty(g(\zeta)+\log^{3/2}n+\log n)$. The excess path enters this bound only through the term $\mathcal E\cdot(2\mathcal B-d_t)_+/n\ge0$ of $r_{\mathrm b}-r_{\mathrm d}$, which we dropped, and through $\mathcal B+\mathcal E<J$ before $\tau$. Therefore the bound holds for every excess path.
+
+Let $\Phi(t)=\E_{\mathcal E}[g(\zeta(t\wedge\tau))]$. Up to $\tau$, the bulk has finitely many states and bounded rates, so by Dynkin's formula \citep[see, e.g.,][Chapter~4, Proposition~1.7]{ethier1986markov} the mean of a function of the chain at a bounded stopping time equals its initial value plus the mean of the time integral of its expected rate of change. Along the fixed excess path, we apply it to the pair $(t,\mathcal B)$ between consecutive jump times of $\mathcal E$, because the bulk rates change at these times, and sum over these finitely many intervals. Jumps of $\mathcal E$ do not change $\zeta=y-\mathcal B$, and almost surely the bulk does not jump at these times. Thus the formula has no jump terms from $\mathcal E$, even if $\tau$ coincides with such a jump.
+
+For $t'<\tau$, we have $\zeta(t')=\zeta(t'\wedge\tau)$, and the bound on the rate is nonnegative because $g\ge0$. Therefore replacing $\zeta(t')$ by $\zeta(t'\wedge\tau)$ and extending the integral from $t\wedge\tau$ to $t$ can only increase it. Since $g(\zeta(0))=g(1)=1$, Dynkin's formula yields
+\[
+ \Phi(t)\le1+\int_0^t\frac{7K^2\cdot\log n}{n}\cdot\qty(\Phi(t')+\log^{3/2}n+\log n)\,dt' .
+\]
+By Gronwall's inequality, a bounded function with $\varphi(t)\le a+b\cdot\int_0^t\varphi(t')\,dt'$ for constants $a,b\ge0$ satisfies $\varphi(t)\le a\cdot e^{b\cdot t}$. For $t\le H\le U\cdot n/\log n$, we apply it to $\Phi+\log^{3/2}n+\log n$, which is bounded as $0\le\zeta_+\le y\le K\log n$, and obtain $\Phi(t)\le e^{7K^2\cdot U}\cdot(1+\log^{3/2}n+\log n)=O(\log^{3/2}n)$. Then $\E_{\mathcal E}[\zeta(t)_+\cdot\mathbf 1_{t<\tau}]\le\sqrt{\Phi(t)}=O(\log^{3/4}n)$ by Cauchy--Schwarz.
+
+By the hypothesis of Lemma~\ref{lem:tilt} and the derivative bounds for $y$ and $\overline D_t$ above, we have $d_t\le y+C_1+\log^{3/4}n+1$ even between integer times, for sufficiently large $n$. Since $y\ge0$, this implies $(d_t-2\mathcal B)_+\le C_1+\log^{3/4}n+1+2\zeta_+$. We also have $\mathcal E<J$ before $\tau$. Hence the integrated killing rate $\mathcal I=\int_0^\tau\mathcal E\cdot(d_t-2\mathcal B)_+/n\,dt$ satisfies
+\[
+ \E_{\mathcal E}[\mathcal I]\le\frac{J}{n}\cdot\int_0^H\qty(C_1+\log^{3/4}n+1+2\cdot\E_{\mathcal E}[\zeta(t)_+\cdot\mathbf 1_{t<\tau}])\,dt\le\frac{J\cdot H}{n}\cdot O(\log^{3/4}n)=O(\log^{3/4}n).
+\]
+Conditional on both paths, the killing clock does not ring before $\tau$ with probability exactly $e^{-\mathcal I}$. By Jensen's inequality, this probability given only the excess path is at least $e^{-\E_{\mathcal E}[\mathcal I]}=e^{-O(\log^{3/4}n)}=n^{-o(1)}$, uniformly over excess paths.
+\end{proof}
+
+\paragraph{The tilted growth curve.}
+We use the notation of the proof of Lemma~\ref{lem:shortclock}. In particular, $\mathbb Q$ is the tilted distribution of that proof, here with $s=\omega\log^2n$ for a constant $\omega>0$. The distribution $\mathbb Q$ also gives a growth curve, the typical path of the pure birth process under $\mathbb Q$. Under $\mathbb Q$, the waiting time at size $j$ has mean $n/(j^2+s)$ rounds. As a result, sizes $j\ll\log n$ take roughly $n/s$ rounds each instead of $n/j^2$, and sizes $j\gg\log n$ take nearly their usual time. In units of $n/\log n$ rounds, the time to reach $\lceil z\log n\rceil$ holders is $\log n\cdot S_{1,\lceil z\log n\rceil}$. For fixed $z>0$, a Riemann sum yields
+\[
+ \E_{\mathbb Q}\qty[\log n\cdot S_{1,\lceil z\log n\rceil}]=\frac1{\log n}\cdot\sum_{j=1}^{\lceil z\log n\rceil-1}\frac{1}{(j/\log n)^2+\omega}\to\int_0^z\frac{dx}{x^2+\omega}=\frac{1}{\sqrt\omega}\cdot\arctan\frac{z}{\sqrt\omega},
+\]
+and the variance is $\log^2n\cdot\sum_{1\le j<\lceil z\log n\rceil}(j^2+\omega\log^2n)^{-2}=O(1/\log n)$. Chebyshev's inequality implies that this time concentrates around the limit under $\mathbb Q$. Under $\mathbb Q$, the summands of the Riemann sum remain below $1/\omega$ even for $j=O(1)$, so the small sizes need no separate treatment.
+
+For $0<\delta<z$, the limiting times for the scaled sizes $z-\delta$ and $z+\delta$ lie strictly on either side of the limiting time for $z$. Since the size is nondecreasing, letting $\delta\downarrow0$ shows that for fixed $0<\vartheta<\pi/(2\sqrt\omega)$ the process has about $z\log n$ holders at time $\vartheta$ with $z=\sqrt\omega\cdot\tan(\sqrt\omega\cdot\vartheta)$, a curve that diverges at $\vartheta=\pi/(2\sqrt\omega)$. By the mean and variance bounds in the proof of Lemma~\ref{lem:shortclock}, $\log n\cdot S$ has mean tending to $\pi/(2\sqrt\omega)$ and variance $O(1/\log n)$ under $\mathbb Q$. Thus the scaled explosion time converges in probability to the time at which the curve diverges. The choice $\sqrt\omega=\pi/(2c)$ is the unique tilt whose curve diverges exactly at the horizon $\vartheta=c$. It corresponds to taking $c'=c$ in the proof of Lemma~\ref{lem:shortclock}. Notice that the convergence above holds for each fixed $z$. This calculation concerns only $\mathbb Q$, and our proofs do not use it.
+
+\paragraph{The theta series.}
+The explosion time $S$ of \eqref{eq:clock-sum} has an explicit distribution function, which gives the leading prefactor in its lower tail. Euler's product gives
+\[
+ \int_0^\infty e^{-su}\cdot\Prob(S\le u)\,du
+ =\frac{\E[e^{-sS}]}s
+ =\frac{\pi}{\sqrt s\cdot\sinh(\pi\sqrt s)}
+ =\frac{2\pi}{\sqrt s}\cdot\sum_{r\ge0}e^{-(2r+1)\cdot\pi\cdot\sqrt s}.
+\]
+The Gaussian integral $\int_0^\infty u^{-1/2}\cdot e^{-su-b^2/(4u)}\,du
+=\sqrt{\pi/s}\cdot e^{-b\sqrt s}$ for $s,b>0$ inverts each term. By Tonelli's theorem and uniqueness of the Laplace transform, we obtain
+$\Prob(S\le u)=2\sqrt{\pi/u}\cdot\sum_{r\ge0}e^{-(2r+1)^2\cdot\pi^2/(4u)}$ for $u>0$,
+since both sides are continuous on $(0,\infty)$. With $u=c/\log n$, the first term is
+$2\sqrt{\pi\log n/c}\cdot n^{-\pi^2/(4c)}$, and every other term is at most $n^{-2\pi^2/c}$ times the first. As $S_{1,J}\le S$, this implies $\Prob(S_{1,J}\le c/\log n)\ge2\sqrt{\pi\log n/c}\cdot n^{-\pi^2/(4c)}$ for every $J\le n$. Thus the factor $n^{-o(1)}$ of Lemma~\ref{lem:shortclock} can be replaced by the polylogarithmic factor $2\sqrt{\pi\log n/c}$.
+
+\paragraph{The mean of the collision statistic.}
+For Corollary~\ref{cor:diversity}, we bound the mean of $D_t$ strictly before $T_J$. Before $T_J$, the mean of each new size $N_i(t+1)$ given $\mathcal F_t$ is at most $N_i(t)\cdot(1+J/n)$, and the conditional variances of the new sizes sum to at most $2D_t$. The variance bound holds because each agent contributes at most twice its switching probability to this sum, and this probability is at most $D_t/n$. Hence for $J\ge2$,
+\[
+ \E[D_{t+1}\given\mathcal F_t]\le\qty[(1+J/n)^2+2/n]\cdot D_t\le e^{3J/n}\cdot D_t \qquad(t<T_J).
+\]
+Since $D_t\ge0$, setting it to zero from time $T_J$ on can only decrease it. We iterate the one-round bound and obtain
+\begin{equation}\label{eq:collision-mean}
+ \E\qty[D_t\mathbf1_{\{t<T_J\}}]\le e^{3Jt/n}\cdot D_0 .
+\end{equation}
+For $J=1$, we have $T_J=0$, and the left side of \eqref{eq:collision-mean} is zero.
+
+\paragraph{The trajectories.}
+We first show that the differential equations \eqref{eq:centers} have a unique solution for all times. The polynomial vector field is locally Lipschitz, each coordinate has the form $\overline N_i'=\overline N_i\cdot(\overline N_i-\overline D_t)/n$ and the total mass $\Sigma$ satisfies $\Sigma'=\overline D_t\cdot(1-\Sigma/n)$. Thus the compact simplex of mass $n$ is invariant, and hence the solution is unique and exists for all times. The difference of two trajectories satisfies $(\overline N_i-\overline N_j)'=(\overline N_i-\overline N_j)\cdot(\overline N_i+\overline N_j-\overline D_t)/n$. Therefore their initial order is preserved. On each initial time interval where all trajectories are bounded by $b$, each satisfies $\overline N_i(t)\le\overline N_i(0)\cdot e^{bt/n}$.
+
+\begin{proof}[Proof of Lemma~\ref{lem:energy}]
+We show that the mean of $1+\Psi_t$ grows by at most a bounded factor over the horizon and that the martingale fluctuations around this mean are small.
+
+Let $B=(K+2)\log n$ and
+$\norm{x}^2=n^{-1}\sum_i x_i^2$. Write $D_x=\norm{x}^2$ and
+$f_i(x)=x_i\cdot(x_i-D_x)$. If $x,y$ have mass $n$ and coordinates in $[0,B]$,
+then $\norm{x},\norm{y}\le\sqrt B$. Hence
+\[
+ \abs{D_x-D_y}\le2\sqrt B\cdot\norm{x-y},\qquad
+ \norm{f(x)-f(y)}\le5B\cdot\norm{x-y},
+\]
+where the second bound follows by expanding the coordinate difference as
+$(x_i+y_i-D_x)\cdot(x_i-y_i)-y_i\cdot(D_x-D_y)$.
+For the trajectory $y=\overline N$, we have $y'=f(y)/n$ and $\norm{f(y)}\le B^{3/2}$.
+We integrate and obtain
+$\norm{y(t+1)-y(t)-f(y(t))/n}\le 5B^{5/2}/(2n^2)$.
+
+We also record bounds on the trajectories that the proof of Lemma~\ref{lem:largecenter} uses.
+By \eqref{eq:centers}, $\abs{y_i'}\le K^2\cdot\log^2n/n$ and
+$\abs{D_y'}=\abs{2\sum_i y_i^2\cdot(y_i-D_y)/n^2}\le2K^2\cdot\log^2n/n$.
+Differentiating $y_i'=y_i\cdot(y_i-D_y)/n$ yields $\abs{y_i''}\le4K^3\cdot\log^3n/n^2$.
+Hence the one-round Taylor remainder in each coordinate is at most $2K^3\cdot\log^3n/n^2$.
+
+For $t<H\wedge T_{J'}$, write $x=N(t)$, $\hat x=N(t+1)$ and
+$\Psi_t=\norm{x-y(t)}^2$. By \eqref{eq:next-size},
+$\E[\hat x\given\mathcal F_t]=x+f(x)/n$. The coordinate variances of one agent's new indicator vector sum to at most the expected squared distance between this vector and the agent's old indicator vector, which is twice the agent's switching probability.
+This probability is at most $D_x/n$. Independence of the agents implies $\sum_i\Var(\hat x_i\given\mathcal F_t)\le2D_x$. Therefore for $n$ large enough that $B^{3/2}\le n$, there is a deterministic $G\ge1$ with $G=1+O(B/n)$ such that
+\begin{equation}\label{eq:energy-drift}
+ \E[\Psi_{t+1}\given\mathcal F_t]
+ \le\qty[(1+5B/n)\cdot\sqrt{\Psi_t}+5B^{5/2}/(2n^2)]^2+2B/n
+ \le G\cdot(1+\Psi_t)-1.
+\end{equation}
+
+Let $\tilde\Psi_{t+1}=\norm{\min(\hat x,B)-y(t+1)}^2$, taking the minimum in each
+coordinate. Since the coordinates of $y(t+1)$ lie in $[0,B]$, truncating each coordinate of $\hat x$ at $B$ does not increase the distance to $y(t+1)$. Thus $\tilde\Psi_{t+1}\le\Psi_{t+1}$, and \eqref{eq:energy-drift} also holds for $\E[\tilde\Psi_{t+1}\given\mathcal F_t]$.
+Changing one agent's new opinion changes $\tilde\Psi_{t+1}$ by at most $\Lambda:=(4B+2)/n$, since
+at most two truncated sizes change by one, and a term $(\min(\hat x_i,B)-y_i(t+1))^2$, whose two entries lie in $[0,B]$, then changes by at most $2B+1$. We reveal the agents' independent new opinions in order. Given the opinions already revealed, the conditional expectation of $\tilde\Psi_{t+1}$ varies by at most $\Lambda$ as the next agent's new opinion varies. This conditional expectation differs from its value at that agent's old opinion only if the agent switches opinion, which has probability at most $D_x/n$.
+The corresponding martingale difference therefore has conditional variance
+at most $\Lambda^2\cdot D_x/n$. Summing over agents yields
+$\Var(\tilde\Psi_{t+1}\given\mathcal F_t)\le\Lambda^2\cdot B$.
+
+Let $\xi_t$ be the sum of the differences
+$G^{-r-1}\cdot(\tilde\Psi_{r+1}-\E[\tilde\Psi_{r+1}\given\mathcal F_r])$ over $r<\min\{t,H,T_{J'}\}$.
+Its second moment is at most $H\cdot\Lambda^2\cdot B=O_{K,C}(\log^2n/n)$.
+By Doob's maximal inequality \citep[see, e.g.,][Theorem~4.4.2]{durrett2019probability}, a martingale with $\xi_0=0$ satisfies $\Prob(\max_{t\le H}\abs{\xi_t}\ge1)\le\E[\xi_H^2]$. Hence $\Prob(\max_{t\le H}\abs{\xi_t}\ge1)=O_{K,C}(\log^2n/n)$.
+For $t\le H$ with $t<T_{J'}$, every group size up to round $t$ is less than $J'\le B$, and no size has been truncated.
+We sum \eqref{eq:energy-drift} from $\Psi_0=0$ and obtain
+$G^{-t}\cdot(1+\Psi_t)\le1+\xi_t$.
+Outside the event $\{\max_{t\le H}\abs{\xi_t}\ge1\}$, we have $\Psi_t\le2G^H=O_{K,C}(1)$. Hence
+$\abs{D_t-\overline D_t}\le2\sqrt{B\cdot\Psi_t}\le\log^{3/4}n$ for sufficiently large $n$. This proves the lemma.
+\end{proof}
+
+
+
+
+
+\paragraph{Monotonicity of the comparison chain.}
+We show the two facts used in the proof of Lemma~\ref{lem:witness}. The next size $\mathcal K_j(t)$ is stochastically increasing in $j$. The absorbing states are ordered, since $\mathcal K_0(t)=0$ and the cap at $J$ gives $\mathcal K_{J-1}(t)\le J=\mathcal K_J(t)$. For $0<j<J$, the next size before the cap is a sum of $n$ independent indicators, one for each agent, equal to one when the agent holds the opinion after the round. Increasing the starting size increases the probability that each indicator equals one, since for the agent that becomes a holder this probability increases by at least $1-d_t/n\ge0$. Replacing $d_t$ by $D_t\le d_t$ can only increase these probabilities. A coupling with common uniform variables therefore orders the capped next sizes of the comparison chain and compares the next size of an actual group with the next size of its comparison chain from the same size. The cap at $J$ can only decrease the latter, and an opinion that has vanished never returns in the process or in the comparison chain.
+
+The condition $D_t\le d_t$ cannot be dropped from the event on the left of the first inequality of Lemma~\ref{lem:witness}. For $n=10$, five groups of two holders, $J=4$ and $H=1$, the schedule $d_t=1$, which lies below $D_0=2$, gives $p_i=\Prob(\Bin(8,1/25)+\Bin(2,47/50)\ge4)\approx0.034$ for each group and the product $(1-p_i)^5\approx0.841$. In the process itself, agents update independently. Each keeps its own opinion with probability $21/25$ and adopts each other opinion with probability $1/25$. The probability that no group reaches $J$ in this round is approximately $0.862$, which exceeds the product.
+
+\begin{proof}[Proof of Lemma~\ref{lem:supportincrement}]
+While $D_t$ remains below $m-8b$, the group we follow has positive drift as long as its size is at least $m-b$. Otherwise many groups have at least $m-16b$ holders. We raise the birth probability of a walk started from $m-16b$ to that of a group of $m+20b$ holders. The success of this walk implies that the comparison chain started from $m-16b$ reaches $J=m+b$ within $\lceil n/m\rceil$ rounds, and the change of measure shows that this has probability at least $n^{-1/4}$. We then combine these groups by the product bound. The constants are chosen so that each drift remains positive with enough margin to absorb the random fluctuations.
+
+Let $h:=\lceil n/m\rceil$. While a group has size $\underline m\le j<J$ and $D_t\le d$, its increment stochastically dominates, given the past,
+\[
+ \Delta=\Bin(n-J,\underline m^2/n^2)-\Bin(J,d/n)
+\]
+with independent terms, since there are at least $n-J$ non-holders and at most $J$ holders.
+For the coupling, we fix $n-J$ current non-holders, add $J-j$ dummy agents to the $j$ holders and give each of these $n$ agents an independent uniform variable $V$ on $[0,1]$. The remaining $J-j$ actual agents update independently as usual, and their contributions can only increase the number of new holders.
+Count a birth when a non-holder has $V<\underline m^2/n^2$ and a death when a holder or dummy has $V>1-d/n$.
+Let a non-holder join exactly when $V<j^2/n^2$ and a holder leave exactly when $V>1-D_t/n+j^2/n^2$, and draw each agent's new opinion from its conditional distribution given these events.
+The number of births minus the number of deaths then has the distribution of $\Delta$, is independent of the past and is at most the actual increment.
+After the condition $\underline m\le j<J$ or the condition $D_t\le d$ first fails, we replace the coupled increments by new independent copies of $\Delta$. As a result, the increments $\Delta_1,\Delta_2,\dots$ are independent copies of $\Delta$.
+Similarly, for the comparison chain with parameter $d$ and target $J$, the same construction shows that the capped chain reaches $J$ no later than the walk with increments $\Delta_r$ does, while the starting size plus the walk is at least $\underline m$.
+
+We follow a largest group until some group reaches $J$ or $D_t\ge m-8b$. Set $\underline m=m-b$, $d=m-8b$
+and $W_r=\Delta_1+\dots+\Delta_r$. Then
+\[
+ n\cdot\E[\Delta]=(m-b)^2-J\cdot(m-8b)-J\cdot(m-b)^2/n=5\cdot m\cdot b+9b^2-J\cdot(m-b)^2/n\ge4\cdot m\cdot b,
+\]
+since $J\cdot m^2/n=o(m\cdot b)$ uniformly. The Bernoulli summands through $h$ rounds have total
+variance at most $10m$. From Lemma~\ref{lem:bernstein}, applied to both signs of $W_r-r\cdot\E[\Delta]$, we obtain
+\[
+ \Prob\qty(\max_{r\le h}\abs{W_r-r\cdot\E[\Delta]}\ge b/2)
+ \le 2e^{-b^2/(100m)}\le2n^{-\alpha^2/100}.
+\]
+Outside this event, induction shows that the group has at least $m+W_r>\underline m$ holders until the exit, and since $h\cdot\E[\Delta]\ge4b$, the exit occurs by round $h$.
+
+At the high-$D_t$ exit, including time zero, suppose all sizes are still below $J$.
+Since $D_t$ is the mean size of the group of a uniformly random agent, at least $8/17$ of the agents
+belong to groups of size at least $m-16b$. To see this, let $\chi$ be the fraction of agents in such groups. Then
+$m-8b\le D_t\le m-16b+\chi\cdot(J-m+16b)=m-16b+17b\cdot\chi$, and hence $\chi\ge8/17$. We always have $D_t<J$ until a group reaches $J$.
+By the strong Markov property at the exit, we apply Lemma~\ref{lem:witness} to these groups, of which there are at least $8n/(17J)$, with $k_i:=m-16b$, horizon $h$ and schedule $d_t:=J$, which is allowed as $J<n$ and $(J-1)^2\le n\cdot J$. Here $m$, $b$ and $J$ remain those of the start, even if the largest group at the exit has more than $m$ holders.
+
+Consider the comparison chain of Lemma~\ref{lem:witness} started from $m-16b$, and take $\underline m=m-17b$, $d=J$. Let $P$ be the joint distribution of the independent birth and death indicators in the first $h$ rounds of the walk. Under $Q$, these indicators remain independent, and we change only the birth probability from $\psi_0=\underline m^2/n^2$ to $\psi_1=(m+20b)^2/n^2$. Then $n\cdot\E_Q[\Delta]=(1-J/n)\cdot(m+20b)^2-J^2\ge30\cdot m\cdot b$, and the total variance is
+again at most $10m$. As before, Lemma~\ref{lem:bernstein} bounds the $Q$-probability of a deviation of at least $b/2$ by $2n^{-\alpha^2/100}$, which is at most $1/2$ for sufficiently large $n$. Hence with $Q$-probability at least $1/2$,
+$W$ remains above $-b$ and ends above $17b$. Let $\mathcal A$ be this event for the walk. Under the coupling with $P$, it implies that the comparison chain started from $m-16b=\underline m+b$ reaches $J$ within $h$ rounds.
+We have $Q(\mathcal A)=\E_P[\mathbf1_{\mathcal A}\cdot dQ/dP]\le P(\mathcal A)^{1/2}\cdot\E_P[(dQ/dP)^2]^{1/2}$ by Cauchy--Schwarz. Hence
+\[
+ P(\mathcal A)\ge\frac{Q(\mathcal A)^2}{\E_P[(dQ/dP)^2]}
+ \ge \tfrac14\cdot\exp(-10^5\cdot b^2/m)\ge n^{-1/4}.
+\]
+
+For the last two bounds, note that each changed Bernoulli variable contributes the factor
+$\psi_1^2/\psi_0+(1-\psi_1)^2/(1-\psi_0)=1+(\psi_1-\psi_0)^2/[\psi_0\cdot(1-\psi_0)]$ to $\E_P[(dQ/dP)^2]$, and there are at most $h\cdot(n-J)\le2n^2/m$ such variables.
+Since $m=O(\log^2n)$, for sufficiently large $n$, we have $1-\psi_0\ge\frac12$, $b/m\le1/200$, $\psi_0\ge(0.9m/n)^2$, $\psi_1-\psi_0\le80\cdot m\cdot b/n^2$ and
+$b^2/m\le4\alpha^2\cdot\log n$. Hence $\E_P[(dQ/dP)^2]\le\exp(3.2\cdot10^4\cdot b^2/m)$, and $10^5\cdot b^2/m\le0.004\cdot\log n$.
+Lemma~\ref{lem:witness} implies that the probability that no group reaches $J$ holders in the next $h$ rounds is at most
+$\exp(-8n^{3/4}/(17J))$, which is at most $n^{-\alpha^2/100}$ for sufficiently large $n$. Together with the bound $2n^{-\alpha^2/100}$ for the rounds before the exit, this shows that some group reaches $J$ holders within $2h$ rounds except with probability at most $3n^{-\alpha^2/100}$.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Lemma~\ref{lem:largecenter}]
+Until some group reaches $2L\log n$ holders, we track an initially largest group with an error less than $L\log n/2$, except on an event of probability $n^{-\Omega(1)}$. Thus some group reaches $2L\log n$ holders by the time this trajectory reaches $3L\log n$.
+
+Let $b=(3L+2)\log n$, $J=\lceil2L\log n\rceil$ and $H=\lfloor t_1\rfloor$. If $T_J=0$, we apply Lemma~\ref{lem:largefinish} immediately. Otherwise consider an initially largest group, whose trajectory $y$ remains largest. Before $t_1$, all trajectories are at most $3L\log n$, so $y(H)\ge3L\log n-O(b^2/n)$. Let $\sigma$ be the minimum of $H$ and the first time some group reaches $J$ (a hit) or a tracking violation $\abs{D_t-\overline D_t}>\log^{3/4}n$ occurs.
+A tracking violation before a hit has probability $O(\log^2 n/n)$ by Lemma~\ref{lem:energy} with $K:=3L+1$ and the given $C$, which applies because the trajectories are at most $3L\log n<K\log n$ on $[0,H]$ and $J\le J'$, where $J'=\lceil(K+1)\log n\rceil$ is the target of Lemma~\ref{lem:energy}. We also have $D_t\le\overline D_t+\log^{3/4}n\le b$ before $\sigma$, and the one-round increment of the size $X$ of the chosen group has conditional mean $X\cdot(X-D_t)/n$ and conditional variance at most $2b^2/n$. Moreover, its centered increments are sums of independent centered Bernoulli variables conditional on the past. Hence Lemma~\ref{lem:bernstein}, applied to both signs of their stopped partial sum $Z$, gives $\max\abs{Z}\le\delta\log n$ with high probability for each fixed $\delta>0$.
+
+For $r\le\sigma$, we subtract the recursion for the trajectory from the recursion for $X$ and sum. By the identity $X\cdot(X-D_t)-y\cdot(y-\overline D_t)=(X+y-D_t)\cdot(X-y)-y\cdot(D_t-\overline D_t)$ and the one-round Taylor remainder $O(b^3/n^2)$, we obtain
+\[
+ \abs{X(r)-y(r)}\le\max\abs{Z}+H\cdot\qty(b\cdot \log^{3/4}n/n+O(b^3/n^2))+\frac{2b}{n}\cdot\sum_{v<r}\abs{X(v)-y(v)}.
+\]
+For $A,\beta\ge0$, the discrete Gronwall inequality states that nonnegative numbers $w_r$ with $w_r\le A+\beta\cdot\sum_{v<r}w_v$ for all $r$ satisfy $w_r\le A\cdot e^{\beta\cdot r}$. It bounds the error by $e^{2bH/n}\cdot(\delta\log n+o(\log n))$. Since $2bH/n\le2(3L+2)\cdot C$, the choice $\delta:=(L/4)\cdot e^{-2(3L+2)\cdot C}$ makes this bound on $\abs{X(r)-y(r)}$ less than $L\log n/2$ for sufficiently large $n$. If there were no hit or violation by $H$, then $X$ would exceed $J$ at time $H$, a contradiction. Hence $T_J\le H$ with high probability. The second claim of Lemma~\ref{lem:largefinish}, with $\varepsilon/4$ in place of $\varepsilon$ and with these $J$ and $H$, completes the proof.
+\end{proof}
+
+
+
+\subsection{Proofs for Section~\ref{sec:corollaries}}\label{app:sec-four}
+\begin{proof}[Proof of Corollary~\ref{cor:seed}]
+Lemma~\ref{lem:comparison} for the seed and Theorem~\ref{thm:lower} for the other opinions give the lower bound, and the drift of the seed's trajectory provides the upper bound.
+
+Let $k=o(\log n)$ be the largest initial size among the other opinions.
+Consider $0<c<1/\lambda$ and choose $\delta>0$ with $c\cdot\lambda<1/(1+\delta)$.
+In Lemma~\ref{lem:comparison}, we take $s=\delta\cdot M^2$. Since
+$\log(1+x)\ge x/(1+\delta)$ for $0\le x\le\delta$ and
+$\sum_{j=M}^{n-1}j^{-2}\ge1/M-1/n$, the probability that the seed reaches $n$ holders within $c\cdot n/\log n$ rounds is at most
+\[
+ \exp\qty{s\cdot\qty(\frac{c}{\log n}-\frac{1/M-1/n}{1+\delta})}
+ =e^{-\Omega(M)}.
+\]
+Theorem~\ref{thm:lower}, applied with target $n$ to the set of other opinions, whose largest initial size is $o(\log n)$, shows that no other opinion reaches $n$ holders within $c\cdot n/\log n$ rounds for fixed $c<\pi^2/4$, with probability $1-o(1)$. Hence
+$T>c\cdot n/\log n$ with probability $1-o(1)$ for every
+$c<\min\{\pi^2/4,1/\lambda\}$.
+
+Let $\varepsilon>0$. The uniform upper bound implies $T\log n/n\le\pi^2/4+\varepsilon$ with
+probability $1-o(1)$. For the upper bound $1/\lambda$, choose
+$L>\max\{1,\lambda,L_{\varepsilon/4}\}$ and set $H=\lfloor(1+1/\lambda)\cdot n/\log n\rfloor$.
+Let $y$ denote the seed's trajectory. The trajectory $\tilde y$ of each other opinion satisfies
+$\tilde y'\le\tilde y^2/n$. Then throughout $[0,H]$, it is at most
+$k/(1-k\cdot H/n)=o(\log n)$. Until $y$ reaches $3L\log n$, this implies $\overline D_t\le(3L\log n)^2/n+o(\log n)=o(\log n)$, since the other trajectories
+sum to at most $n$. The seed's trajectory remains a largest trajectory, so $\overline D_t\le y$
+and $y\ge M$. Then on this interval
+\[
+ -\dv{t}\frac1y=\frac{1-\overline D_t/y}{n}\ge\frac{1-o(1)}n.
+\]
+The seed's trajectory must reach $3L\log n$ by $H$, since otherwise integration
+would give $1/y(H)<0$. In addition, its first hitting time $t_1$ satisfies
+$t_1\log n/n\le(\log n/M-1/(3L))/(1-o(1))<1/\lambda$ for sufficiently large $n$.
+Lemma~\ref{lem:largecenter}, with this $L$ and $C:=1+1/\lambda$, gives $T\log n/n\le1/\lambda+\varepsilon/4$
+with probability $1-o(1)$. The lower bound and these two upper bounds prove convergence in
+probability. The uniform higher-moment bound in Appendix~\ref{sec:moments}
+then gives convergence of all fixed positive moments.
+
+If $1/\lambda>\pi^2/4$, choose $c$ strictly between $\pi^2/4$ and $1/\lambda$. With probability $1-o(1)$, consensus occurs within $c\cdot n/\log n$ rounds while the seed has not reached $n$ holders, so the seed loses. If $1/\lambda<\pi^2/4$, choose $c$ strictly between $1/\lambda$ and $\pi^2/4$. With probability $1-o(1)$, consensus occurs within $c\cdot n/\log n$ rounds while no other opinion has reached $n$ holders, so the seed wins.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:diversity}]
+Groups remain below $R\log n$ until close to consensus, and a union bound over the rounds shows that few chosen holders leave.
+
+Set $c:=(1-\varepsilon/2)\cdot\pi^2/4$ and $H:=\lfloor c\cdot n/\log n\rfloor$. Let $R>1$ be a constant, to be chosen sufficiently large below, and set $J:=\lceil R\log n\rceil$.
+
+\emph{Groups remain small up to round $H$.}
+Theorem~\ref{thm:lower} with this target $J$, where $J\ge\log n$ as $R>1$ and $\log n/J\le1/R$, gives
+\[
+ \Prob(T_J\le H)\le n^{1-\pi^2/(4c)+\pi^2/(4c^2R)+o(1)}.
+\]
+Since $c<\pi^2/4$ makes $1-\pi^2/(4c)$ negative, a sufficiently large constant $R$ makes the exponent negative. Then $\Prob(T_J\le H)=o(1)$.
+
+\emph{Few opinions vanish up to round $H$.} While $D_t$ remains small, each holder leaves its group in a given round with small probability.
+We choose one initial holder of each opinion before any sampling. An opinion cannot vanish
+before its chosen holder leaves, which in round $t+1$ has conditional probability
+at most $D_t/n$. On the event $\{T_J>H\}$, we have $t<T_J$ for every round $t<H$. Hence a union bound over these rounds, averaged over the opinions, gives
+\[
+ \E\qty[1-\frac{\mathcal N_H}{\mathcal N_0}]
+ \le\Prob(T_J\le H)
+      +\frac1n\sum_{t<H}\E\qty[D_t\mathbf1_{\{t<T_J\}}]
+ \le o(1)+\frac{H\cdot D_0}{n}\cdot e^{3JH/n}=o(1).
+\]
+Here \eqref{eq:collision-mean} bounds the expectations. In the last step, we use $H/n\le c/\log n$, $J=O(\log n)$ and $D_0\le M=o(\log n)$.
+Markov's inequality yields $\mathcal N_H/\mathcal N_0\to1$ in probability.
+
+Finally, by Theorem~\ref{thm:main}, we have $T\log n/n\to\pi^2/4$ in probability, and
+$(1-\varepsilon)\cdot\pi^2/4<c$. Then $\lfloor(1-\varepsilon)\cdot T\rfloor\le H<T_J$ with probability $1-o(1)$. Both claims follow, because $\mathcal N_t$ is nonincreasing and every group has fewer than $J$ holders before $T_J$.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:qlower}]
+We use the same argument as in the proof of Theorem~\ref{thm:lower}, with the factors $1+s/j^q$ in place of $1+s/j^2$.
+For sufficiently large $n$, $M=o(\log n)$ gives $M<n$ and hence $T\ge1$. Thus the claim holds for $c\le0$. Fix $0<c<\mathcal C_q$ and $s>0$. Consider an opinion $i$ with $1\le k_i<n$ initial holders, and let $\phi(j)$ be the product of $1+s/r^q$ over $k_i\le r<j$, so $\phi(j)=1$ for $0\le j\le k_i$. An opinion that has vanished never returns, so suppose that the opinion has $j\ge1$ holders after round $t$. A non-holder joins a group of $j$ holders with probability $(j/n)^q$. Therefore ignoring losses yields $N_i(t+1)\le j+\Gamma$ with $\Gamma\sim\Bin(n-j,(j/n)^q)$. As in the proof of Lemma~\ref{lem:comparison},
+\[
+ \E\qty[\phi(N_i(t+1))\given\mathcal F_t]\le\phi(j)\cdot\E\qty[\qty(1+\frac{s}{j^q})^\Gamma]
+ =\phi(j)\cdot\qty(1+\frac{j^q}{n^q}\cdot\frac{s}{j^q})^{n-j}\le\phi(j)\cdot e^{s/n^{q-1}} .
+\]
+Hence $\phi$ grows in expectation by at most a factor $e^{s/n^{q-1}}$ per round, so $e^{-st/n^{q-1}}\cdot\phi(N_i(t))$ is a supermartingale up to the first round in which the opinion reaches $n$ holders. For any integer $H\ge0$, the stopping argument of Lemma~\ref{lem:comparison} at the minimum of that round and $H$ implies that the opinion reaches $n$ holders within $H$ rounds with probability at most $e^{sH/n^{q-1}}\cdot\prod_{r=k_i}^{n-1}(1+s/r^q)^{-1}$.
+
+We bound this product, for any $1\le k<n$ in place of $k_i$, as in Lemma~\ref{lem:laplace}. Set $g(x)=\log(1+s/x^q)$, which is decreasing on $(0,\infty)$, and $I_q:=\int_0^\infty dy/(1+y^q)=\pi/(q\sin(\pi/q))$. Indeed, the substitution $u=y^q/(1+y^q)$ turns $I_q$ into the beta integral $q^{-1}\cdot\int_0^1u^{1/q-1}\cdot(1-u)^{-1/q}\,du=\mathrm B(1/q,1-1/q)/q$, and Euler's reflection formula $\mathrm B(x,1-x)=\pi/\sin(\pi x)$ gives its value. We have $-x\cdot g'(x)=q\cdot s/(x^q+s)$, and $x\cdot g(x)\to0$ at $0$ and at $\infty$ because $q\ge2$. Integration by parts and the substitution $x=s^{1/q}\cdot y$ yield
+\[
+ \int_0^\infty g(x)\,dx=\int_0^\infty\frac{q\cdot s}{x^q+s}\,dx=q\cdot I_q\cdot s^{1/q} .
+\]
+For $q=2$, this is $\pi\sqrt s$. As $g$ decreases, we have $\sum_{r=k}^{n-1}g(r)\ge\int_k^ng$. By integration by parts and $-x\cdot g'(x)\le q$, the omitted integral over $(0,k)$ satisfies $\int_0^kg\le k\cdot g(k)+q\cdot k$. The omitted integral over $(n,\infty)$ is at most $\int_n^\infty s\cdot x^{-q}\,dx\le s/n^{q-1}$. Hence
+\[
+ \prod_{r=k}^{n-1}\qty(1+\frac{s}{r^q})^{-1}\le\exp\qty[-q\cdot I_q\cdot s^{1/q}+k\cdot\log\qty(1+\frac{s}{k^q})+q\cdot k+\frac{s}{n^{q-1}}] .
+\]
+
+For $q=2$, the right-hand side is the bound of Lemma~\ref{lem:laplace} with $J=n$. Set $H:=\lfloor c\cdot(n/\log n)^{q-1}\rfloor$, so $sH/n^{q-1}\le s\cdot c/\log^{q-1}n$. Apply the product bound with $k=M=o(\log n)$. A smaller initial size only adds factors at most one. Consensus requires some opinion to reach $n$ holders, and there are at most $n$ opinions. Therefore
+\[
+ \Prob(T\le H)\le n\cdot\exp\qty{\frac{s\cdot c}{\log^{q-1}n}-q\cdot I_q\cdot s^{1/q}+M\cdot\log\qty(1+\frac{s}{M^q})+q\cdot M+\frac{s}{n^{q-1}}} .
+\]
+As a function of $s^{1/q}$, the sum of the first two terms in the exponent is minimized at $s^{1/q}:=(I_q/c)^{1/(q-1)}\cdot\log n$. There it equals
+\[
+ -(q-1)\cdot I_q^{q/(q-1)}\cdot c^{-1/(q-1)}\cdot\log n=-\qty(\frac{\mathcal C_q}{c})^{1/(q-1)}\cdot\log n ,
+\]
+since $\mathcal C_q=(q-1)^{q-1}\cdot I_q^q$. For $q=2$, we have $I_2=\pi/2$, so the minimizer is $\sqrt s=\pi\log n/(2c)$ and the minimum is $-\pi^2\log n/(4c)$, as in the proof of Theorem~\ref{thm:lower}. For this $s$, we have $s/n^{q-1}\to0$. Moreover, $s^{1/q}/M\to\infty$ and $\log(1+s/M^q)=o(s^{1/q}/M)$ give $M\cdot\log(1+s/M^q)+q\cdot M=o(s^{1/q})=o(\log n)$. Thus $\Prob(T\le H)\le n^{1-(\mathcal C_q/c)^{1/(q-1)}+o(1)}$, which converges to $0$ as $c<\mathcal C_q$. This proves the claim.
+\end{proof}
+
+\section{Moment bounds}
+\label{sec:moments}
+
+We prove the sharp bound on the worst-case mean by applying the uniform upper bound of Theorem~\ref{thm:main} in successive blocks of rounds. Fix $\varepsilon>0$, set
+$H_n:=\lceil(\pi^2/4+\varepsilon)\cdot n/\log n\rceil$ and let
+$\beta_n:=\sup_{\mathbf c}\Prob_{\mathbf c}(T>H_n)$, which converges to zero by the uniform upper bound of Theorem~\ref{thm:main}, since $H_n\ge(\pi^2/4+\varepsilon)\cdot n/\log n$.
+The Markov property at time $H_n$ and induction on $r$ yield
+$\sup_{\mathbf c}\Prob_{\mathbf c}(T>r\cdot H_n)\le \beta_n^r$ for integers $r\ge0$.
+For sufficiently large $n$, we have $\beta_n<1$. We sum $\E_{\mathbf c}[T]=\sum_{t\ge0}\Prob_{\mathbf c}(T>t)$ in blocks of $H_n$ rounds and get
+\[
+ \sup_{\mathbf c}\E_{\mathbf c}[T]
+ \le H_n\cdot\sum_{r\ge0}\beta_n^r
+ =\frac{H_n}{1-\beta_n}=(\pi^2/4+\varepsilon+o(1))\cdot n/\log n .
+\]
+For the all-distinct start and fixed $0<c<\pi^2/4$, Markov's inequality and Theorem~\ref{thm:lower} give
+$\E[T]\ge\lfloor c\cdot n/\log n\rfloor\cdot\Prob(T>\lfloor c\cdot n/\log n\rfloor)=(c+o(1))\cdot n/\log n$.
+Letting $\varepsilon\downarrow0$ and $c\uparrow\pi^2/4$ proves
+$\max_{\mathbf c}\E_{\mathbf c}[T]=(\pi^2/4+o(1))\cdot n/\log n$.
+
+For the remaining moment claims, take $\varepsilon=1$. Then $\beta_n\le\frac12$ for sufficiently large $n$ and $\sup_{\mathbf c}\Prob_{\mathbf c}(T>r\cdot H_n)\le2^{-r}$.
+On the event $\{r\cdot H_n<T\le(r+1)\cdot H_n\}$, we have $T^{2\gamma}\le((r+1)\cdot H_n)^{2\gamma}$. As $H_n\log n/n=O(1)$ and $\sum_{r\ge0}(r+1)^{2\gamma}\cdot2^{-r}<\infty$, summing over $r$ yields $\sup_{\mathbf c}\E_{\mathbf c}[(T\log n/n)^{2\gamma}]=O(1)$ for any fixed $\gamma>0$.
+For a start with small groups, $T\log n/n\to\pi^2/4$ in probability, and this uniform bound with Cauchy--Schwarz implies the convergence of every fixed positive moment. To see this, let $x_*$ be the limit of $T\log n/n$ in probability and fix $\gamma>0$. The uniform bound gives $\E[((T\log n/n)^\gamma-x_*^\gamma)^2]=O(1)$. For any $\delta>0$, splitting according to whether $\abs{T\log n/n-x_*}\le\delta$, we obtain
+\[
+ \abs{\E[(T\log n/n)^\gamma]-x_*^\gamma}\le\sup_{x\ge0,\ \abs{x-x_*}\le\delta}\abs{x^\gamma-x_*^\gamma}+O(1)\cdot\Prob(\abs{T\log n/n-x_*}>\delta)^{1/2} .
+\]
+Let $n\to\infty$ and then $\delta\to0$.
+This completes the proof of Theorem~\ref{thm:main}.
+
+
+
+\section{The Lean formalization}
+\label{app:lean}
+
+The formalization uses Lean~4 \citep{moura2021lean4} (version 4.36.0) and the matching release of Mathlib \citep{mathlib2020}. The formal models are the processes of Sections~\ref{sec:intro} and~\ref{sec:qlower}, with consensus time $T$ as defined there. Most formal statements have explicit $\varepsilon$ and $\delta$ in place of the $o(1)$ terms and hold for all $n$ above some $n_0(\varepsilon)$. Proposition~\ref{prop:qlower} and the limit form of Corollary~\ref{cor:diversity} are stated, as in this report, as limits along a sequence of starts. The development has about 30{,}000 lines, contains no \texttt{sorry} and declares no axioms. We also formalized Theorem~\ref{thm:completion}, with the same quantifiers and constants as in Section~\ref{sec:casea}, so the formal statements do not assume it.
+
+A few intermediate lemmas are formalized in a different form that suffices for our purposes. For example, the Lean version of Lemma~\ref{lem:bernstein} assumes a bound on the conditional moment generating function of each increment instead of conditional independence. Lean verifies that each formal statement follows from its hypotheses. It does not check that the formal statements match those of this report. An AI system compared the two separately. The simulations of Section~\ref{sec:experiments} are outside the formalization. The uniform upper bound in Theorem~\ref{thm:qupper} is formalized as \texttt{ReportFacts.QSample.upper\_uniform\_q}, and its convergence claim follows together with \texttt{ReportFacts.qlower}.
+
+\paragraph{The $q$-sample statements.} The model of Section~\ref{sec:qlower} and the statements of Proposition~\ref{prop:qlower} and Theorem~\ref{thm:qupper} read as follows in Lean. We copied them from the development, typeset the Unicode symbols as mathematics and omitted instance declarations and measurability proofs. Here \texttt{roundKernel n q t} applies \texttt{stepKernel n q} to the configuration at round $t$.
+\begin{Verbatim}[commandchars=\\\{\},fontsize=\scriptsize,frame=lines,framesep=2mm,breaklines=true]
+-- ReportFacts/QLowerChain.lean, namespace ReportFacts.QSample
+abbrev Config := Fin n \(\to\) Fin n
+abbrev Samples := Fin n \(\to\) Fin q \(\to\) Fin n
+def update (c : Config n) (\(\sigma\) : Samples n q) : Config n :=
+  fun v => if \(\forall\) a, c (\(\sigma\) v a) = c (\(\sigma\) v 0) then c (\(\sigma\) v 0) else c v
+noncomputable def tupleLaw : Measure (Fin q \(\to\) Fin n) := uniformOn Set.univ
+noncomputable def sampleLaw : Measure (Samples n q) := Measure.pi fun \_ => tupleLaw n q
+abbrev size (i : Fin n) (c : Config n) : \(\mathbb{N}\) := TwoChoices.size n i c
+noncomputable def stepKernel : Kernel (Config n) (Config n) where
+  toFun c := (sampleLaw n q).map (update n q c)
+noncomputable def chain (c\({}\sb{0}\) : Config n) : Measure (\(\mathbb{N}\) \(\to\) Config n) :=
+  Kernel.traj (X := fun \_ => Config n) (roundKernel n q) 0 (fun \_ => c\({}\sb{0}\))
+-- ReportFacts/TwoChoices.lean and ReportFacts/Constants.lean
+def size (i : Fin n) (c : Config n) : \(\mathbb{N}\) := (Finset.univ.filter fun v => c v = i).card
+def consensus (c : Config n) : Prop := \(\exists\) i, \(\forall\) v, c v = i
+noncomputable def C (q : \(\mathbb{N}\)) : \(\mathbb{R}\) := ((q : \(\mathbb{R}\)) - 1) ^ (q - 1) * (\(\pi\) / (q * sin (\(\pi\) / q))) ^ q
+\end{Verbatim}
+\begin{Verbatim}[commandchars=\\\{\},fontsize=\scriptsize,frame=lines,framesep=2mm,breaklines=true]
+-- ReportFacts/QUpper/UpperQ.lean
+theorem ReportFacts.QSample.upper\_uniform\_q (q : \(\mathbb{N}\)) [NeZero q] (hq : 3 \(\le\) q) \{\(\varepsilon\) : \(\mathbb{R}\)\} (h\(\varepsilon\) : 0 < \(\varepsilon\)) :
+    \(\exists\) c : \(\mathbb{R}\), 0 < c \(\wedge\) \(\exists\) n\({}\sb{0}\) : \(\mathbb{N}\), \(\forall\) n \(\ge\) n\({}\sb{0}\), \(\forall\) [NeZero n], \(\forall\) c\({}\sb{0}\) : Config n,
+      (chain n q c\({}\sb{0}\)).real \{\(\omega\) | \(\forall\) k : \(\mathbb{N}\), (k : \(\mathbb{R}\)) \(\le\) (ReportFacts.C q + \(\varepsilon\)) * ((n : \(\mathbb{R}\)) / log n) ^ (q - 1) \(\to\)
+        \(\neg\) TwoChoices.consensus n (\(\omega\) k)\} \(\le\) (n : \(\mathbb{R}\)) ^ (-c)
+-- ReportFacts/QLowerChain.lean
+theorem ReportFacts.qlower \{q : \(\mathbb{N}\)\} [NeZero q] (hq : 2 \(\le\) q) \{c : \(\mathbb{R}\)\} (hc : c < C q)
+    (c\({}\sb{0}\) : \(\forall\) n : \(\mathbb{N}\), QSample.Config (n + 1))
+    (hsmall : \(\forall\) \(\varepsilon\) > 0, \(\forall\)\({}\sp{\mathrm{f}}\) n in atTop, \(\forall\) i, (QSample.size (n + 1) i (c\({}\sb{0}\) n) : \(\mathbb{R}\)) \(\le\) \(\varepsilon\) * log (n + 1 : \(\mathbb{N}\))) :
+    Tendsto (fun n : \(\mathbb{N}\) => (QSample.chain (n + 1) q (c\({}\sb{0}\) n)).real
+        \{\(\omega\) | \(\exists\) t \(\le\) \(\lfloor\)c * (((n + 1 : \(\mathbb{N}\)) : \(\mathbb{R}\)) / log (n + 1 : \(\mathbb{N}\))) ^ (q - 1)\(\rfloor\)\({}\sb{+}\),
+          \(\exists\) i, QSample.size (n + 1) i (\(\omega\) t) = n + 1\})
+      atTop (\(\mathcal{N}\) 0)
+\end{Verbatim}
+The command \texttt{\#print axioms} reports that both theorems depend only on Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\end{document}

@@ -1,0 +1,156 @@
+\section{Large initial maxima}
+\label{lt:section}
+\label{sec:tails}
+
+Throughout this section $q\ge3$ is fixed. Write $J_t=\max_iN_i(t)$,
+$M=J_0$, and set
+\[
+ A=\lceil\ell^4\rceil,\qquad
+ \kappa_q=\frac1{2\,2^{1/b}},\qquad
+ \alpha=b-\frac12=q-\frac32,\qquad
+ \psi_q(x)=x^{-\alpha}\bigl[1+\log(1+x)\bigr]\quad(x\ge1).
+\]
+All stopping times below refer to the actual population and include the
+complete update entering a boundary. The entropy estimate
+\ref{ne:entropy}, with at most $n$ surviving labels, gives the following
+coarse bound at every observed stopping history $\mathcal F_\sigma$:
+\begin{equation}
+ \E\bigl[(T-\sigma)_+^s\mid\mathcal F_\sigma\bigr]
+ \le C_s(N\ell)^s,\qquad s>0.
+ \label{lt:coarse}
+\end{equation}
+Here and below the future duration is zero if consensus has already
+occurred. This bound will pay for observed unsuccessful exits.
+
+\begin{aplemma}[High-norm progress with its actual starting radius]
+\label{lt:high}
+There is a constant $C(q)$ such that, uniformly over observed states with
+$J_0<A$ and $r_0=D_0^{1/b}\ge\ell$, a bounded observed algorithm stops
+at a time $\rho$ and reports success or failure. On success $J_\rho\ge A$.
+On every history,
+\begin{equation}
+ \rho\le C(q) a_n\psi_q(r_0/\ell)+C(q)(\ell^3+1),
+ \qquad
+ \PP(\text{failure})\le \exp\{-\tfrac12 n^{7/8}\}.
+ \label{lt:high-budget}
+\end{equation}
+These assertions hold for all sufficiently large $n$, with onset and
+constants depending only on $q$.
+\end{aplemma}
+
+\begin{proof}
+Apply Lemma~\ref{se:high-iteration} with \(c_0=1\) and \(x=r_0/\ell\ge1\).
+Writing \(\alpha=b-1/2\), substitution \(s=xt\) and
+\(1+xt\le(1+x)t\) for \(t\ge1\) give
+\[
+ \int_x^\infty[1+\log(1+s)]s^{-\alpha-1}\,ds
+ \le x^{-\alpha}\left[
+       \frac{1+\log(1+x)}{\alpha}+\frac1{\alpha^2}\right]
+ \le C(q)\psi_q(x).
+\]
+The common lemma therefore gives \eqref{lt:high-budget}, including
+the observed failure decision and a budget valid on every history.
+Its constants and onset with \(c_0=1\) depend only on \(q\).
+\end{proof}
+
+\begin{approposition}[A bounded algorithm from a fixed large radius]
+\label{lt:fixed-radius}
+For all sufficiently large $n$, every actual profile with
+$\ell/\kappa_q\le M<A$ admits a stopping time $\zeta$ and an
+$\mathcal F_\zeta$-measurable event $G$ such that $J_\zeta\ge A$ on
+$G$, and, on every history,
+\begin{align}
+ \frac\zeta{a_n}&\le\Delta_n(M)
+ :=C(q)\left\{(\ell/M)^b+\psi_q(\kappa_q M/\ell)
+                  +\frac{\ell^3+1}{a_n}\right\},
+ \label{lt:delta}\\
+ \PP(G^c)&\le4e^{-M/6}+e^{-n^{7/8}/2}.
+ \label{lt:failure}
+\end{align}
+In particular, for each fixed $R\ge\kappa_q^{-1}$ and
+$R\ell\le M<A$, the first two terms in braces are bounded by
+$R^{-b}+\psi_q(\kappa_qR)$, which tends to zero as $R\to\infty$.
+The constants and onset can be chosen independently of this $R$.
+\end{approposition}
+
+\begin{proof}
+First run the maximum-to-norm algorithm \ref{fin:gate}. It stops on
+every history by $H_M=\lceil G(q)N/M^b\rceil$.
+Stop and report failure if that algorithm fails. Otherwise, at its
+observed endpoint with current maximum $J$, its conclusions give
+\[
+ J\ge M/2,\qquad D\ge J^b/2,\qquad
+ r_0=D^{1/b}\ge\kappa_qM\ge\ell.
+\]
+If $J\ge A$, report success immediately; if $J<A$, apply
+Lemma~\ref{lt:high} to this actual endpoint and use its success or
+failure report. The logarithmic derivative
+\[
+ \frac{\psi_q'(x)}{\psi_q(x)}
+ =-\frac\alpha x+
+   \frac1{(1+x)[1+\log(1+x)]}<0\qquad(x\ge1)
+\]
+shows that replacing $r_0$ by $\kappa_qM$ enlarges the budget.
+Also $H_M/a_n\le G(q)(\ell/M)^b+1/a_n$.
+The first gate's error is at most $4e^{-M/6}$, and the second error
+is bounded conditionally at its observed entry by Lemma~\ref{lt:high}.
+These facts prove \eqref{lt:delta}--\eqref{lt:failure}.
+The function $\psi_q$ tends to zero, proving the last assertion.
+\end{proof}
+
+\begin{aptheorem}[Uniformly negligible moments above logarithmic support]
+\label{lt:large}
+For every deterministic sequence $u_n\to\infty$ and fixed $s>0$,
+\begin{equation}
+ \sup_{\boldsymbol c:\,\max_i c_i\ge u_n\ell}
+       \E_{\boldsymbol c}[(T/a_n)^s]\longrightarrow0.
+ \label{lt:large-moments}
+\end{equation}
+The supremum of an empty class is zero. More quantitatively, for every
+fixed $R\ge\kappa_q^{-1}$,
+\begin{equation}
+ \limsup_{n\to\infty}
+ \sup_{\boldsymbol c:\,\max_i c_i\ge R\ell}
+       \E_{\boldsymbol c}[(T/a_n)^s]
+ \le C(q,s)\bigl[R^{-b}+\psi_q(\kappa_qR)\bigr]^s.
+ \label{lt:radius-moments}
+\end{equation}
+In particular $T/a_n\to0$ in probability for any sequence of profiles
+whose maximum divided by $\ell$ tends to infinity.
+\end{aptheorem}
+
+\begin{proof}
+By \eqref{fin:maximummoment} with $c=1$ and moment order $s$,
+\[
+ B_{q,s}(n):=\sup_{\boldsymbol c:\,\max_i c_i\ge A}
+              \E_{\boldsymbol c}[(T/a_n)^s]\longrightarrow0.
+\]
+This bound is uniform over observed states, including support-crossing
+overshoots. Its proof uses the finite maximum finisher and coarse
+entropy bounds, independently of the sharp-scale tail theorem.
+
+For $\ell/\kappa_q\le M<A$, apply Proposition~\ref{lt:fixed-radius}.
+Its event $G$ is known at $\zeta$. On $G$, the conditional residual
+$s$th moment is at most $a_n^s B_{q,s}(n)$; on $G^c$, use only
+\eqref{lt:coarse}. Conditional expectation and
+$(x+y)^s\le\max(1,2^{s-1})(x^s+y^s)$ give
+\begin{equation}
+ \E[(T/a_n)^s]\le C_s\left\{
+ \Delta_n(M)^s+B_{q,s}(n)
+ +\ell^{qs}\bigl[4e^{-M/6}+e^{-n^{7/8}/2}\bigr]\right\}.
+ \label{lt:weighted-restart}
+\end{equation}
+The power $\ell^{qs}$ is exactly $(N\ell/a_n)^s$.
+This factor multiplies the probability of an observed failure; there is
+no conditioning of future transitions on eventual norm safety.
+
+Uniformly over $M\ge\ell/\kappa_q$, the last term tends to zero,
+since $e^{-M/6}\le n^{-1/(6\kappa_q)}$. Also
+$(\ell^3+1)/a_n\to0$. For $M\ge u_n\ell$ below $A$, the first
+two terms of \eqref{lt:delta} are bounded by $u_n^{-b}$ and
+$\psi_q(\kappa_qu_n)$, once $\kappa_qu_n\ge1$.
+Profiles already above $A$ are covered by $B_{q,s}(n)$.
+This proves \eqref{lt:large-moments}; taking a fixed $R$ in the same
+bounds proves \eqref{lt:radius-moments}. Markov's inequality gives
+the probability conclusion.
+\end{proof}

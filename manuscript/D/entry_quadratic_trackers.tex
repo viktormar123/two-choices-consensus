@@ -1,0 +1,353 @@
+\section{Joint low-target trackers for two choices}
+\label{div:entry2track:section}
+
+Throughout this section \(q=2\). Fix an initial cap \(M\), a
+positive integer \(r\), and a finite constant \(K>0\). The positive
+initial counts \(c_1,\ldots,c_k\) are deterministic, sum to \(n\),
+and satisfy \(c_i\le M\). Put
+\[
+ \begin{aligned}
+ \ell&=\log n,&\qquad \kappa&=\pi^2/4,&
+ B&=\lceil\ell^6\rceil,&\qquad L&=\lceil\ell^{10}\rceil,\\
+ \delta&=\ell^{-1/2},&&&
+ d_0&=\frac1n\sum_i c_i^2\in[1,M].
+ \end{aligned}
+\]
+The scalar estimates of the preceding section concern independent
+reference chains. We now compare them to a single construction attached
+to the actual population, with a relative error even for the rare
+simultaneous success of a fixed tuple. No estimate for the probability
+of a bulk-band exit is needed in this comparison.
+
+\subsection{One construction for all original labels}
+
+The concentration \(D_t=n^{-1}\sum_iN_i(t)^2\) always refers to the
+real population. Define the observed common switch
+\begin{equation}
+ \sigma=\inf\{t:\max_iN_i(t)\ge L
+                     \text{ or }|D_t-d_0|>\delta\}.
+ \label{div:entry2track:switch}
+\end{equation}
+Attach a tracker \(\widehat N_i\) to every original label, before
+selecting any tuple. Initially \(\widehat N_i(0)=c_i\). Zero and
+\(B\) are absorbing tracker values. In every update from time
+\(t<\sigma\), each still-active tracker copies its actual updated
+count, capped at \(B\). In particular, the complete update entering
+\(\sigma\) is copied. A tracker freezes on its own first hit of
+\(B\), while its real label keeps evolving and contributing its real
+count to \(D_t\). Only updates from times \(t\ge\sigma\) use
+independent scalar continuations for the remaining active trackers.
+
+Those continuations have the exact kernel
+\begin{equation}
+ \begin{aligned}
+ K_d(j,\cdot)&=\mathcal L(\min\{B,Y_j\}),\qquad 1\le j<B,\\
+ Y_j&=\Bin(n-j,j^2/n^2)+\Bin(j,1-d/n+j^2/n^2),
+ \end{aligned}
+ \label{div:entry2track:scalar-kernel}
+\end{equation}
+with independent binomials and absorbing endpoints, and here
+\(d=d_0\). The continuation randomness is independent across labels
+and of all future actual updates. The probabilities in
+\eqref{div:entry2track:scalar-kernel} are legal for sufficiently large
+\(n\), uniformly for \(d\in[1,M]\): in particular \(B^2< n\le dn\)
+eventually. No actual label can return from zero, so absorption there
+also agrees with the population while a tracker follows it.
+
+\begin{aptheorem}[Fixed-tuple mixed-deadline comparison]
+\label{div:entry2track:theorem}
+Choose any \(r\) distinct deterministic initial labels, with counts
+\(m_1,\ldots,m_r\in\{1,\ldots,M\}\), from the common construction
+above. Let \(\eta_n\) be the bounded-profile center in
+\eqref{div:entry2:center}; it satisfies
+\(\eta_n=\ell+O_M(\log\ell)\). For \(y_i\in[-K,K]\), put
+\begin{equation}
+ \begin{aligned}
+ H_i&=\left\lceil\frac{\kappa n}{\eta_n+y_i}\right\rceil-1,
+ &\qquad u_i&=H_i/n,\\
+ H_*&=\max_iH_i,& u_*&=H_*/n.
+ \end{aligned}
+ \label{div:entry2track:deadlines}
+\end{equation}
+Let \(\widehat\tau_i\) be the selected tracker's first hit of
+\(B\), and let \(p_i\) be the exact \(K_{d_0}\) probability of
+hitting \(B\) by \(H_i\), starting from \(m_i\). Then
+\begin{equation}
+ \PP\{\widehat\tau_i\le H_i\text{ for every }i\}
+       =(1+o(1))\prod_{i=1}^r p_i.
+ \label{div:entry2track:factorization}
+\end{equation}
+The error is uniform over all such profiles, selected labels, starting
+patterns, and \(y_i\in[-K,K]\), with \(M,r,K\) fixed. The scalar
+probabilities are those of Theorem~\ref{div:entry2scalar:prefactor},
+including its relative finite-cap error.
+\end{aptheorem}
+
+This is a statement about the common auxiliary trackers. After
+\(\sigma\) their arrivals need not be real arrivals. In particular,
+the theorem alone does not identify a winner or exclude a tie at a
+first support crossing.
+
+\begin{proof}
+The dependence is confined to one feature of each population update:
+an agent cannot join two selected opinions at once. We bound its effect
+on the product of the selected success probabilities. Keeping a success
+factor for every selected label makes the bound small relative to their
+joint rare-event probability.
+
+Put \(d_-=\max\{1,d_0-\delta\}\) and \(d_+=d_0+\delta\).
+Since \(D_t\ge1\), this gives exactly the switch
+\eqref{div:entry2track:switch}. The deadline convention implies
+\begin{equation}
+ u_i\asymp\ell^{-1},\qquad
+ \max_i|u_i-u_*|=O_{M,K}(\ell^{-2}),\qquad
+ H_*=O_{M,K}(n/\ell).
+ \label{div:entry2track:window}
+\end{equation}
+All constants below may depend on the fixed \(M,r,K\). Apply the scalar
+prefactor theorem with the enlarged fixed envelope \(M+1\), so it covers
+both \(d_-\) and \(d_+\). Its relative error and the factor \(e^{-d/2}\)
+give
+\begin{equation}
+ p_{d_\pm,m_i}^{\rm syn}(H_i)
+ =p_i\{1+O(\ell^{-1/2}+\ell^{29}/n)\}.
+ \label{div:entry2track:scalar-squeeze}
+\end{equation}
+
+\subsection*{Independent upper envelopes, used only before the switch}
+
+Write \(\chi(z)=-\log(1-z)/z\), with \(\chi(0)=1\), and set
+\[
+ \theta=\chi(d_+/n)=1+O_M(n^{-1}),\qquad
+ \omega=\chi(((B-1)/n)^2),\qquad
+ \Delta=n/\ell^2,\qquad q_0=1-e^{-\ell^{-2}}.
+\]
+For every original label construct an independent capped birth process
+\(Y_i\), started at its initial count, with rate \(j^2/n\) at
+\(1\le j<B\) and absorption at \(B\). Denote its hit probability
+from \(j\) within physical time \(s\) by \(\mathcal B_j(s)\).
+
+The finite Poisson construction in Lemma~\ref{df:envelope} applies here
+with \(q=2\), as the following direct specialization shows. Take independent
+marked Poisson measures for all original labels, with a uniform updater
+mark. At an actual old state \(x\), hold each label's proposal rate at
+\(x_i^2/n\) for an operational interval of length \(\chi(D/n)\).
+Each updater keeps its label if no proposal appears and otherwise takes
+the first proposed label. If \(\alpha_i=x_i^2/n^2\) and \(S=D/n\),
+the probabilities of no proposal and of first proposal \(i\) are
+\(e^{-\chi(S)S}=1-S\) and \(\alpha_i\), respectively. Updater outputs
+are independent, so this reproduces the exact whole population row.
+The autonomous process \(Y_i\) accepts heights at most \(Y_i^2/n\).
+Before it reaches \(B\), every proposal contributing to an active
+tracker is also one of its births. The updated actual count is at most
+its old count plus the number of such proposals. Thus, through the
+complete row entering \(\sigma\),
+\begin{equation}
+ \widehat N_i(t)\le Y_i(U_t)\le Y_i(\theta t),\qquad
+ U_t=\sum_{s<t}\chi(D_s/n)\le\theta t.
+ \label{div:entry2track:direct-envelope}
+\end{equation}
+Here the tracker may also be frozen at its own deadline. Its real label
+still evolves and contributes its uncapped count to \(D\). A frozen
+tracker is bounded by the increasing birth path from the time it froze.
+At each \(U_t\) the old state and the next interval length are known.
+The strong Markov property of the joint Poisson measures supplies fresh
+increments, without conditioning on the entering state being safe.
+The autonomous paths remain independent and defined after \(\sigma\).
+They need not dominate the scalar tracker continuations. Independence
+will be used only at deterministic operational times.
+
+Two scalar comparisons will bound all marginal factors below. Discarding
+departures from any legal \(K_d\) row leaves at most
+\(j+\Bin(n-j,j^2/n^2)\). Poisson positivity indicators and
+\[
+ -(n-j)\log(1-j^2/n^2)\le j^2/(n+j)\le j^2/n
+\]
+couple this below one birth-time unit. Hence
+\(p_{d,j}^{\rm syn}(h)\le\mathcal B_j(h)\). Requiring the first
+birth within \(\Delta\) also gives
+\begin{equation}
+ \mathcal B_{\min(B,j+1)}(s)
+ \le q_0^{-1}\mathcal B_j(s+\Delta),\qquad 1\le j\le B.
+ \label{div:entry2track:forced-birth}
+\end{equation}
+For \(j<B\), the extra increment \(\Bin(n,j^2/n^2)\) is bounded
+by \(\omega\) birth-time units, since its Poissonized mean is
+\((j^2/n)\chi((j/n)^2)\le\omega j^2/n\). At \(j=B\) use absorption
+directly. No birth is forced from zero.
+
+\subsection*{The exact cost of categorical dependence}
+
+Freeze each selected tracker at its own deadline and use the backward
+factor
+\[
+ f_{i,t}^d(z)=
+ \begin{cases}p_{d,z}^{\rm syn}(H_i-t),&t\le H_i,\\
+ \ind_{\{z=B\}},&t\ge H_i.
+ \end{cases}
+\]
+These definitions agree at \(H_i\). The factors are increasing in the
+count. For an active coordinate \(K_df_{i,t+1}^d=f_{i,t}^d\).
+Scalar kernels increase with the count and decrease with \(d\), by
+coupling their \(n\) Bernoulli slots with common uniforms. Therefore
+the actual marginal backward mean is at least the old factor for
+\(d=d_+\), and at most it for \(d=d_-\). The same orders hold after
+\(\sigma\), when the continuations use \(K_{d_0}\) independently.
+Endpoint and deadline-frozen coordinates have constant factors during
+the next row. A failed coordinate makes the full product zero forever.
+
+Condition on an old history before \(\sigma\). For one updater,
+the probability of output label \(i\) is
+\(p_{v,i}=\alpha_i+(1-S)\ind_{\{v\text{ has }i\}}\).
+For fixed counts \(z\) from the other updaters and increasing factors
+write \(A_i=f_i(z_i)\), \(b_i=f_i(z_i+1)-A_i\ge0\).
+Replacing this categorical updater by independent Bernoulli coordinates
+with the same marginals increases the product expectation by
+\begin{align}
+ \mathcal D
+ &=\prod_i(A_i+p_{v,i}b_i)-\prod_iA_i
+       -\sum_i p_{v,i}b_i\prod_{l\ne i}A_l\notag\\
+ &\le\sum_{i<j}p_{v,i}p_{v,j}b_ib_j
+                     \prod_{l\ne i,j}f_l(z_l+1).
+ \label{div:entry2track:categorical-product}
+\end{align}
+The difference is nonnegative. Indeed, expansion leaves only subset
+terms of size at least two; the bound counts each such term at least
+once, using a pair in that subset. This needs no division by a factor.
+Replacing updaters successively also proves that an increasing product
+over distinct counts in any intermediate hybrid has expectation at
+most the product of its marginal expectations. It does not assert
+negative association of evolving population histories.
+
+For the lower bound use \(d_+\). In
+\eqref{div:entry2track:categorical-product} replace the two gradients
+by their increasing running maxima, constant above \(B-1\). Each is
+bounded by \(f_{i,t+1}^{d_+}(z+1)\), extended as one above \(B\).
+All remaining active factors already have that shifted form.
+The marginal hybrid count is bounded by
+\(x_i+\Bin(n,x_i^2/n^2)\). The hybrid product inequality and
+\eqref{div:entry2track:forced-birth} therefore bound each active
+coordinate's marginal factor by
+\begin{equation}
+ q_0^{-1}\mathcal B_{x_i}(H_i-t-1+\Delta+\omega),\qquad t<H_i.
+ \label{div:entry2track:marginal-payment}
+\end{equation}
+For two active labels the updater coefficients satisfy
+\begin{equation}
+ \sum_vp_{v,i}p_{v,j}
+ \le\frac{x_i^2x_j^2}{n^3}
+      +\frac{x_ix_j^2+x_jx_i^2}{n^2}
+ \le\frac{B^4}{n^3}+\frac{2B^3}{n^2}.
+ \label{div:entry2track:retention-coefficient}
+\end{equation}
+The two terms with denominator \(n^2\) include incumbent retention
+and cannot be discarded.
+
+\subsection*{Paying for every selected success}
+
+Already successful coordinates must keep their rare-event cost.
+For every selected label define the deterministic path function
+\begin{equation}
+ Q_{i,t}=\begin{cases}
+ q_0^{-1}\mathcal B_{Y_i(\theta t)}
+                  (H_i-t-1+\Delta+\omega),&t<H_i,\\
+ \ind_{\{Y_i(\theta H_i)=B\}},&t\ge H_i.
+ \end{cases}
+ \label{div:entry2track:deterministic-factor}
+\end{equation}
+On an actual-mode row, an active factor in
+\eqref{div:entry2track:marginal-payment} is at most \(Q_{i,t}\)
+by \eqref{div:entry2track:direct-envelope}. If the tracker already
+succeeded and \(t<H_i\), its birth path has reached \(B\), so
+\(Q_{i,t}=q_0^{-1}\ge1\). If \(H_i\le t<\sigma\), success by
+its deadline forces \(Y_i(\theta H_i)=B\). A failed frozen
+coordinate makes the entire defect zero. Thus the same deterministic
+functions cover every random active set; no adaptive choice of factors
+is declared independent.
+
+Let
+\[
+ v_i=(\theta H_i+\Delta+\omega)/n,\qquad
+ F_i=\PP\left\{\sum_{j=m_i}^{B-1}E_j/j^2\le v_i\right\},
+ \quad E_j\text{ independent }\operatorname{Exp}(1).
+\]
+The birth semigroup and \(\theta\ge1\) give
+\(\E Q_{i,t}\le q_0^{-1}F_i\). In the deadline-expired case the
+sharper bound is \(F_i\). Independence of the entire \(Y_i\) paths
+now yields
+\(\E\prod_iQ_{i,t}\le q_0^{-r}\prod_iF_i\), even though their
+deterministic evaluation times differ. Dropping the actual-mode and
+activity indicators only adds nonnegative terms. Summing
+\eqref{div:entry2track:categorical-product}--\eqref{div:entry2track:retention-coefficient}
+over at most \(H_*\) rows bounds the total negative drift by
+\begin{equation}
+ \mathcal E\le \binom{r}{2}H_*
+ \left(\frac{B^4}{n^3}+\frac{2B^3}{n^2}\right)
+ q_0^{-r}\prod_iF_i.
+ \label{div:entry2track:direct-error}
+\end{equation}
+After \(\sigma\) the independent continuations have nonnegative
+\(d_+\) drift, so they require no such payment. Conversely the
+\(d_-\) product is a supermartingale throughout. Finite-horizon
+telescoping, including each whole entering row before any freeze,
+proves
+\begin{equation}
+ \prod_i p_{d_+,m_i}^{\rm syn}(H_i)-\mathcal E
+ \le\PP(\widehat\tau_i\le H_i\text{ for every }i)
+ \le\prod_i p_{d_-,m_i}^{\rm syn}(H_i).
+ \label{div:entry2track:direct-sandwich}
+\end{equation}
+
+\subsection*{The error is small relative to the rare event}
+
+It remains to show \(F_i\le C_{M,K}p_i\) at each own deadline.
+Deleting a finite prefix from the pure-birth transform gives
+\(U_a^{\rm pb}(s)=U_0(s)\prod_{j<a}(1+s/j^2)\).
+The multiplier is a polynomial of degree \(a-1\), with uniformly
+bounded coefficients for \(a\le M\). Absolute Fourier inversion
+of its CDF transform and
+\eqref{div:entry2scalar:weighted-inversion} therefore give
+\[
+ F_{a,\infty}^{\rm pb}(z)
+ \le C_Mz^{-2a+3/2}e^{-\kappa/z}.
+\]
+The inversion is legitimate because the initial exponential holding
+time makes the CDF continuous and the displayed weighted estimate
+makes the transform absolutely integrable. The independent remaining
+birth time above \(B\) has mean at most \(2/B\). With
+\(\varepsilon=\ell^{-3}\), independence and Markov's inequality give
+\[
+ F_{a,B}^{\rm pb}(v)
+ \le\frac{F_{a,\infty}^{\rm pb}(v+\varepsilon)}
+             {1-2/(B\varepsilon)}.
+\]
+This is a multiplicative bound, not an absolute tail error on a rare
+probability. For \(v=v_i\),
+\(v_i+\varepsilon-u_i=O_{M,K}(\ell^{-2})\ge0\), so the ratio of
+the pure-birth upper expression at \(v_i+\varepsilon\) to
+\(u_i^{-2m_i+3/2}e^{-\kappa/u_i}\) is bounded. The positive scalar
+prefactor in \eqref{div:entry2scalar:sync-prefactor} proves the claimed
+\(F_i\le C_{M,K}p_i\). No scalar estimate is being extended to
+the unprinted parameter \(d=0\).
+
+Since \(q_0^{-r}=O_r(\ell^{2r})\),
+\eqref{div:entry2track:direct-error} now gives
+\[
+ \mathcal E\le
+ O_{M,r,K}\left(\frac{\ell^{23+2r}}{n^2}
+                    +\frac{\ell^{17+2r}}n\right)\prod_i p_i
+ =o(1)\prod_i p_i.
+\]
+Together with \eqref{div:entry2track:scalar-squeeze} and
+\eqref{div:entry2track:direct-sandwich}, this proves the stated
+uniform relative comparison for every fixed \(r\).
+\end{proof}
+
+The result uses a common lower target, fixed tuple size, bounded
+starting counts and bounded refined deadlines. It does not replace
+actual opinion paths by independent chains. To use the tracker
+arrivals in an isolation proof, one must separately control the
+actual band exit and the growth from \(B\) to \(L\), including
+every rival hit in the complete \(L\)-crossing update. No ordinary
+bulk-failure probability has been divided by a rare probability
+in the theorem above.

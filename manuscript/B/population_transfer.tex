@@ -1,0 +1,190 @@
+\section{From a controlled path to an actual population hit}
+\label{tr:section}
+
+A scalar control supplies one growth path with probability at least
+\(n^{-\rho}\), where \(\rho<1\). A cohort of order \(n/\ell\) contains
+enough opportunities for such growth, but the opinions are dependent.
+The argument below combines exact scalar marginals using a conditional
+product inequality. The ordinary bulk error is paid once, after
+amplification. We first extract the completion estimate needed at the
+resulting observed hit.
+
+\subsection{Completion from a fixed logarithmic radius}
+
+\begin{apcorollary}[Uniform completion after an observed large-count hit]
+\label{tr:completion}
+For every fixed \(\zeta>0\), there is a finite constant \(R_\zeta\) such
+that
+\begin{equation}
+ \varepsilon_{n,\zeta}:=
+ \sup_{\mathbf c:\,\max_i c_i\ge R_\zeta\ell}
+ \Pr_{\mathbf c}\!\left(T>\lceil\zeta a_n\rceil\right)
+ \longrightarrow0.
+ \label{tr:completionbound}
+\end{equation}
+The constant \(R_\zeta\) is chosen before \(n\) tends to infinity.
+The bound applies to the full actual state at an observed stopping time;
+it requires neither a gap nor identification of the eventual winner.
+\end{apcorollary}
+
+\begin{proof}
+Use \(A,\kappa_q,\psi_q,\Delta_n\), and \(B_{q,1}(n)\) from
+Proposition~\ref{setup:completioninputs}. For
+\(\ell/\kappa_q\le M<A\), its observed algorithm has duration at
+most \(a_n\Delta_n(M)\), including its final failed phase, and
+failure probability bounded by \eqref{setup:gateerror}. On its
+observed success event, the full state at the algorithm endpoint
+has maximum at least \(A\).
+
+The function \(\psi_q\) decreases to zero on \([1,\infty)\). First
+choose a fixed \(R_\zeta\ge1/\kappa_q\) so large that the first two
+terms of \(\Delta_n(R_\zeta\ell)\) in \eqref{setup:budget},
+including \(C'_q\), sum to less than \(\zeta/3\). Then choose \(n\)
+large enough that the final term is less than \(\zeta/6\).
+The algorithmic duration is at most \(\zeta a_n/2\), uniformly for
+\(R_\zeta\ell\le M<A\).
+
+On its observed success event, apply \eqref{setup:endpoint} at
+the full algorithm endpoint. Markov's inequality bounds the
+probability that the remaining time exceeds \(\zeta a_n/2\) by
+\(2B_{q,1}(n)/\zeta\). Pay the algorithmic failure probability
+separately. If \(M\ge A\), use \eqref{setup:endpoint} immediately.
+These bounds prove \eqref{tr:completionbound}. Their uniformity
+over states permits the same application conditional on an
+observed stopping-time history. No future safety event is used
+for that conditioning.
+\end{proof}
+
+\subsection{The transfer statement}
+
+The next lemma isolates the population step. Its controlled path is an
+input of the kind supplied by Theorem~\ref{cc:theorem}; its norm-exit
+probability can be bounded using Theorem~\ref{mc:theorem}. These are
+separate hypotheses, not consequences of a scalar approximation.
+
+\begin{aplemma}[A subunit-action path produces an actual large-count hit]
+\label{tr:transfer}
+Fix constants \(t_*>0\) and \(R>z_0>0\), and a continuous
+function \(d:[0,t_*]\to(0,\infty)\), with fixed bounds
+\(0<d_-\le d(u)\le d_+<\infty\). Let
+\[
+ H=\lceil t_*a_n\rceil,\qquad J=\lceil R\ell\rceil,\qquad
+ j_0/\ell\longrightarrow z_0,
+\]
+where \(j_0\) is integer. Suppose deterministic numbers
+\(d_0,\ldots,d_H\) satisfy
+\begin{equation}
+ \sup_{0\le t<H}\left|
+     \frac{d_t}{\ell^b}-d(t/a_n)\right|\longrightarrow0.
+ \label{tr:coefficient}
+\end{equation}
+The value \(d_H\) is used only to define a final observed exit, not a
+row transition. Suppose a bounded continuous momentum \(p(u)\ge0\)
+yields a solution
+\begin{equation}
+ z'=z^q e^{p(u)}-d(u)z e^{-p(u)},\qquad z(0)=z_0,
+ \label{tr:controlledode}
+\end{equation}
+which stays in a fixed compact subinterval of \((0,\infty)\), satisfies
+\(z(t_*)>R\), and has action
+\begin{equation}
+ \begin{split}
+ I&=\int_0^{t_*}
+       \{p(u)z'(u)-\mathcal H_{d(u)}(z(u),p(u))\}\,du<1,\\
+ \mathcal H_d(z,p)&=z^q(e^p-1)+dz(e^{-p}-1).
+ \end{split}
+ \label{tr:action}
+\end{equation}
+Assume the actual initial maximum is below \(J\), and a deterministic
+cohort of \(k_n\ge c n/\ell\) labels has initial counts at least \(j_0\),
+where \(c>0\) is fixed. Define the genuine observed stopping times
+\begin{equation}
+ \tau_J=\inf\{t:\max_iN_i(t)\ge J\},\qquad
+ \tau_d=\inf\{0\le t\le H:D_t>d_t\},
+ \label{tr:stops}
+\end{equation}
+with an empty infimum equal to infinity, and put
+\[
+ e_n=\Pr(\tau_d\le H,\ \tau_d<\tau_J).
+\]
+Then for every fixed \(\rho\in(I,1)\), for all sufficiently large \(n\),
+\begin{equation}
+ \Pr(\tau_J>H)\le \exp\{-k_n n^{-\rho}\}+e_n.
+ \label{tr:hitbound}
+\end{equation}
+In particular, \(e_n=o(1)\) implies \(\Pr(\tau_J\le H)\to1\).
+Simultaneous target and norm crossing counts as target success.
+
+If \(R\ge R_\zeta\) for the constant in
+Corollary~\ref{tr:completion}, then also
+\begin{equation}
+ \Pr\!\left(T>H+\lceil\zeta a_n\rceil\right)
+ \le \exp\{-k_n n^{-\rho}\}+e_n+\varepsilon_{n,\zeta}.
+ \label{tr:consensusbound}
+\end{equation}
+\end{aplemma}
+
+\begin{proof}
+For $0<j<J$, use the independent-binomial row
+\begin{equation}
+ K_t(j)=\min\!\left\{J,
+   \operatorname{Bin}(n-j,j^q/n^q)
+   +\operatorname{Bin}(j,1-d_t/N+j^q/n^q)\right\},
+ \label{tr:kernel}
+\end{equation}
+with $0,J$ absorbing. Uniformly for $t<H$, the hypotheses give
+$d_t=\Theta(\ell^b)<N$ and $(J-1)^q\le nd_t$ eventually, so the
+row is legal; also $0<j_0<J<n$ eventually.
+
+Choose a fixed positive open band enclosing the path $z$. Apply
+Lemma~\ref{dt:lemma} with $T=t_*$, $x=z$, $x_0=z_0$ and the stated
+$d,p,R,\rho$. Its scales are the present $N,a_n$, its action is
+\eqref{tr:action}, and $z(t_*)>R$ supplies its strict terminal margin.
+The convergence in \eqref{tr:coefficient} and $j_0/\ell\to z_0$
+eventually satisfies the fixed tolerance selected by that lemma.
+Thus the scalar hit probability for \eqref{tr:kernel} obeys
+\begin{equation}
+ p_n:=\Pr_{j_0}(K_t\text{ hits }J\text{ by }H)\ge n^{-\rho}.
+ \label{tr:scalarprobability}
+\end{equation}
+
+Apply Lemma~\ref{sw:witness} with $A_0=U=J$, all starts $j_0$,
+and the stated schedule, including its arbitrary terminal value $d_H$.
+Here $\mathcal N=N$ and $\mathcal D_t=D_t$; the row legality checked
+above is \eqref{sw:parameters}. The initial maximum and cohort
+hypotheses match those of the witness lemma. Its scalar marginals
+all have hit probability $p_n$, and its strict safety-first event is
+exactly the event defining $e_n$. Equation~\eqref{sw:payment} gives
+\[
+ \Pr(\tau_J>H)\le(1-p_n)^{k_n}+e_n
+       \le\exp\{-k_n n^{-\rho}\}+e_n.
+\]
+This proves \eqref{tr:hitbound}, with the entire entering row and
+simultaneous-crossing convention inherited from the witness lemma.
+Since $k_n\ge cn/\ell$ and $\rho<1$, the exponential term vanishes.
+
+For \eqref{tr:consensusbound}, set $\theta=\tau_J\wedge H$.
+The event $E=\{\tau_J\le H\}$ is measurable at $\theta$. On $E$,
+the full actual state has maximum at least $J\ge R_\zeta\ell$.
+Apply Corollary~\ref{tr:completion} conditionally on that state,
+including any overshoot, and integrate its uniform error
+$\varepsilon_{n,\zeta}$. Since $\theta\le H$, combining this with
+the bound for $E^c$ proves \eqref{tr:consensusbound}.
+\end{proof}
+
+\begin{apremark}[Where the moving-center estimate enters]
+\label{tr:bulkpayment}
+Suppose the later application uses
+\(d_t=\overline D_t+\ell^{b-1/8}+1\), and
+Theorem~\ref{mc:theorem} controls
+\(\lvert D_{t\wedge\tau_A}-\overline D_{t\wedge\tau_A}\rvert\)
+by \(\ell^{b-1/8}\) through a deterministic horizon containing \(H\),
+where \(A=\lceil\ell^4\rceil>J\).
+A strict norm exit before \(\tau_J\) is also before \(\tau_A\)
+and violates that stopped estimate, including its full entering
+row. Thus the theorem bounds \(e_n\) by its ordinary error
+probability. That error is paid once in \eqref{tr:hitbound}, after
+the auxiliary successes have been combined. It need not be
+smaller than the individual probability \(n^{-\rho}\).
+The lemma makes no inference from a future-conditioned row law.
+\end{apremark}

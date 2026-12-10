@@ -1,0 +1,155 @@
+\section{Model, result and proof structure}
+\label{full:setup}
+
+There are $n\ge2$ agents. At each round every agent samples $q$ old
+agents independently and uniformly with replacement, including itself.
+It adopts their opinion if all $q$ samples agree. Otherwise it retains
+its old opinion. All agents update simultaneously. Sampling panels are
+independent across agents and rounds. Throughout this proof, the integer
+$q\ge3$ is fixed before $n$ tends to infinity.
+
+The main conclusion, stated precisely in Theorem~\ref{main:sharp} and
+Corollary~\ref{main:moments}, is
+\[
+ \max_{\mathbf c}\mathbb E_{\mathbf c}[T]
+   =\left(C_q+o(1)\right)
+       \left(\frac{n}{\log n}\right)^{q-1},\qquad
+ C_q=(q-1)^{q-1}
+       \left(\frac{\pi}{q\sin(\pi/q)}\right)^q.
+\]
+The maximum ranges over all initial integer partitions of $n$.
+The all-distinct start attains the leading coefficient. The proof also
+gives a uniform probability upper bound at every larger fixed coefficient,
+all fixed positive moments, and fixed quantiles. An asymptotic extremum
+does not assert exact finite-$n$ extremality. The cases $q=2$, seed winner
+laws and terminal diversity are separate parts of the paper and are not
+proved in this chapter.
+
+The scalar coefficient and independent exponential growth mechanism are
+classical, as in \cite{we}. Here the scalar calculation is kept
+explicit at the finite caps and growing starting sizes needed for the
+population argument. Its role is distinct from the proof that actual
+opinions, which lose holders and interact, reach consensus on this scale.
+
+\subsection{Notation and the exact one-round law}
+Let $\mathbf c=(c_1,\ldots,c_k)$ be the positive initial counts, with
+$\sum_i c_i=n$. Let $N_i(t)$ be the number of holders after $t$ rounds,
+retaining zero coordinates after extinction. Write $\mathcal F_t$ for
+the sampling history through those rounds, and set
+\begin{equation}
+ T=\inf\{t:\max_iN_i(t)=n\},\qquad
+ J_t=\max_i N_i(t),\qquad D_t=\frac1n\sum_iN_i(t)^q.
+ \label{setup:norm}
+\end{equation}
+No new opinion can appear. In particular, the number of positive
+coordinates is nonincreasing. For proof calculations abbreviate
+\[
+ b=q-1,\qquad N=n^b,\qquad \ell=\log n,\qquad
+ a_n=\frac{N}{\ell^b},\qquad A=\lceil\ell^4\rceil,
+ \qquad J_q=\frac{\pi}{q\sin(\pi/q)}.
+\]
+Thus $C_q=b^bJ_q^q$. All logarithms are natural. Generic constants
+written $C(q)$ or $C$ may depend on explicitly fixed parameters and may
+change between inequalities. They are distinct from the sharp coefficient
+$C_q$. All asymptotic claims concern sufficiently large $n$, so $A<n$.
+
+Conditional on $N_i(t)=j$ and the complete old configuration, incoming
+and departing holders belong to disjoint updater sets. Their counts are
+independent with laws
+\[
+ I_i\sim\operatorname{Bin}(n-j,j^q/n^q),\qquad
+ O_i\sim\operatorname{Bin}(j,D_t/N-j^q/n^q).
+\]
+Consequently
+\begin{equation}
+ \mathbb E[N_i(t+1)-N_i(t)\mid\mathcal F_t]
+      =\frac{j^q-jD_t}{N}.
+ \label{full:drift}
+\end{equation}
+Different opinions' next counts are dependent. Indeed, they sum to $n$.
+Conditional independence holds across agents' categorical outputs, which
+is the property used in the comparison arguments.
+
+The initial holder measure records the size of the group of a uniformly
+chosen agent, divided by $\log n$:
+\begin{equation}
+ \nu_n=\sum_i\frac{c_i}{n}\delta_{c_i/\ell}.
+ \label{setup:holdermeasure}
+\end{equation}
+It is a probability measure weighted by holders, rather than by labels.
+Its limiting mass at zero records groups smaller than logarithmic size.
+A largest group may have negligible holder mass, so the maximum must
+also be tracked separately from this measure.
+
+\subsection{The sharp all-profile statement}
+
+\begin{aptheorem}[Uniform sharp upper bound]
+\label{main:sharp}
+For every fixed integer \(q\ge3\) and every \(\epsilon>0\),
+\begin{equation}
+ \sup_{\mathbf c}\PP_{\mathbf c}
+       \bigl(T>(C_q+\epsilon)a_n\bigr)\longrightarrow0,
+ \label{main:upper}
+\end{equation}
+where the supremum is over all deterministic positive integer
+partitions of \(n\), including the consensus profile.
+\end{aptheorem}
+
+\begin{apcorollary}[Worst-case positive moments]
+\label{main:moments}
+For every fixed real \(s>0\),
+\begin{equation}
+ \sup_{\mathbf c}\E_{\mathbf c}\bigl[(T/a_n)^s\bigr]
+       \longrightarrow C_q^s.
+ \label{main:moment-limit}
+\end{equation}
+The all-distinct profile attains this leading coefficient in probability
+and in every fixed positive moment. In particular,
+\begin{equation}
+ \max_{\mathbf c}\E_{\mathbf c}T
+       =(C_q+o(1))\left(\frac n{\log n}\right)^{q-1}.
+ \label{main:mean-limit}
+\end{equation}
+\end{apcorollary}
+
+The proofs appear in Section~\ref{main:section}, after all three profile
+cases have been established. Their uniform bound supplies the moment
+conclusion through the shared Markov restart.
+
+\subsection{The two comparison directions}
+Ignoring departures makes a focal opinion grow faster. The exact
+finite-cap comparison in Lemma~\ref{lb:comparison}, followed by a
+finite Laplace bound and a union bound, excludes early consensus
+through \eqref{lb:diffuse-early}. This supplies the lower time bound.
+
+For the other direction, retain a conservative loss rate. A finite
+categorical inequality supplies dependent witnesses with the required
+one-opinion marginal laws. If each witness succeeds with probability
+at least $p$ and there are $k$ candidates, their joint failure is at most
+$(1-p)^k$. The background estimate is charged once for the whole cohort.
+It is not subtracted separately from each small scalar probability.
+This is how a simplified growth calculation becomes an actual population
+statement.
+
+The proof is arranged in dependency order. Sections~\ref{sec:ne}--\ref{sec:tails}
+first establish completion from large maxima without the sharp coefficient.
+Section~\ref{sc:section} proves the scalar estimates.
+Sections~\ref{setup:section}--\ref{app:section} handle
+positive logarithmic holder mass, including rare outliers. Finally
+Section~\ref{vh:section} treats vanishing holder mass with logarithmic
+seeds. Section~\ref{main:section} assembles the cases and applies the shared
+restart argument to obtain moments. This completes the main consensus-time
+proof. Sections~\ref{se:uniform-section}--\ref{lt:tail-section} then
+prove the stronger uniform support-entry and completion-tail estimates.
+Section~\ref{df:section} supplies the diffuse first-hit and population-path
+estimates needed for the later seed and diversity results.
+
+\paragraph{Observed stopping and restarts.}
+Every population restart occurs at a stopping time for $\mathcal F_t$.
+Success and failure events used to pay a residual time are measurable
+there. The entire update entering a stopping boundary is included.
+If target and norm boundaries are crossed in the same round, that is
+target success. Future sampling follows the original algorithm from the
+actual observed configuration. A comparison may be continued artificially
+for a probability calculation, but its artificial state never replaces
+the population state at a restart. Empty infima are infinity.

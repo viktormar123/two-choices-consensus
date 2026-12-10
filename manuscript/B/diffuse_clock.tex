@@ -1,0 +1,692 @@
+\section{Relative scalar estimates for the refined results}
+\label{sc:relative-section}
+The main consensus-time proof used only Lemma~\ref{sc:leading-loss}.
+The later seed analysis uses a sharper relative error. We retain the
+following finite comparison for that purpose and for the operational
+clock results below.
+
+\subsection{An exact lower comparison retaining synchronous losses}
+
+Recall the finite monotone kernel \(K_{d,A}\) in
+\eqref{se:scalar-row}, absorbing at 0 and \(A\).
+For an integer \(H\ge0\), write
+\[
+ p_H=\PP^{K_{d,A}}_1\{\text{hit }A\text{ by row }H\}.
+\]
+The next result is a finite statement for a legal kernel. Its proof
+does not approximate the population, nor the scalar kernel, by a
+continuous-time birth-and-death chain.
+
+\begin{aplemma}[Retained one-birth comparison]
+\label{sc:retained-lower}
+Suppose \(2\le A<n\), \(1\le d<N\), and \((A-1)^q\le nd\).
+For every integer \(H\ge A\), define
+\begin{gather}
+ m=A-1,\qquad\alpha=1-A/n,\qquad c_d=-\log(1-d/N),\notag\\
+ t'=\alpha(H-m)/N,\qquad
+ R_q(t)=\frac{b}{q-2}t^{(q-2)/b}+t,\notag\\
+ r_H=[\alpha(1-m/H)]^m
+       \exp\left\{-\frac{c_dAm}{2}
+                    -\frac{c_dN}{\alpha}R_q(t')\right\}.
+ \label{sc:relative-factor}
+\end{gather}
+Then \(0<r_H\le1\) and
+\begin{equation}
+ p_H\ge r_HF_{1,A}(H/N).
+ \label{sc:relative-lower}
+\end{equation}
+\end{aplemma}
+
+\begin{proof}
+We pay losses along a successful scalar path rather than charge the
+maximum possible loss on every row of the deadline.
+
+\paragraph{Reset or retain at most one birth.}
+At an interior state \(1\le j<A\), put
+\begin{equation}
+ \vartheta_j=(1-d/N)^j,\qquad
+ p_j=1-(1-j^q/n^q)^{\,n-A},\qquad
+ \lambda_j=-\log(1-p_j)\ge\alpha j^q/N.
+ \label{sc:reset-parameters}
+\end{equation}
+Define a lower chain that resets to absorbing zero with probability
+\(1-\vartheta_j\); otherwise it moves to \(j+\operatorname{Ber}(p_j)\).
+The no-reset coin and birth coin are independent. Both endpoints
+are absorbing.
+
+Its row is below \(K_{d,A}(j)\) in stochastic order.
+Indeed, in the \(K_{d,A}\) row all \(j\) holder Bernoullis survive
+with probability
+\((1-d/N+j^q/n^q)^j\ge\vartheta_j\).
+Thin this event to probability \(\vartheta_j\) with a private coin.
+Independently, look for an incoming success in any fixed \(n-A\)
+of the \(n-j\) outsider positions. That event has probability \(p_j\).
+On the no-reset event, keep the \(j\) holders and credit only this
+possible single birth. On its complement output zero.
+The result is below the complete capped \(K_{d,A}\) output, also
+on the row from \(A-1\).
+
+The lower chain is not assumed monotone. Its pointwise row domination
+and the monotonicity of \(K_{d,A}\), established with
+Lemma~\ref{se:witness}, suffice for pathwise scalar order.
+When the lower chain is at \(z\) and the upper one at \(j\ge z\),
+its next law is below \(K_{d,A}(z)\), which is below \(K_{d,A}(j)\).
+Common quantiles therefore propagate order. At zero the lower chain
+stays zero; if it reaches \(A\), the upper capped chain has reached
+\(A\) too.
+
+\paragraph{The exact cost along geometric holdings.}
+Let \(W_j\), \(1\le j\le m\), be independent geometric variables
+with success probabilities \(p_j\) and values in \(\{1,2,\ldots\}\).
+They are the counterfactual birth waiting times when resets are
+suppressed. A successful lower-chain path visits the levels
+\(1,\ldots,m\) in this order. It must avoid reset in all \(W_j\)
+rows spent at level \(j\), including its successful birth row.
+Consequently its exact probability of hitting \(A\) by \(H\) is
+\begin{equation}
+ \E\left[\exp\left\{-c_d\sum_{j=1}^m jW_j\right\}
+               \mathbf1_{\{\sum_{j=1}^mW_j\le H\}}\right].
+ \label{sc:geometric-path}
+\end{equation}
+The pathwise scalar comparison makes this a lower bound for \(p_H\).
+
+Using independent unit exponentials, the exact geometric representation
+and \eqref{sc:reset-parameters} give
+\begin{equation}
+ W_j=\left\lceil E_j/\lambda_j\right\rceil
+          \le1+\frac N\alpha\,\frac{E_j}{j^q}.
+ \label{sc:geometric-ceiling}
+\end{equation}
+Write
+\[
+ S=\sum_{j=1}^mE_j/j^q,\qquad
+ B=\sum_{j=1}^mE_j/j^{q-1}.
+\]
+On \(S\le t'\), both
+\begin{equation}
+ \sum_{j=1}^m W_j\le m+\frac N\alpha S\le H,\qquad
+ \sum_{j=1}^m jW_j\le\frac{Am}{2}+\frac N\alpha B
+ \label{sc:holding-ceilings}
+\end{equation}
+hold. The two additive terms pay all geometric ceilings, including
+the successful birth rows.
+
+\paragraph{Conditional integrated size.}
+For any \(t>0\) and integer \(L\ge1\), the head of \(B\), with
+\(j\le L\), is at most \(LS\). For the tail, condition on \(E_j=x\).
+The function
+\[
+ h_j(x)=\PP(S\le t\mid E_j=x)
+\]
+is decreasing. If \(E_j'\) is an independent copy, then
+\[
+ 2\operatorname{Cov}(E_j,h_j(E_j))
+   =\E[(E_j-E_j')(h_j(E_j)-h_j(E_j'))]\le0.
+\]
+Since \(\E E_j=1\) and \(\PP(S\le t)>0\), this gives
+\(\E[E_j\mid S\le t]\le1\).
+No conditional independence of the coordinates is claimed. Summing
+the finite tail and enlarging it to an infinite sum yields
+\begin{equation}
+ \E[B\mid S\le t]\le Lt+\sum_{j>L}j^{1-q}.
+ \label{sc:head-tail}
+\end{equation}
+Choose \(L=\lceil t^{-1/b}\rceil\).
+The integral bound on the decreasing summands gives
+\[
+ \sum_{j>L}j^{1-q}\le\frac{L^{2-q}}{q-2}
+                 \le\frac{t^{(q-2)/b}}{q-2},
+ \qquad
+ Lt\le t^{(q-2)/b}+t.
+\]
+Hence
+\begin{equation}
+ \E[B\mid S\le t]\le R_q(t).
+ \label{sc:loss-occupation}
+\end{equation}
+The summability of this tail is the point that uses \(q\ge3\).
+
+Restrict \eqref{sc:geometric-path} to \(S\le t'\), then use
+\eqref{sc:holding-ceilings}. Conditional Jensen for the convex
+function \(x\mapsto\exp(-c_dNx/\alpha)\) and
+\eqref{sc:loss-occupation} give
+\begin{equation}
+ p_H\ge
+ \exp\left\{-\frac{c_dAm}{2}
+                  -\frac{c_dN}{\alpha}R_q(t')\right\}
+       F_{1,A}(t').
+ \label{sc:conditional-jensen}
+\end{equation}
+Here \(t'>0\), so the conditioning has positive probability.
+The expectation has been bounded conditional on the same rare
+holding-time event; no unrelated absolute probability error is
+subtracted from it.
+
+\paragraph{Scaling the finite simplex.}
+For \(0<a\le1\), the joint exponential density of the \(m\)
+holding times \(E_j/j^q\) shows that
+\begin{equation}
+ F_{1,A}(a u)\ge a^mF_{1,A}(u),\qquad u>0.
+ \label{sc:simplex}
+\end{equation}
+Indeed, substitute \(x_j=ay_j\) in its integral over
+\(\{x_j\ge0,\sum_jx_j\le au\}\). The Jacobian is \(a^m\),
+and \(\exp(-a\sum_jj^qy_j)\ge\exp(-\sum_jj^qy_j)\).
+Now \(t'/(H/N)=\alpha(1-m/H)\in(0,1)\).
+Apply \eqref{sc:simplex} to \eqref{sc:conditional-jensen} to
+obtain precisely \eqref{sc:relative-factor}--\eqref{sc:relative-lower}.
+All factors in \(r_H\) lie in \((0,1]\).
+\end{proof}
+
+\subsection{The logarithmic loss cost on the consensus scale}
+
+\begin{apcorollary}[Subcritical concentration cost]
+\label{sc:subcritical-loss}
+Let \(d=d_n\) be a prescribed deterministic sequence satisfying
+\(1\le d_n<N\), \((A-1)^q\le nd_n\), and \(d_n=o(\ell^b)\).
+Fix \(0<c_-<c_+<\infty\). Uniformly over integer deadlines
+\(c_-a_n\le H\le c_+a_n\), the finite factor in
+\eqref{sc:relative-factor} satisfies
+\begin{equation}
+ 0\le-\log r_H
+ =O_{q,c_-,c_+}\left(
+     \frac{A^2}{n}+\frac{A^2}{H}
+       +\frac{d_nA^2}{N}
+       +d_n\ell^{-(q-2)}\right)
+ =o(\ell).
+ \label{sc:loss-scale}
+\end{equation}
+In particular \(r_H=\exp[-o(\ell)]\), and
+\begin{equation}
+ p_H\ge
+ \exp\left\{-\ell I_q(H/a_n)-o(\ell)\right\}
+ \label{sc:success-scale}
+\end{equation}
+uniformly on this deadline window. The remainders may depend on the
+prescribed sequence \(d_n\); no common rate is asserted over all
+sequences satisfying a little-o condition.
+\end{apcorollary}
+
+\begin{proof}
+Eventually \(H\ge A\), \(A/n\le1/2\), \(m/H\le1/2\), and
+\(d_n/N\le1/2\). The elementary inequality
+\(-\log(1-x)\le2x\) on \([0,1/2]\) gives
+\[
+ m[-\log\alpha-\log(1-m/H)]
+       =O(A^2/n+A^2/H),\qquad
+ c_dAm/2=O(d_nA^2/N).
+\]
+Also \(\alpha\to1\), \(t'=\Theta(\ell^{-b})\) uniformly on the
+fixed window, and \(c_dN\le2d_n\). Therefore
+\[
+ (c_dN/\alpha)R_q(t')
+       =O_{q,c_-,c_+}(d_n\ell^{-(q-2)}).
+\]
+This proves the displayed finite-order bound.
+Its first three terms vanish: \(A\) is polylogarithmic,
+\(H=\Theta(N/\ell^b)\), and \(d_n=o(\ell^b)\).
+The last term divided by \(\ell\) is
+\(d_n/\ell^{q-1}\to0\). Thus it too is \(o(\ell)\), but it
+need not tend to zero. Combining \eqref{sc:relative-lower}
+with Lemma~\ref{sc:log-tail} at \(j=1\) gives
+\eqref{sc:success-scale}.
+\end{proof}
+
+\begin{apremark}[What the relative estimate does and does not supply]
+The conclusion is \(r_H=\exp[-o(\log n)]\), not necessarily
+\(r_H=1-o(1)\). It preserves the leading logarithmic rare-success
+exponent. To use it for the population one still needs the actual
+conditional witness bound, with its ordinary concentration exception
+paid once for the whole selected cohort. The reset chain is a
+scalar lower comparison only; it is not the population conditioned
+to avoid losses. Conversely a pure-birth upper envelope is suitable
+for excluding an early actual hit, not for certifying actual success.
+\end{apremark}
+
+
+\section{The sharp clock from sublogarithmic initial groups}
+\label{df:section}
+The scalar estimates become population statements through two different
+comparisons. An independent birth process above each actual label rules
+out an early large group. To force a large group by a later deadline we
+instead use retained-loss witnesses and the conditional product bound.
+The intervening norm estimate is an ordinary probability bound, charged
+once after that product estimate.
+
+Throughout this section $q\ge3$ is fixed, and
+$A=\lceil\ell^4\rceil$. Label the opinions present initially by
+$i=1,\ldots,k$, with counts $c_i\ge1$ and $\sum_i c_i=n$.
+Extinct labels never reappear. The finite exponential sums
+$F_{j,A}$ and the scalar rate function
+$I_q(t)=(C_q/t)^{1/b}$ have been defined in
+Section~\ref{sc:section}.
+
+\subsection{An exact upper envelope on an operational clock}
+For an integer $2\le C\le n$, define
+\begin{equation}
+ \begin{split}
+ \tau_C&=\inf\{t\ge0:\max_iN_i(t)\ge C\},\qquad
+ s_C=\left(\frac{C-1}{n}\right)^b,\\
+ \chi(s)&=\frac{-\log(1-s)}s\quad(0<s<1),\qquad
+ \chi(0)=1,\qquad \theta_C=\chi(s_C).
+ \end{split}
+ \label{df:clockparameters}
+\end{equation}
+The symbol $\chi$ denotes a clock correction, not an actual population
+transition probability.
+
+\begin{aplemma}[Exact operational-time birth envelope]
+\label{df:envelope}
+Suppose $\max_i c_i<C$. There is a coupling of the actual population
+with independent autonomous pure-birth chains $Y_i$, started at $c_i$,
+with rate $j^q/N$ at $j<C$ and absorption at $C$, and an increasing
+common operational clock $U_t$, such that
+\begin{equation}
+ \min\{C,N_i(t)\}\le Y_i(U_t),\qquad
+ U_t\le\theta_Ct,\qquad 0\le t\le\tau_C.
+ \label{df:path-envelope}
+\end{equation}
+The entire synchronous row entering $\tau_C$ is included.
+For every deterministic integer $H\ge0$ and $1\le L\le C$,
+\begin{equation}
+ \#\{i:N_i(t)\ge L\text{ for some }0\le t\le H\wedge\tau_C\}
+ \le\sum_{i=1}^k\mathbf1_{\{Y_i(\theta_CH)\ge L\}}.
+ \label{df:count-envelope}
+\end{equation}
+The indicators on the right are independent. In particular,
+\begin{equation}
+ \PP(\tau_C\le H)
+ \le\sum_{i=1}^k
+ \PP\left\{\sum_{j=c_i}^{C-1}\frac{E_j}{j^q}
+                         \le\frac{\theta_CH}{N}\right\},
+ \label{df:hit-envelope}
+\end{equation}
+where the $E_j$ in each probability are independent unit exponentials.
+For all-distinct initial data, the right side of
+\eqref{df:count-envelope} is binomial with parameters $n$ and
+$\PP\{\sum_{j=1}^{L-1}E_j/j^q\le\theta_CH/N\}$; the empty
+sum for $L=1$ is zero. Independence is asserted for autonomous paths
+and deterministic-time evaluations, not for their values at the shared
+random time $U_t$.
+\end{aplemma}
+
+\begin{proof}
+For each original label $i$, take an independent Poisson random measure
+$\Pi_i$ on operational time $u\ge0$, height $z\ge0$, and updater
+marks $v\in\{1,\ldots,n\}$, with intensity $du\,dz$ times the
+uniform probability measure on the marks. Construct $Y_i$ by accepting
+an atom when its height is at most $Y_i(u-)^q/N$, until the chain
+reaches $C$. The updater mark is ignored by this chain. Thus $Y_i$ is
+an autonomous function of $\Pi_i$ alone, with the claimed rates.
+The chains are independent and nonexplosive because of their finite
+absorbing cap.
+
+Set $U_0=0$. At a population row $t<\tau_C$, write $j_i=N_i(t)$,
+$p_i=(j_i/n)^q$, and $S=\sum_i p_i$. Hold these old counts fixed on
+an operational interval of length $\chi(S)$:
+\begin{equation}
+ U_{t+1}=U_t+\chi(S).
+ \label{df:clockstep}
+\end{equation}
+Accept population proposal atoms of label $i$ at heights at most
+$j_i^q/N$. Each updater keeps its old label if it sees no proposal
+with its mark during this interval. Otherwise it takes the label of its
+first proposal. Poisson ties have probability zero.
+
+For a given updater, proposals of label $i$ have rate
+$(j_i^q/N)/n=p_i$. Poisson marking makes the proposal processes
+independent across label/updater pairs on the fresh interval. Since
+$S<1$, the no-proposal and first-label probabilities are exactly
+\begin{equation}
+ e^{-S\chi(S)}=1-S,\qquad
+ \frac{p_i}{S}\bigl(1-e^{-S\chi(S)}\bigr)=p_i.
+ \label{df:exact-row}
+\end{equation}
+The nonempty population has $S>0$; the convention at zero gives the
+same formulas by continuity. Thus an updater of old label $a$ outputs
+$i$ with probability $p_i+(1-S)\mathbf1_{\{i=a\}}$. This is the
+exact unanimous-retention row, jointly for all updaters. A proposal of
+the updater's own label is included, even though it does not change
+that agent's label.
+
+To justify the random interval, use the usual right-continuous
+filtration of all the Poisson measures, revealing auxiliary births as
+well as actual proposals. Inductively $U_t$ is a stopping time and the
+old population is measurable there. The nonnegative duration
+$\chi(S)$ is known at that time, so $U_t+\chi(S)$ is a stopping time.
+Before $\tau_C$ it is deterministically bounded as shown below.
+The strong Markov property of the joint Poisson measures therefore
+supplies fresh increments conditional on this whole enlarged history.
+The autonomous birth rules remain functions of their separate measures;
+no future population event changes those rules or their unconditional
+path independence.
+
+Assume the comparison holds at $U_t$. If $Y_i(U_t)=C$, the capped
+comparison for label $i$ is already automatic. Otherwise
+$j_i\le Y_i(U_t)<C$. Every population proposal of label $i$ during
+the interval is also a $Y_i$ birth until $Y_i$ reaches $C$, since
+its birth rate only increases and its initial acceptance height is at
+least $j_i^q/N$. The next actual count is at most its old count plus
+the number of all label-$i$ proposals. Departures reduce this count,
+and proposals which are not first for their updater can only make the
+upper bound larger. Either $Y_i$ reaches $C$, or
+\[
+ N_i(t+1)\le j_i+\#\{\text{label-$i$ proposals in the interval}\}
+                         \le Y_i(U_{t+1}).
+\]
+This proves the first assertion in~\eqref{df:path-envelope} by
+induction. All proposals in the interval are retained even if one
+auxiliary coordinate crosses first in operational time: the actual
+population row is completed synchronously at the interval endpoint.
+Thus arbitrary and simultaneous actual overshoots are covered.
+
+For an old state before $\tau_C$,
+\[
+ S=\frac1n\sum_i j_i(j_i/n)^b
+       \le\left(\frac{C-1}{n}\right)^b=s_C<1.
+\]
+The series $\chi(s)=\sum_{h\ge0}s^h/(h+1)$ shows that $\chi$ is
+increasing. Summing~\eqref{df:clockstep} proves $U_t\le\theta_Ct$
+through the full crossing row. The common clock can be frozen after
+that row; the autonomous chains continue for all operational times.
+Monotonicity of each $Y_i$ now gives~\eqref{df:count-envelope}.
+At the deterministic time $\theta_CH$ their independence is available.
+The hitting time of $C$ for $Y_i$ is distributed as
+$N\sum_{j=c_i}^{C-1}E_j/j^q$, proving~\eqref{df:hit-envelope} and
+the binomial assertion. The actual dynamics after the stopped
+comparison may be continued using fresh panels; no later domination
+is asserted.
+\end{proof}
+
+\subsection{A Yule comparison used only below a local cap}
+The same construction also supplies a useful linear envelope. Let
+$2\le J\le C$ and assume initially $c_i<J$ for every label. On
+$\Pi_i$ construct an autonomous Yule chain $Z_i$, started at $c_i$,
+with rate $J^b z/N$ at size $z$, and no absorbing upper cap.
+It is nonexplosive and independent of the chains associated with other
+labels. Put $\tau_{i,J}=\inf\{t:N_i(t)\ge J\}$.
+The proposal comparison proves
+\begin{equation}
+ N_i(t)\le Z_i(U_t)
+ \quad\text{for }0\le t\le\tau_C\wedge\tau_{i,J}.
+ \label{df:yule-local}
+\end{equation}
+Indeed, on an old row before the local crossing, $j_i<J$ and
+$Z_i\ge j_i$ imply $J^bZ_i/N\ge j_i^q/N$. Every label-$i$
+proposal in the full row is then a Yule birth, by the same monotonicity
+argument. No comparison after that label's first $J$-hit is needed.
+For deterministic $H$, monotonicity gives two conclusions on the
+stopped actual path: labels not yet hitting $J$ have their current
+counts bounded by $Z_i(\theta_CH)$, and every label that has hit $J$
+by $H\wedge\tau_C$ satisfies $Z_i(\theta_CH)\ge J$.
+
+\subsection{An ordinary norm bound through the full support crossing}
+\begin{aplemma}[Diffuse bulk bound]
+\label{df:bulk}
+Fix $B>0$ and a prescribed integer envelope $1\le M_n=o(\ell)$.
+Write $M=M_n$, $H_B=\lceil B a_n\rceil$, and
+\begin{equation}
+ J=\lceil\ell\rceil,\qquad
+ d_n=\sqrt{\ell^b(M^b+1)}.
+ \label{df:bulk-threshold}
+\end{equation}
+There are constants $K_{q,B}<\infty$ and $\eta_{q,B}>0$ such that,
+for all sufficiently large $n$, uniformly over initial profiles with
+$\max_i c_i\le M$,
+\begin{align}
+ \PP\left\{\max_{0\le t\le H_B}D_{t\wedge\tau_A}>d_n\right\}
+ &\le \epsilon_{n,B}\longrightarrow0,\label{df:bulk-bound}\\
+ \epsilon_{n,B}
+ &:=nH_B\left(\frac{eA^b}{N}\right)^A
+       +\frac{K_{q,B}M^b+(2A)^q n^{-\eta_{q,B}}}{d_n}.
+ \label{df:bulk-error}
+\end{align}
+Moreover, eventually
+\begin{equation}
+ D_0\le d_n,\qquad 1\le d_n<N,\qquad
+ (A-1)^q\le nd_n,\qquad d_n=o(\ell^b).
+ \label{df:bulk-legality}
+\end{equation}
+The threshold depends only on the prescribed envelope, not on the
+random population history. The sufficiently large onset can depend on
+that envelope, but the constants do not depend on its individual
+eligible profiles.
+\end{aplemma}
+
+\begin{proof}
+Eventually $M<J<A<n$. Use the local Yule construction with $C=A$,
+and abbreviate $Z_i=Z_i(\theta_AH_B)$ at this deterministic time.
+Its per-capita time parameter is
+\begin{equation}
+ v_n=\frac{J^b\theta_AH_B}{N}\longrightarrow B,
+ \label{df:yule-time}
+\end{equation}
+since $J/\ell\to1$, $H_B/a_n\to B$, and
+$\theta_A=1+O((A/n)^b)\to1$. Choose a fixed finite $V>B$ bounding
+$v_n$ eventually, and set $p_0=e^{-V}$. A Yule chain started at one,
+run for per-capita time $v$, is geometric on the positive integers
+with success parameter $e^{-v}$. For example its probabilities
+$e^{-v}(1-e^{-v})^{h-1}$ satisfy the forward equations and the initial
+condition. Starting at $c_i$ gives a sum of $c_i$ independent such
+families by the branching construction. Each family at time $v_n$ is
+stochastically bounded by a geometric variable $G$ of parameter $p_0$.
+For fixed $q$, convexity therefore gives
+\[
+ \E Z_i^q\le c_i^{q-1}\sum_{h=1}^{c_i}\E G_h^q
+            \le K_{q,B}c_i^q,
+ \qquad
+ \frac1n\sum_i\E Z_i^q\le K_{q,B}M^b.
+\]
+Here $G_h$ are independent copies of $G$; only their marginal moments
+are needed for the last inequality.
+
+Choose a fixed $\zeta>0$ with $(1-p_0)e^\zeta<1$, and put
+$K_0=\E e^{\zeta G}<\infty$. The geometric family representation
+also yields
+\begin{equation}
+ \PP(Z_i\ge J)\le e^{-\zeta J}K_0^{c_i}
+       \le e^{-\zeta\ell/2}=n^{-\eta_{q,B}},
+ \qquad \eta_{q,B}=\zeta/2>0,
+ \label{df:yule-rare}
+\end{equation}
+uniformly eventually, since $M\log K_0=o(\ell)$. This is where
+$M=o(\ell)$ is used; the stronger assumption
+$M\log\ell=o(\ell)$ is unnecessary.
+
+We separately pay for one full-row overshoot. On every old state
+before $\tau_A$, a label's incoming count is stochastically bounded
+by $\operatorname{Bin}(n,(A/n)^q)$. Thus conditional binomial tails,
+summed over at most $n$ labels and $H_B$ old rows, give
+\begin{equation}
+ \PP(\mathcal O_{n,B})
+ \le nH_B\left(\frac{eA^b}{N}\right)^A,
+ \label{df:overshoot}
+\end{equation}
+where $\mathcal O_{n,B}$ is the event that some such incoming count
+is at least $A$ in a row with old time $t<\tau_A$ and $t<H_B$.
+This includes the row that enters $\tau_A$. On its complement every
+actual count through $H_B\wedge\tau_A$ is below $2A$.
+The logarithm of the bound in~\eqref{df:overshoot} is
+$-bA\ell+O_q(A\log\ell+\ell)$, so it is smaller than every fixed
+inverse power of $n$.
+
+At any time $t\le H_B\wedge\tau_A$, a label that has never hit $J$
+is bounded by $Z_i$, by~\eqref{df:yule-local}. If it has hit $J$,
+then $Z_i\ge J$ by the full local crossing comparison. Off
+$\mathcal O_{n,B}$ this proves the simultaneous pathwise estimate
+\begin{equation}
+ D_t\le W_n:=\frac1n\sum_i Z_i^q+
+       \frac{(2A)^q}{n}\sum_i\mathbf1_{\{Z_i\ge J\}}
+ \quad(0\le t\le H_B\wedge\tau_A).
+ \label{df:bulk-pathwise}
+\end{equation}
+A label can be counted in both terms, which only enlarges the bound.
+No Yule domination beyond an individual label's first $J$-hit is
+asserted. Taking ordinary expectations and using $k\le n$ gives
+\[
+ \E W_n\le K_{q,B}M^b+(2A)^q n^{-\eta_{q,B}}.
+\]
+These expectation estimates do not require independence of the actual
+labels or conditioning on population safety. Markov's inequality and
+\eqref{df:overshoot} give~\eqref{df:bulk-bound}--\eqref{df:bulk-error}.
+
+Finally,
+\[
+ \frac{M^b}{d_n}\le(M/\ell)^{b/2}\longrightarrow0,
+ \qquad d_n\ge\ell^{b/2},\qquad
+ \frac{d_n}{\ell^b}
+       =\sqrt{(M/\ell)^b+\ell^{-b}}\longrightarrow0.
+\]
+Thus the rare-$J$ term divided by $d_n$ tends to zero too. The initial
+norm satisfies $D_0\le M^b\le d_n$ eventually. The remaining
+conditions in~\eqref{df:bulk-legality} follow because $d_n$ and
+$A^q$ are at most fixed powers of $\ell$, while $N$ and $n$ grow
+polynomially. This completes the full-crossing bound.
+\end{proof}
+
+\subsection{The first large group and actual consensus}
+\begin{aptheorem}[Uniform diffuse leading clock]
+\label{df:theorem}
+For each prescribed integer sequence $1\le M_n=o(\log n)$, uniformly
+over all initial profiles $\boldsymbol c$ with
+$\max_i c_i\le M_n$, the actual consensus time satisfies
+\begin{align}
+ \sup_{\boldsymbol c:\,\max_i c_i\le M_n}
+ \PP_{\boldsymbol c}\{|T/a_n-C_q|>\varepsilon\}
+       &\longrightarrow0\qquad(\varepsilon>0),
+       \label{df:probability}\\
+ \sup_{\boldsymbol c:\,\max_i c_i\le M_n}
+ \left|\E_{\boldsymbol c}(T/a_n)^s-C_q^s\right|
+       &\longrightarrow0\qquad(s>0\text{ fixed}).
+       \label{df:moments}
+\end{align}
+The suprema of empty classes are zero. The first support time obeys the
+same leading probability limit, $\tau_A/a_n\to C_q$, uniformly in
+these profiles. The theorem fixes $q$ before $n$ tends to infinity;
+uniformity is for each prescribed envelope, without a common rate over
+all possible little-o envelopes.
+\end{aptheorem}
+
+\begin{proof}
+Write $M=M_n$. First fix $0<t<C_q$ and let $H=\lfloor t a_n\rfloor$.
+The common marginal comparison \eqref{lb:selected-hit}, with all
+initial labels selected and $L=A$, gives
+\begin{equation}
+ \PP(\tau_A\le H)
+ \le\sum_{i=1}^kF_{c_i,A}(H/N)
+ \le nF_{M,A}(H/N).
+ \label{df:early-hit}
+\end{equation}
+The last step uses monotonicity in the starting count. The finite
+Laplace bound with its removed prefix, evaluated at
+$s=(J_q/t)^{q/b}\ell^q$ as in \eqref{lb:diffuse-early}, gives
+\begin{equation}
+ nF_{M,A}(H/N)
+ \le\exp\{\ell[1-I_q(t)+o(1)]\}\longrightarrow0,
+ \label{df:early-exponent}
+\end{equation}
+since $I_q(t)>1$. This is uniform over the prescribed diffuse envelope.
+The target $A=\lceil\ell^4\rceil$ satisfies $A/\ell\to\infty$.
+No joint operational clock or matching scalar tail asymptotic is needed
+for this one-sided bound. Since $T\ge\tau_A$, it also excludes early
+actual consensus.
+
+For the other direction fix $t>C_q$, put $H=\lfloor t a_n\rfloor$,
+and apply Lemma~\ref{df:bulk} on a fixed larger horizon $H_B$ with
+$B>t$. Let $d=d_n$ from that lemma and let $p_H$ be the probability
+that the retained scalar kernel $K_{d,A}$, started at one, hits $A$
+by $H$. All its finite probability constraints hold by
+\eqref{df:bulk-legality}, and $H\ge A$ eventually. The exact scalar
+lower bound~\ref{sc:retained-lower} and its loss estimate
+\ref{sc:subcritical-loss} give
+\begin{equation}
+ p_H\ge r_HF_{1,A}(H/N),\qquad
+ -\log r_H=O_{q,t}\left(
+       \frac{A^2}{n}+\frac{A^2}{H}
+       +\frac{d_nA^2}{N}+d_n\ell^{-(q-2)}\right)=o(\ell).
+ \label{df:retained-success}
+\end{equation}
+The first three terms vanish, and the last is $o(\ell)$ exactly
+because $d_n=o(\ell^b)$. No claim that $r_H\to1$ is needed.
+
+There are $k\ge n/M$ original labels. Start one witness at one
+beneath every original positive count and apply Lemma~\ref{se:witness}
+with $A_0=U=A$ and concentration cap $d_n$. If
+$\tau_d=\inf\{u:D_u>d_n\}$, decomposition at the observed norm
+exit gives
+\begin{align}
+ \PP(\tau_A>H)
+ &\le (1-p_H)^k+\PP(\tau_d\le H,\ \tau_d<\tau_A)\notag\\
+ &\le e^{-kp_H}+\epsilon_{n,B}.
+ \label{df:void-and-bulk}
+\end{align}
+The second event is contained in the full-crossing exception of
+Lemma~\ref{df:bulk}. A simultaneous norm and target crossing is a
+target success, not a failure omitted from this decomposition. The
+ordinary bulk error is paid once after the witness product; it is not
+subtracted from each rare scalar success probability.
+
+By~\ref{sc:log-tail}, \eqref{df:retained-success}, and
+$\log M=o(\ell)$,
+\begin{equation}
+ \log\{k r_H F_{1,A}(H/N)\}
+       \ge\ell[1-I_q(t)+o(1)]\longrightarrow+\infty.
+ \label{df:late-exponent}
+\end{equation}
+Here $I_q(t)<1$. Equations~\eqref{df:void-and-bulk} and
+\eqref{df:bulk-bound} therefore prove
+\[
+ \sup_{\boldsymbol c:\,\max_i c_i\le M_n}
+       \PP_{\boldsymbol c}(\tau_A>\lfloor t a_n\rfloor)
+       \longrightarrow0.
+\]
+Together with~\eqref{df:early-exponent}, this establishes the
+first-support leading limit. This later comparison retains actual
+losses and dependent labels; independent birth envelopes are not
+being used as successful actual trajectories.
+
+It remains to complete consensus after the observed hit. For a fixed
+$t>C_q$ as above, stop at $\sigma=\tau_A\wedge H$ and set
+$E=\{\tau_A\le H\}\in\mathcal F_\sigma$. On $E$ the actual
+maximum at $\sigma$ is at least $A$, including any overshoot.
+Corollary~\ref{fin:maximum}, followed by Markov's inequality, gives
+for every fixed $\delta>0$
+\begin{equation}
+ \PP(T>(t+\delta)a_n)
+       \le\PP(\tau_A>H)+o(1),
+ \label{df:completion}
+\end{equation}
+uniformly after integration over the observed histories at $\sigma$.
+Indeed $\sigma\le H\le t a_n$, and the supremum of the normalized
+remaining first moment over all states with maximum at least $A$
+tends to zero. No norm lower bound or identified winner is imposed at
+this crossing. Given $\varepsilon>0$, choose $t$ and $\delta$ with
+$C_q<t<t+\delta<C_q+\varepsilon$; the earlier lower bound then
+proves~\eqref{df:probability}.
+
+Finally, Theorem~\ref{lt:tail} was proved independently of a sharp
+leading clock and supplies constants $\theta>0$ and $K<\infty$ with
+\[
+ \sup_{n\ge n_0}\sup_{\boldsymbol c}
+       \E_{\boldsymbol c}e^{\theta T/a_n}\le K.
+\]
+For each fixed $s>0$, this gives the uniform tail estimate
+\[
+ \sup_{n\ge n_0,\,\boldsymbol c}
+ \E_{\boldsymbol c}\bigl[(T/a_n)^s\mathbf1_{\{T/a_n>R\}}\bigr]
+ \le K\sup_{x>R}x^s e^{-\theta x}\longrightarrow0.
+\]
+Apply uniform convergence in probability to the bounded continuous
+function $x\mapsto\min\{x^s,R^s\}$, and then let $R\to\infty$.
+This proves~\eqref{df:moments} without transferring unbounded moments
+from an independent scalar race or inferring them from a weak limit.
+\end{proof}
+
+\begin{apremark}
+The result allows arbitrary mixed initial sizes under each specified
+$M_n=o(\log n)$. Its scalar loss precision is only
+$\exp[-o(\log n)]$, which suffices for a leading constant but does
+not supply a finer center or limiting fluctuation law. No winner,
+centered variance, polynomial failure rate at $C_q$, or uniformity in
+growing $q$ is claimed here.
+\end{apremark}

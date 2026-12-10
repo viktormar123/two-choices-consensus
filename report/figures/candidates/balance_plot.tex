@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=\dimexpr\linewidth-12pt\relax, height=3.6cm, xmin=1.6, xmax=2.8, ymin=0, ymax=1.02,
+  xlabel={time $c=t\log n/n$}, ylabel={probability},
+  axis lines=left, axis line style={inkmuted}, tick style={inkmuted},
+  xtick={1.6,2,2.4674,2.8},
+  xticklabels={$1.6$,$2$,$\pi^2/4$,$2.8$},
+  ytick={0,0.25,0.5,0.75,1}, yticklabels={$0$,$0.25$,$0.5$,$0.75$,$1$},
+  tick label style={font=\small}, label style={font=\small},
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.02,0.98)}, anchor=north west},
+  legend cell align=left,
+]
+\addplot[inkmuted!50, densely dotted, forget plot] coordinates {(2.0,0.5) (2.8,0.5)};
+\addplot[inkmuted, densely dashed, forget plot] coordinates {(2.4674,0) (2.4674,1)};
+\addplot[seriesblue, line width=1.3pt, densely dotted] table[x=c, y=n20] {figures/balance_probability.dat};
+\addlegendentry{$n=2^{20}$}
+\addplot[seriesorange, line width=1.3pt, dashed] table[x=c, y=n80] {figures/balance_probability.dat};
+\addlegendentry{$n=2^{80}$}
+\addplot[seriesaqua!80!black, line width=1.5pt] table[x=c, y=n320] {figures/balance_probability.dat};
+\addlegendentry{$n=2^{320}$}
+\end{axis}
+\end{tikzpicture}

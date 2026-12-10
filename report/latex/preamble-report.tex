@@ -1,0 +1,63 @@
+% Preamble for reports / final projects (arxiv style).
+% Usage: \input{../shared/latex/preamble-report.tex}
+% Requires \harvardroot to be defined by the main doc (path to shared/latex).
+
+\usepackage{\harvardroot/arxiv}
+
+% --- Encoding & typography ---
+\usepackage[T1]{fontenc}
+\usepackage{microtype}
+
+% --- Math ---
+\usepackage{amsmath, amssymb, amsthm, amsfonts}
+\usepackage{mathtools}
+\usepackage{bm}
+\usepackage{physics}
+\usepackage{nicefrac}
+
+% --- Tables (publication quality) ---
+\usepackage{booktabs}
+\usepackage{tabularx}
+\usepackage{siunitx}        % decimal-aligned numbers, units
+\usepackage{threeparttable} % footnotes inside tables
+
+% --- Graphics & plots ---
+\usepackage{graphicx}
+\usepackage{tikz}
+\usepackage{subcaption}     % subfigures done right
+
+% --- Lists ---
+\usepackage[inline]{enumitem}
+
+% --- Code listings (minted with grey background — your default style) ---
+% Requires Pygments (`brew install pygments`) and `tectonic -Z shell-escape <doc>.tex`.
+\usepackage{minted}
+\usepackage{xcolor}
+\usemintedstyle{default}
+\definecolor{LightGray}{gray}{0.9}
+\setminted{
+  tabsize=4,
+  frame=lines,
+  framesep=2mm,
+  baselinestretch=1.2,
+  bgcolor=LightGray,
+  fontsize=\footnotesize,
+  breaklines=true
+}
+
+% --- Bibliography ---
+% Using natbib by default — simple, well-supported, no version conflicts with tectonic.
+% To switch to biblatex+biber (if biber/biblatex versions align):
+%   \usepackage[backend=biber, style=numeric-comp, sorting=none]{biblatex}
+%   \usepackage{csquotes}
+%   \addbibresource{\harvardroot/refs.bib}
+\usepackage{natbib}
+
+% --- Hyperref (already loaded by arxiv.sty, but doi adds DOI links) ---
+\usepackage{doi}
+
+% --- cleveref must come AFTER hyperref ---
+\usepackage[capitalize, noabbrev]{cleveref}
+
+% --- Shared math notation ---
+\input{\harvardroot/math-macros.tex}

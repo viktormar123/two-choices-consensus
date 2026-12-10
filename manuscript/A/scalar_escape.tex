@@ -1,0 +1,254 @@
+\section{Shared scalar escape with departures}\label{app:escape}
+
+An upward fluctuation must occur despite departures. Above the balance
+point, a decreasing function of the group size then controls the remaining
+growth time. We prove these estimates once for fixed $q$, verify the
+two-choice parameters here, and reuse them for higher sample counts in
+Section~\ref{se:section}.
+
+Fix an integer $q\ge2$, put $b=q-1$, $N=n^b$, and $\ell=\log n$.
+For an integer $2\le U<n$ and a real $1\le d<N$ with
+$(U-1)^q\le nd$, let $K_{d,U}$ have absorbing states $0,U$ and
+interior row
+\begin{equation}\label{sx:kernel}
+ \min\{U,\operatorname{Bin}(n-j,j^q/n^q)
+           +\operatorname{Bin}(j,1-d/N+j^q/n^q)\},
+\end{equation}
+with independent binomials. Its continuous-time comparison has rates
+$\lambda_j=j^q/N$, $\mu_j=dj/N$ and the same absorbing endpoints.
+Write $T_a$ for its first hit of $a$. The scalar chains are stopped
+on finite state spaces. The constant-rate homogeneous reference used
+below is nonexplosive.
+
+\subsection*{Finite comparison and fluctuation estimates}
+
+\begin{aplemma}[Scalar discretization]\label{sx:tv}
+If also $d\le U^b$ and $\Lambda=2U^q/N\le1$, then
+\begin{equation}\label{sx:tv-bound}
+ \sup_{j\le U}d_{\rm TV}(K_{d,U}(j,\cdot),P^{\rm ct}_1(j,\cdot))
+ \le \frac{2U^{q+1}}{n^q}+\frac{16U^{2q}}{N^2}.
+\end{equation}
+Hit probabilities by integer time $H$ differ by at most $H$ times
+this bound. In particular it is at most $50U^4/n^2$ for $q=2$,
+and at most $50(U^{q+1}/n^q+U^{2q}/N^2)$ for every $q\ge2$.
+\end{aplemma}
+\begin{proof}
+The synchronous increment is an independent incoming sum minus a
+departure sum, with means $\lambda_j-c_j,\mu_j-c_j$, where
+$c_j=j^{q+1}/n^q$. Their sum is at most $\Lambda$. The second
+factorial moment bounds the probability of at least two elementary
+events by $\Lambda^2/2$. Separating zero, one, and multiple events
+compares the endpoint law with its one-event Euler row at cost at most
+$2\Lambda^2$. Changing its two event means to $\lambda_j,\mu_j$
+costs at most $2c_j$.
+
+The continuous-time total rate is also at most $\Lambda$.
+Uniformization gives the time-one kernel
+$e^{-\Lambda}\sum_{k\ge0}\Lambda^k Q^k/k!$, where
+$Q=I+\mathcal L/\Lambda$ is Markov. Comparing the Poisson mixture
+with the Euler mixture $(1-\Lambda)I+\Lambda Q$ costs at most
+$2\Lambda^2$. The triangle inequality proves \eqref{sx:tv-bound}.
+Capping cannot increase total variation, and endpoint rows agree.
+Sequential maximal coupling gives the $H$-row bound. Absorption makes
+a continuous-time hit between observations visible at time $H$.
+For $q=2$, the row bound is at most $18U^4/n^2$, hence the stated 50.
+\end{proof}
+
+\begin{aplemma}[A finite retained-loss kick]\label{sx:kick}
+Take $d=s^b$ with $s\ge m$, where $m\ge1$ is an integer.
+For an integer $m\le j_0\le U$ put
+\[
+ t_0=N/m^b,\qquad k=j_0-m,\qquad V=m(s/m)^{b/2}.
+\]
+If $V\ge4$ and $k\le V/2$, the continuous-time chain satisfies
+\begin{equation}\label{sx:kick-bound}
+ \Pr_m(T_{j_0}\le t_0)\ge
+ \frac{\exp\{-k^2/V-(b/2)k\log(s/m)
+                   -m((s/m)^{b/2}-1)^2\}}{10^4(1+V)^2}.
+\end{equation}
+Here $T_{j_0}$ is the exact first hit; deaths are allowed.
+\end{aplemma}
+\begin{proof}
+Compare at jump indices with a homogeneous walk started at $m$, killed
+at $m-1$, with up rate $\alpha=m^q/N$ and down rate $\beta=s^bm/N$.
+For scalar states at least $m$, the up probability and total rate are
+at least the homogeneous values. Common direction uniforms preserve
+order at equal positions; unequal positions differ by an even integer,
+so opposite nearest-neighbor jumps cannot reverse order. Common unit
+exponentials make scalar jump times no later along homogeneous prefixes
+staying above $m-1$. Thus a homogeneous path staying at least $m$
+through $t_0$ and ending at $j_0$ forces a scalar hit by $t_0$.
+This is a jump-index comparison, not order at every common clock time.
+
+Tilt the homogeneous rates to the common value $\sqrt{\alpha\beta}$.
+On displacement $k$ at time $t_0$ the exact original-to-tilted likelihood,
+including holding times, is
+\[
+ (\alpha/\beta)^{k/2}
+ e^{-(\sqrt\alpha-\sqrt\beta)^2t_0}
+ =\exp\{-(b/2)k\log(s/m)-m((s/m)^{b/2}-1)^2\}.
+\]
+Under the tilt, the jump number is Poisson with mean $2V$, independently
+of symmetric directions. Choose an integer $h\in[2V,2V+2)$ with
+$k$'s parity. Reflection at the first visit to $-1$ gives
+\begin{equation}\label{sx:ballot}
+ \Pr(S_h=k,\min_{u\le h}S_u\ge0)
+   =\Pr(S_h=k)\frac{2(k+1)}{h+k+2}.
+\end{equation}
+Indeed the reflected bad paths end at $k+2$, whose binomial mass is
+$(h-k)/(h+k+2)$ times the mass at $k$.
+
+The elementary bounds $\sqrt r(r/\mathrm e)^r\le r!\le
+3\sqrt r(r/\mathrm e)^r$ for $r\ge1$ imply
+\[
+ \Pr(\operatorname{Poi}(2V)=h)\ge(40\sqrt V)^{-1},\qquad
+ \Pr(S_h=k)\ge(8\sqrt V)^{-1}e^{-k^2/h},\qquad
+ \frac{2(k+1)}{h+k+2}\ge(5V)^{-1}.
+\]
+For completeness, set $B_r=r!\mathrm e^r/r^{r+1/2}$. The identity
+$\log(B_{r+1}/B_r)=1-(r+1/2)\log(1+1/r)$ lies between
+$-1/[12r(r+1)]$ and zero: put $x=(2r+1)^{-1}$ and use
+$0\le\operatorname{arctanh}(x)/x-1\le x^2/[3(1-x^2)]$.
+Summation from $B_1=\mathrm e$ proves the factorial bounds.
+For the Poisson estimate its exponential factor is at least
+$e^{-2/V}\ge1/2$ and $h\le3V$.
+For the binomial estimate the prefactor is at least
+$2/(9\sqrt h)\ge1/(8\sqrt V)$, and its entropy cost is at most
+$k^2/h$, since
+$[(1+x)\log(1+x)+(1-x)\log(1-x)]/2\le x^2$ for $|x|\le1/2$.
+The latter follows by differentiating and using
+$\operatorname{arctanh}(x)\le2x$ on $[0,1/2]$.
+The remaining factor follows from $h\le3V$ and $k\le V/2$.
+Multiplying these estimates and weakening the denominator and Gaussian
+exponent proves \eqref{sx:kick-bound}.
+\end{proof}
+
+\subsection*{One retained-loss clock, including full entering jumps}
+
+For rates with $d=s^b$, $s\ge1$, and $x>s$, define
+\begin{equation}\label{sx:clock}
+ f(x)=\frac{N}{b s^b}\log\frac{x^b}{x^b-s^b},\quad
+ f'(x)=-\frac{N}{x(x^b-s^b)},\quad
+ f''(x)=\frac{N[(b+1)x^b-s^b]}{x^2(x^b-s^b)^2}.
+\end{equation}
+It is positive, decreasing and convex. At an interior integer $j$ with
+$y=j-s\ge2$, put $D_b=q2^{3b+2}$. Taylor's theorem gives
+\begin{equation}\label{sx:clock-local}
+ -1\le\mathcal Lf(j)\le-1+D_b j/y^2.
+\end{equation}
+Indeed $(\lambda_j-\mu_j)f'(j)=-1$. On $[j-1,j+1]$, $x\ge j/2$,
+$x-s\ge y/2$ and $x^b-s^b\ge(x-s)x^{b-1}$, so
+$f''(x)\le D_bN/(j^b y^2)$. Together with
+$\lambda_j+\mu_j\le2j^{b+1}/N$, this bounds the Taylor remainder.
+These estimates concern old interior states; the clock includes the
+full jump to either endpoint.
+
+Let $\zeta$ be the first hit of integers $l,A$ with $s<l<X_0<A$.
+If $\mathcal Lf\le-1+\eta$ on the interior and $\eta<1$, bounded-time
+Dynkin and $f\ge0$ give
+$(1-\eta)\mathbb E(t\wedge\zeta)\le f(X_0)$.
+The endpoint clock values are finite, and monotone convergence gives
+\begin{equation}\label{sx:clock-exit}
+ \mathbb E\zeta\le\frac{f(X_0)}{1-\eta}.
+\end{equation}
+
+\begin{aplemma}[Growth after a narrow kick]\label{sx:growth}
+Suppose $1\le m\le s\le2m$, $6\le w\le m/16$, and
+$j_0=\lceil s+w\rceil<A$ for an integer $A\le U$. Set
+\[
+ l=\lceil s+w/2\rceil,\quad t_0=N/m^b,\quad h=f(j_0)+t_0,\quad
+ \eta=8D_b(m/w^2+1/w).
+\]
+If $\eta h<t_0$, the chain started at its exact $j_0$ hit satisfies
+\begin{equation}\label{sx:growth-bound}
+ \Pr_{j_0}(T_A\le h)\ge
+ \frac{t_0-\eta h}{(1-\eta)h}-e^{-w^2/(24m)}.
+\end{equation}
+Moreover $f(j_0)\le N(bm^b)^{-1}\log(1+2m/w)$.
+\end{aplemma}
+\begin{proof}
+Stop at $l$ or $A$. With $\rho=(s/l)^b<1$, the generator of
+$\rho^{j-l}$ has sign
+$(1-\rho)(\mu_j/\rho-\lambda_j)\le0$. Optional stopping of this
+bounded nonnegative process gives lower-exit probability at most
+$\rho^{j_0-l}\le e^{-w^2/(24m)}$: rounding gives
+$j_0-l\ge w/3$, while $\log(l/s)\ge w/(4s)$ and $s\le2m$.
+
+At active states $y\ge w/2$ and $j=s+y\le2m+y$, so
+\eqref{sx:clock-local} gives $\mathcal Lf\le-1+\eta$.
+Since $\eta h<t_0<h$ implies $\eta<1$, \eqref{sx:clock-exit}
+and Markov's inequality bound the timeout probability by
+$f(j_0)/[(1-\eta)h]$. Subtracting this and the lower-exit bound
+from 1 proves \eqref{sx:growth-bound}.
+Finally $1-t^b\ge1-t$ on $[0,1]$, $j_0-s\ge w$, and $s\le2m$
+give the displayed bound on $f(j_0)$.
+\end{proof}
+
+The two applications below and in Section~\ref{se:section} use different
+parameters but the same estimates.
+In either one $w=\varepsilon\sqrt{m\ell}$ with fixed
+$\varepsilon>0$, $m$ is between a positive multiple of $\ell$ and
+a fixed power of $\ell$, and $s\le2m$. Consequently
+\begin{equation}\label{sx:common-time}
+ \frac{f(j_0)}{t_0}\le\frac1b\log(1+2/\varepsilon)
+               +\frac1{2b}\log(1+m/\ell),\qquad
+ \frac{\eta h}{t_0}
+        =O\left(\frac{\log\ell}{\ell}\right)=o(1).
+\end{equation}
+Here $1+c\sqrt u\le(1+c)\sqrt{1+u}$ proves the first inequality.
+Substitution gives $\eta=O(1/\ell)$ and $h/t_0=O(\log\ell)$ uniformly.
+The lower-exit error is $e^{-\varepsilon^2\ell/24}=o(1/\log\ell)$,
+so \eqref{sx:growth-bound} gives conditional success at least
+$c/\log\ell$ for a fixed $c>0$. The strong Markov property at the
+exact $j_0$ hit \emph{multiplies} the rare kick probability by this
+factor; it does not subtract an unconditional error.
+
+\subsection*{The two-choice escape estimate}
+
+We now prove Lemma~\ref{ua:lem:escape}.
+
+Take $q=2$, $c_0=10^{-3}$, fixed $C_A\ge1$, and
+\[
+ A=\lceil C_A\ell^2\rceil,\qquad
+ e=\min(1,\sqrt{c_0/2})/16,\qquad C_*=4+\log(1+4/e).
+\]
+For every integer $(c_0/2)\ell\le m<A$ and
+$d=m+\delta$ with $0\le\delta\le(e/20)\sqrt{m\ell}$, the exact
+$K_{d,A}$ chain started at $m$ hits $A$ by
+\begin{equation}\label{sx:q2-contract}
+ H=\left\lceil\frac nm[C_*+\tfrac12\log(1+m/\ell)]\right\rceil
+ \quad\hbox{with probability at least }n^{-1/4},
+\end{equation}
+uniformly for all sufficiently large $n$.
+
+\begin{proof}
+Use $s=d$, $w=e\sqrt{m\ell}$, $j_0=\lceil s+w\rceil$ and
+$U=\max(A,j_0)$. Uniformly eventually $6\le w\le m/16$,
+$s\le2m$, $k=j_0-m\le1.1w$, $U\le2A$, and $k\le V/2$.
+The three costs in \eqref{sx:kick-bound} are bounded respectively by
+\[
+ \frac{121}{100}e^2\ell,\qquad
+ \frac{11}{400}e^2\ell,\qquad \frac{e^2\ell}{1600}.
+\]
+Indeed $V\ge m$, $\log(s/m)\le\delta/m$, and
+$(\sqrt s-\sqrt m)^2\le\delta^2/(4m)$.
+Their sum is less than $2e^2\ell\le\ell/128$;
+$\log(1+V)=O(\log\ell)$. The kick probability is therefore at least
+$n^{-1/16}$. If $j_0\ge A$ it already hits $U$.
+Otherwise Lemma~\ref{sx:growth} and \eqref{sx:common-time} give
+conditional success at least $c/\log\ell$, with $t_0+h\le H$ and
+fixed slack, since $2+\log(1+2/e)<C_*$. Thus continuous-time success
+is at least $n^{-1/8}$ by the same integer $H$, eventually.
+
+The finite comparison is legal: $d\le U$, $U^2\le nd$,
+$d<n$, and $2U^2/n<1$ eventually. Also $H=O(n/\ell)$ uniformly,
+because $m/\ell$ is bounded below and
+$[C_*+\tfrac12\log(1+x)]/x$ is bounded there.
+Lemma~\ref{sx:tv} loses at most
+$50HU^4/n^2=O(\ell^7/n)=o(n^{-1/8})$. The remaining probability
+is at least $\tfrac12n^{-1/8}\ge n^{-1/4}$ eventually. When $U>A$, use the same
+uncapped binomial row for the cap-$U$ and cap-$A$ chains up to the
+first crossing of $A$. Both record success on that row, although
+their capped endpoint values may differ. Thus a $U$ hit implies
+an $A$ hit, including overshoots.
+\end{proof}

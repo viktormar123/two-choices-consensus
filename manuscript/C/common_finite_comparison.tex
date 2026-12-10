@@ -1,0 +1,42 @@
+\section{A finite comparison and winner-specific deadlines}
+For independent unit exponential variables $E_j$, define
+\[
+ F_{c,L}(u)=\PP\left\{\sum_{j=c}^{L-1}\frac{E_j}{j^q}\le u\right\}
+ \qquad(1\le c<L\le n).
+\]
+The target is finite. Replacing $L=n$ by infinity would give the wrong
+direction in the winner bounds below.
+
+\begin{aplemma}[A marginal comparison through the full hitting row]
+\label{seed:finite}
+In any initial environment, a focal label starting with $c<L$ holders
+has probability at most $F_{c,L}(H/N)$ of reaching $L$ by an integer
+time $H\ge0$.
+\end{aplemma}
+\begin{proof}
+Apply the marginal construction in the proof of Lemma~\ref{lb:comparison},
+starting the reference at $c$ rather than one. The old-row estimate
+\eqref{lb:poisson} and monotonicity of the capped birth kernel hold for
+every positive count in every initial environment. The full-row coupling
+therefore places the frozen focal count below the rate-$j^q/N$ birth
+chain through its first $L$-hit. Its hitting time is
+$N\sum_{j=c}^{L-1}E_j/j^q$, which proves the claim, including crossing
+overshoots and possible extinction of the actual label.
+\end{proof}
+Different labels may use different comparison spaces. We need only the
+marginal bounds and do not assert independence of the actual groups.
+
+\begin{apcorollary}[Finite deadline bounds]\label{seed:deadlines}
+For the one-seed initial profile and every integer $H\ge0$,
+\begin{align}
+ \PP(T\le H)&\le F_{m,n}(H/N)+(n-m)F_{1,n}(H/N),\label{seed:early}\\
+ \PP(W=1)&\le\PP(T>H)+F_{m,n}(H/N),\label{seed:seedobstruction}\\
+ \PP(W=0)&\le\PP(T>H)+(n-m)F_{1,n}(H/N).\label{seed:bgobstruction}
+\end{align}
+\end{apcorollary}
+\begin{proof}
+Consensus by $H$ must be attained by an original label reaching $n$.
+Apply the lemma and a union bound. For each winner-specific assertion,
+split at the event $T>H$. Almost sure absorption follows from the
+all-state tail in \eqref{ua:eq:blocks} and Theorem~\ref{lt:tail}.
+\end{proof}

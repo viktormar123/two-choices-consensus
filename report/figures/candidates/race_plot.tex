@@ -1,0 +1,21 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=\dimexpr\linewidth-12pt\relax, height=3.6cm, xmin=0, xmax=2.4, ymode=log, ymin=1, ymax=10000,
+  clip mode=individual, yminorticks=false,
+  xlabel={time $t\log n/n$}, ylabel={holders $N_i(t)$},
+  axis lines=left, axis line style={inkmuted}, tick style={inkmuted},
+  xtick={0,0.5,1,1.5,2}, ytick={1,10,100,1000,10000},
+  yticklabels={$1$,$10$,$10^2$,$10^3$,$10^4$},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[name path=band, draw=none] table[x=u, y=k100] {figures/race.dat};
+\addplot[name path=floor, draw=none] coordinates {(0,1) (2.18668,1)};
+\addplot[gray!18] fill between[of=band and floor];
+\pgfplotsinvokeforeach{1,...,30}{
+  \addplot[seriesblue!55, line width=0.4pt] table[x=u, y=r#1] {figures/race.dat};
+}
+\addplot[seriesorange, line width=1.5pt] table[x=u, y=w] {figures/race.dat};
+\draw[->, seriesorange, line width=1.2pt] (axis cs:2.18668,6500) -- (axis cs:2.18668,9800);
+\node[font=\scriptsize, anchor=east, text=seriesorange] at (axis cs:2.1,7000) {winner to $n$};
+\end{axis}
+\end{tikzpicture}

@@ -1,0 +1,215 @@
+\section{Uniform support entry for the supporting tail bounds}
+\label{se:uniform-section}
+
+Retain the fixed panel size $q\ge3$ and notation from
+Section~\ref{se:section}. This section adds the low-norm argument to
+its high-norm iteration to obtain a stronger support-entry guarantee.
+The sharp main-time proof does not use this guarantee.
+
+\begin{aptheorem}[Uniform support entry]
+\label{se:support}
+There is a constant \(K_q<\infty\) such that, for all sufficiently large
+\(n\), with \(H_n=\lceil K_q a_n\rceil\) and
+\(\epsilon_n=\exp(-n^{7/8}/4)\),
+\begin{equation}
+ \sup_{\mathbf c}\PP_{\mathbf c}(\tau_A>H_n)\le\epsilon_n .
+ \label{se:support-one-block}
+\end{equation}
+The supremum is over all deterministic initial profiles.
+The same estimate holds conditionally at every observed stopping time.
+Moreover, for every integer \(h\ge0\),
+\begin{equation}
+ \sup_{\mathbf c}\PP_{\mathbf c}(\tau_A>hH_n)\le\epsilon_n^h .
+ \label{se:support-blocks}
+\end{equation}
+Consequently, for every fixed \(s>0\) and some fixed \(\theta_q>0\),
+\begin{align*}
+ \sup_{\mathbf c}\E_{\mathbf c}\tau_A^s&=O_{q,s}(a_n^s),\\
+ \sup_{\mathbf c}\E_{\mathbf c}\exp(\theta_q\tau_A/a_n)&<\infty,
+\end{align*}
+uniformly for sufficiently large \(n\).
+\end{aptheorem}
+
+This is a support-entry theorem. It does not identify the eventual
+winner or imply consensus at \(\tau_A\). The proof first treats
+\(D(0)^{1/b}\) at least a constant times \(\ell\). If the norm starts
+smaller, a separate scalar path forces either support entry or a
+transition to that regime.
+
+\subsection{The high-norm input}
+Apply Lemma~\ref{se:high-iteration} with fixed $c_0>0$ and retain
+its phase-count bound $L_n$.
+
+For \(x\ge c_0\), the integral is bounded by its value at \(c_0\).
+Since \(\ell^3+1=o(a_n)\), the lemma gives a fixed \(K_H(q,c_0)\)
+and, retaining the intermediate union bound,
+\begin{equation}\label{se:high-gate}
+ \sup_{\max_i c_i<A,\ D_0^{1/b}\ge c_0\ell}
+ \PP_{\boldsymbol c}\{\tau_A>\lceil K_H(q,c_0)a_n\rceil\}
+ \le L_ne^{-n^{7/8}}\le e^{-n^{7/8}/2}.
+\end{equation}
+
+\subsection{A low-norm scalar path from one holder}
+
+For this step fix
+\begin{equation}
+ c_q=\frac1{1000(3q-1)},\qquad
+ R=\lceil c_q\ell\rceil,\qquad d=R^b,\qquad
+ H_0=\left\lceil\frac{3N}{R^b}\right\rceil .
+ \label{se:low-parameters}
+\end{equation}
+Eventually \(A>2R+1\), \(d<N\), and \(A^q\le nd\), so
+\(K_{d,A}\) is legal. Consider the finite continuous-time chain
+with rates \(j^q/N\) and \(R^b j/N\), absorbed at 0 and \(A\).
+
+Starting at 1, the probability that its first \(2R-1\) jumps
+are births is
+\begin{align}
+ \prod_{j=1}^{2R-1}\frac{j^b}{j^b+R^b}
+ &\ge\prod_{j=1}^{2R-1}\left(\frac j{j+R}\right)^b
+   =\binom{3R-1}{R}^{-b}
+   \ge 2^{-3bR}.
+ \label{se:low-directions}
+\end{align}
+The first inequality uses
+\(j^b+R^b\le(j+R)^b\).
+Conditional on these directions, its holding times are independent
+exponentials with rates
+\[
+ \frac{j(j^b+R^b)}N\ge\frac{R^b j}N.
+\]
+They are therefore no larger, under exponential coupling, than the
+holding times of the Yule chain with rate \(\gamma j\),
+\(\gamma=R^b/N\). For completeness, its forward equations are
+solved by
+\[
+ \PP(Z_t=k)=e^{-\gamma t}(1-e^{-\gamma t})^{k-1},
+ \qquad k\ge1:
+\]
+substitution verifies
+\(p_1'=-\gamma p_1\) and
+\(p_k'=\gamma(k-1)p_{k-1}-\gamma k p_k\), with the correct
+initial values. Only the finitely many states below \(2R\) are
+needed, so uniqueness follows successively from these linear
+equations. At \(t_0=N/R^b\), this gives
+\begin{equation}
+ \PP(Z_{t_0}\ge2R)=(1-e^{-1})^{2R-1}\ge2^{-2R}.
+ \label{se:yule}
+\end{equation}
+For a prescribed jump path, holding times and directions are
+independent. Thus \eqref{se:low-directions} and \eqref{se:yule}
+multiply to give
+\begin{equation}
+ \PP_1(X\text{ hits }2R\text{ by }t_0)
+ \ge2^{-(3q-1)R}\ge n^{-1/64}
+ \label{se:low-kick}
+\end{equation}
+eventually. The logarithmic exponent is \(\log(2)/1000<1/64\);
+the fixed \(q\)-dependent factor from rounding \(R\) is absorbed
+by this strict slack.
+
+From the exact \(2R\) hit, retain deaths and stop at
+\(l=\lceil3R/2\rceil\) or \(A\).
+The death-to-birth ratio is at most \((2/3)^b\le4/9\).
+With $\rho=4/9$, the generator of $\rho^{j-l}$ has sign
+$(1-\rho)(\mu_j/\rho-\lambda_j)\le0$. Bounded optional stopping
+therefore gives lower-exit probability at most
+$\rho^{2R-l}\le(4/9)^{R/3}$ eventually.
+Use the unrestricted clock \eqref{sx:clock} with $s=R$.
+At interior states $y=j-R\ge R/2$ and $j=R+y$, hence $j/y^2\le6/R$.
+Thus \eqref{sx:clock-local} gives
+\begin{equation}
+ -1\le\mathcal Lf(j)\le-1+K_q/R.
+ \label{se:low-clock}
+\end{equation}
+There is no narrow-kick parameter in this application.
+Set
+\begin{equation}
+ h=f(2R)+N/R^b
+  =\left[1+\frac1b\log\frac{2^b}{2^b-1}\right]\frac N{R^b}
+  \le\left[1+\tfrac12\log(4/3)\right]\frac N{R^b}
+  <\frac{6N}{5R^b}.
+ \label{se:low-growth-time}
+\end{equation}
+Since $f(2R)/h<1/6$, \eqref{sx:clock-exit} and Markov's inequality give
+\[
+ \Pr_{2R}(T_A\le h)\ge
+ 1-\frac{f(2R)}{(1-K_q/R)h}-(4/9)^{R/3}\ge\frac12
+\]
+eventually. This retains the lower-exit error and uses $K_q/R\to0$.
+
+The strong Markov property again multiplies this factor by the
+rare kick probability. Since \(t_0+h<H_0\), the continuous-time
+hit probability by \(H_0\) is at least \(\tfrac12n^{-1/64}\).
+Lemma~\ref{sx:tv} costs only
+\[
+ O_q\left(\frac{\ell^{4(q+1)-b}}n+
+                   \frac{\ell^{8q-b}}N\right)=o(n^{-1/64}).
+\]
+We conclude that the exact \(K_{R^b,A}\) chain started at 1
+hits \(A\) by \(H_0\) with probability at least \(n^{-1/32}\).
+
+\subsection{The actual low-norm gate, composition, and restarts}
+
+Suppose the actual maximum is below \(A\) and \(D(0)\le R^b\).
+There are at least \(n/A\) present labels. Choose all of them,
+with a witness start of 1 for each. Lemma~\ref{se:witness} and
+the preceding scalar estimate give
+\begin{equation}
+ \PP\{\tau_A>H_0,\ \inf\{t:D(t)>R^b\}>H_0\}
+ \le \exp\{-n^{31/32}/A\}\le e^{-n^{15/16}}
+ \label{se:low-actual}
+\end{equation}
+eventually. This includes the whole actual boundary-entering row.
+On a norm-only exit before the deadline, the observed state has
+maximum below \(A\) and \(D^{1/b}>R\ge c_q\ell\).
+Apply \eqref{se:high-gate} conditionally at that state, with
+\(c_0=c_q\). A simultaneous norm and support exit is already
+a support hit. If the initial norm exceeds \(R^b\), apply the
+high-norm gate immediately; if the initial maximum is at least
+\(A\), then \(\tau_A=0\).
+
+Integrate the conditional high-norm estimate over the observed
+norm-only exit histories. No union over all population states
+and no future-safe conditioning is involved.
+Since \(H_0\le3c_q^{-b}a_n+1\), choose the fixed theorem constant
+\(K_q>K_H(q,c_q)+3c_q^{-b}+2\).
+The actual support-entry failure by \(\lceil K_q a_n\rceil\)
+is at most
+\[
+ e^{-n^{15/16}}+e^{-n^{7/8}/2}
+                 \le e^{-n^{7/8}/4}
+\]
+eventually. This proves \eqref{se:support-one-block}, including
+its uniformity over arbitrary observed initial profiles.
+
+Finally, on \(\{\tau_A>hH_n\}\), the state at the deterministic
+block endpoint \(hH_n\) still has maximum below \(A\).
+Fresh independent panels and the uniform one-block estimate
+give the next-block failure bound \(\epsilon_n\) conditionally
+on that history. Iteration proves \eqref{se:support-blocks}.
+Eventually \(\epsilon_n\le1/2\) and
+\(H_n/a_n\le K_q+1\). Consequently, for any fixed
+\(0<\theta_q<\log(2)/(K_q+1)\), the geometric-series bound
+\[
+ \E e^{\theta_q\tau_A/a_n}
+ \le e^{\theta_q(K_q+1)}
+       \sum_{h\ge0}
+       \left(\frac{e^{\theta_q(K_q+1)}}2\right)^h
+ <\infty
+\]
+is uniform in the initial profile and sufficiently large \(n\).
+It also implies every fixed positive moment bound in
+Theorem~\ref{se:support}. These are actual hitting-time bounds
+from uniform observed restarts, not moment consequences of
+a total-variation approximation.
+
+\begin{apremark}[Scope of the entry estimate]
+The parameter \(q\) is fixed before \(n\) tends to infinity.
+Neither a sharp time constant nor uniformity in growing \(q\)
+is asserted. The support-\(A\) row may have close rivals or
+multiple target hitters. Separate arguments are required
+after this observed entry to obtain consensus.
+\end{apremark}
+
+

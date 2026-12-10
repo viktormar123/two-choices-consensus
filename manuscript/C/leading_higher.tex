@@ -1,0 +1,283 @@
+\section{The leading seed transition for fixed \texorpdfstring{\(q\ge3\)}{q >= 3}}
+\label{seed:leadingq:section}
+
+Fix \(q\ge3\) independently of \(n\), and retain the notation
+\(b=q-1\), \(N=n^b\), \(a=N/\ell^b\), and \(C=C_q\).
+Write
+\[
+ s_\lambda=\frac1{b\lambda^b},\qquad
+ c_\lambda=\min(C,s_\lambda),\qquad
+ J_q=\frac{\pi}{q\sin(\pi/q)},\qquad C=b^bJ_q^q.
+\]
+The proof uses the earlier higher-query main-time population estimates. The two-choice completion and tracking theorems
+are not substituted into this regime.
+
+\subsection{The precise higher-query population inputs}
+
+For a count profile \(\boldsymbol c\), let
+\[
+ D_t=\frac1n\sum_iN_i(t)^q,\qquad
+ \nu_n=\sum_i\frac{c_i}{n}\delta_{c_i/\ell}.
+\]
+We use the following previously proved contracts.
+\begin{enumerate}
+\item Theorem~\ref{main:sharp} states
+\begin{equation}
+ \sup_{\boldsymbol c}\PP_{\boldsymbol c}
+       \{T>(C+\epsilon)a\}\longrightarrow0
+       \quad\text{for every fixed }\epsilon>0.
+ \label{seed:leadingq:background}
+\end{equation}
+\item Lemma~\ref{vh:centers} concerns
+\(\nu_n\Rightarrow\delta_0\) and
+\(\max_i c_i/\ell\to B<\infty\). Define the exact deterministic centers
+by \eqref{mc:centers}:
+\begin{equation}
+ \beta_i(0)=c_i,\qquad
+ \overline D_t=\frac1n\sum_i\beta_i(t)^q,\qquad
+ \beta_i(t+1)=\beta_i(t)
+       +\frac{\beta_i(t)(\beta_i(t)^b-\overline D_t)}{N}.
+ \label{seed:leadingq:centers}
+\end{equation}
+For every fixed \(U>0\) with \(bB^bU<1\), these centers stay positive,
+sum to \(n\), and satisfy, for a fixed \(K_U\),
+\[
+ \max_{i,t\le\lfloor Ua\rfloor}\beta_i(t)\le K_U\ell,
+ \qquad
+ \max_{t\le\lfloor Ua\rfloor}\overline D_t/\ell^b\longrightarrow0.
+\]
+For an initial maximizer \(i_*\) selected deterministically,
+\begin{equation}
+ \max_{t\le\lfloor Ua\rfloor}
+ \left|\frac{\beta_{i_*}(t)}{\ell}
+             -\frac{B}{(1-bB^b t/a)^{1/b}}\right|\longrightarrow0.
+ \label{seed:leadingq:center-limit}
+\end{equation}
+The condition is automatic at \(B=0\), with the displayed limit zero.
+There is no restriction on the number of labels.
+\item Theorem~\ref{mc:theorem}, especially \eqref{mc:tracking}, supplies the actual
+one-coordinate comparison. Fix \(K,U\), put
+\[
+ H=\lfloor Ua\rfloor,\qquad A=\lceil\ell^4\rceil,\qquad
+ \tau_A=\inf\{t:\max_iN_i(t)\ge A\},
+\]
+and suppose \(\max_{i,t\le H}\beta_i(t)\le K\ell\). For any one label
+chosen initially there are constants \(C_{\rm tr},c_{\rm tr}>0\)
+such that
+\begin{equation}
+ \PP\!\left\{
+ \max_{t\le H}|N_i(t\wedge\tau_A)-\beta_i(t\wedge\tau_A)|
+                  >C_{\rm tr}\ell^{7/8}\right\}
+ \le\epsilon_n+2e^{-c_{\rm tr}\ell^{3/4}}=o(1),
+ \label{seed:leadingq:tracking}
+\end{equation}
+uniformly over profiles satisfying that deterministic bound. Here one
+may take
+\[
+ \epsilon_n=C_1\ell^{-1/2}
+       +C_1A^q\ell^{-b+1/8}n^{-c_1}
+       +n(H+1)(eA^b/N)^A
+\]
+for fixed positive constants depending only on \(q,K,U\).
+The full row entering \(\tau_A\) is retained, and each center is
+evaluated at the same stopped time as its actual count.
+\item Proposition~\ref{lt:fixed-radius}, combined
+with Corollary~\ref{fin:maximum}, gives the following
+fixed-radius continuation:
+\begin{equation}
+ \text{for every }\zeta>0\text{ there is a fixed }R_\zeta<\infty
+ \text{ such that }\quad
+ \sup_{\boldsymbol c:\,\max c_i\ge R_\zeta\ell}
+       \PP_{\boldsymbol c}(T>\zeta a)\longrightarrow0.
+ \label{seed:leadingq:fixed-radius}
+\end{equation}
+To specify the finite input behind this implication, put
+\(\chi_q=(2\,2^{1/b})^{-1}\) and
+\(\psi_q(x)=x^{-(b-1/2)}[1+\log(1+x)]\) for \(x\ge1\).
+If \(\ell/\chi_q\le M<A\), the proposition gives an observed
+algorithm of duration at most
+\[
+ C(q)a\left\{(\ell/M)^b+\psi_q(\chi_qM/\ell)
+                        +\frac{\ell^3+1}{a}\right\}
+\]
+on every history. Except with probability
+\(4e^{-M/6}+e^{-n^{7/8}/2}\), its observed terminal maximum is at
+least \(A\). The corollary gives
+\[
+ \sup_{\boldsymbol c:\,\max c_i\ge A}\E_{\boldsymbol c}(T/a)
+       \longrightarrow0.
+ \]
+Choose \(R_\zeta\ge\chi_q^{-1}\) fixed so that the first two budget terms use less
+than \(\zeta/2\), then take \(n\) large. Markov's inequality and the
+observed restart at the algorithm's successful exit give
+\eqref{seed:leadingq:fixed-radius}; an initially larger maximum uses
+the corollary directly. This is a finite-budget argument, not a
+substitution of fixed \(R\) into a result assuming \(M/\ell\to\infty\).
+\item Theorem~\ref{lt:tail}, specifically \eqref{lt:exponential},
+independently gives
+\begin{equation}
+ \sup_{n\ge n_q}\sup_{\boldsymbol c}
+       \E_{\boldsymbol c}\exp(\theta_qT/a)\le B_q
+ \label{seed:leadingq:exponential}
+\end{equation}
+for constants \(\theta_q>0\), \(B_q<\infty\).
+\end{enumerate}
+All constants in the observed-state contracts are independent of the
+remaining counts. Their use below conditions only on the observed
+history, never on a future winner or a future safe event.
+
+\subsection{The finite lower clocks}
+
+Lemma~\ref{seed:finite} and Corollary~\ref{seed:deadlines} reduce the
+early-time obstruction to finite sums. For \(s>0\), exponential Markov
+inequality gives
+\[
+ F_{1,n}(H/N)\le e^{sH/N}
+                 \prod_{j=1}^{n-1}(1+s/j^q)^{-1}.
+\]
+The decreasing function \(f(x)=\log(1+s/x^q)\) satisfies
+\[
+ \int_0^\infty f(x)\,dx=qJ_qs^{1/q},\qquad
+ \int_0^1 f(x)\,dx\le\log(1+s)+q,\qquad
+ \int_n^\infty f(x)\,dx\le\frac{s}{bn^b}.
+\]
+The first identity follows by integration by parts and
+\(\int_0^\infty(1+y^q)^{-1}\,dy=J_q\).
+Since \(\sum_{j=1}^{n-1}f(j)\ge\int_1^n f(x)\,dx\), these bounds yield
+\begin{equation}
+ (n-m)F_{1,n}(H/N)
+ \le n(1+s)\exp\left\{q+sH/N-qJ_qs^{1/q}+\frac{s}{bn^b}\right\}.
+ \label{seed:leadingq:finite-product}
+\end{equation}
+The positive final term pays for the omitted finite upper tail.
+
+Fix \(0<u<C\), put \(H=\lfloor ua\rfloor\),
+\(\theta_u=(J_q/u)^{q/b}\), and \(s=\theta_u\ell^q\).
+The saddle exponent is
+\(- (C/u)^{1/b}\ell\); therefore
+\begin{equation}
+ (n-m)F_{1,n}(H/N)
+ \le e^q(1+\theta_u\ell^q)
+        e^{\theta_u\ell^q/(bn^b)}
+        n^{-[(C/u)^{1/b}-1]}\longrightarrow0.
+ \label{seed:leadingq:singleton}
+\end{equation}
+This upper bound concerns finite hit-\(n\), rather than explosion.
+
+For the seed set \(Z_n=\ell^b\sum_{j=m}^{n-1}E_j/j^q\).
+Integral comparison, with \(m\sim\lambda\ell\), gives
+\begin{align}
+ \E Z_n&=\frac{\ell^b}{bm^b}
+             +O_q(\ell^b/m^q)+O_q((\ell/n)^b)
+                   \longrightarrow s_\lambda,\notag\\
+ \Var Z_n&\le C'_q\ell^{2b}m^{1-2q}=O_{q,\lambda}(\ell^{-1}).
+ \label{seed:leadingq:seed-clock}
+\end{align}
+Thus \(Z_n\to s_\lambda\) in \(L^2\). In particular, for each fixed
+\(u<s_\lambda\), \(F_{m,n}(\lfloor ua\rfloor/N)\to0\).
+Using \eqref{seed:early} and \eqref{seed:leadingq:singleton},
+\begin{equation}
+ \PP(T\le ua)\longrightarrow0
+       \quad(0<u<c_\lambda).
+ \label{seed:leadingq:lower}
+\end{equation}
+The scalar \(L^2\) statement has supplied only this one-sided
+population obstruction; it is not an actual seed-clock identity.
+
+\subsection{A genuine first hit before the seed's deterministic singularity}
+
+The initial profile has maximum \(m\) for large \(n\), and
+\[
+ \nu_n=\frac mn\delta_{m/\ell}
+           +\left(1-\frac mn\right)\delta_{1/\ell}
+                   \Rightarrow\delta_0,\qquad m/\ell\to\lambda.
+\]
+Consequently the deterministic input
+\eqref{seed:leadingq:centers}--\eqref{seed:leadingq:center-limit}
+applies with \(B=\lambda\). On every fixed \(U<s_\lambda\), the
+initially prescribed seed center converges to
+\[
+ X_\lambda(u)=\frac{\lambda}{(1-b\lambda^bu)^{1/b}},
+ \qquad 0\le u<s_\lambda,
+\]
+and all centers remain at most \(K_U\ell\). This verifies the actual
+hypothesis of the stopped tracking estimate
+\eqref{seed:leadingq:tracking}. The seed is not being included in a
+theorem requiring every initial label to be \(o(\ell)\).
+
+Fix \(\epsilon>0\), set \(\zeta=\epsilon/4\), and choose a fixed
+\(R>\max(R_\zeta,\lambda+1,1)\). Define
+\[
+ u_R=s_\lambda-\frac1{b(2R)^b},\qquad
+ U_+=s_\lambda-\frac1{2b(2R)^b},\qquad
+ H_R=\lfloor u_Ra\rfloor,\qquad J=\lceil R\ell\rceil.
+\]
+Then \(0<u_R<U_+<s_\lambda\) and \(X_\lambda(u_R)=2R\).
+Apply the deterministic and stopped stochastic estimates through
+\(\lfloor U_+a\rfloor\). With probability tending to one, either
+\(\tau_A\le H_R\), or
+\[
+ N_{\rm seed}(H_R)
+       =\beta_{\rm seed}(H_R)+o(\ell)>J.
+\]
+In either case the genuine first global \(J\)-hit
+\(\tau_J=\inf\{t:\max_iN_i(t)\ge J\}\) is at most \(H_R\), since
+\(J<A\) eventually. If \(A\) was hit earlier, no assertion about the
+current maximum at \(H_R\) is needed.
+
+Use the bounded observed stop \(\vartheta=\tau_J\wedge H_R\).
+On its measurable event \(\{\tau_J\le H_R\}\), the current maximum
+is at least \(J\ge R_\zeta\ell\). The uniform continuation
+\eqref{seed:leadingq:fixed-radius} gives
+\[
+ \PP(T>H_R+\lceil\zeta a\rceil)
+ \le\PP(\tau_J>H_R)
+     +\sup_{\boldsymbol c:\,\max c_i\ge R_\zeta\ell}
+                      \PP_{\boldsymbol c}(T>\zeta a)
+ \longrightarrow0.
+\]
+The first radius was fixed before \(n\) was taken large. Since the
+displayed deadline is below \((s_\lambda+\epsilon)a\) eventually,
+we have proved
+\begin{equation}
+ \PP(T>(s_\lambda+\epsilon)a)\longrightarrow0
+           \quad\text{for every fixed }\epsilon>0.
+ \label{seed:leadingq:seed-upper}
+\end{equation}
+
+\subsection{Separated winner deadlines and the moment upgrade}
+
+\begin{proof}[Proof of Theorem~\ref{seed:leading} for fixed \(q\ge3\)]
+The lower bound \eqref{seed:leadingq:lower} and the two actual upper
+bounds \eqref{seed:leadingq:background} and
+\eqref{seed:leadingq:seed-upper} imply
+\(T/a\to c_\lambda\) in probability, also when \(s_\lambda=C\).
+
+If \(\lambda<\kappa\), then \(C<s_\lambda\). Choose a fixed
+\(u\in(C,s_\lambda)\) and \(H=\lfloor ua\rfloor\).
+The background upper bound makes \(\PP(T>H)\to0\), while
+\eqref{seed:leadingq:seed-clock} makes
+\(F_{m,n}(H/N)\to0\). Equation~\eqref{seed:seedobstruction} gives
+\(\PP(W=1)\to0\).
+If \(\lambda>\kappa\), choose \(u\in(s_\lambda,C)\).
+Now \eqref{seed:leadingq:seed-upper} makes \(\PP(T>H)\to0\), and
+\eqref{seed:leadingq:singleton} makes
+\((n-m)F_{1,n}(H/N)\to0\).
+Equation~\eqref{seed:bgobstruction} gives \(\PP(W=0)\to0\).
+These arguments do not identify a first support hitter or construct
+independent actual label clocks. At equality no separating deadline
+is available.
+
+Finally \eqref{seed:leadingq:exponential} bounds every positive
+moment of \(T/a\) uniformly over all initial profiles. For fixed \(p>0\)
+it also bounds \(\E|T/a-c_\lambda|^{2p}\). Splitting at
+\(|T/a-c_\lambda|\le\epsilon\) and applying Cauchy--Schwarz on the
+complement, exactly as in the two-choice moment argument, proves
+\[
+ \E|T/a-c_\lambda|^p\longrightarrow0,\qquad
+ \E(T/a)^p\longrightarrow c_\lambda^p.
+\]
+This uses the independently proved higher-query all-state tail;
+convergence in probability alone would not establish these moments.
+No moment claim on a centered critical-window scale is made.
+\end{proof}

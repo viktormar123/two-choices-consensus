@@ -1,0 +1,361 @@
+\section{Deterministic compact-profile centers}\label{gs:sec:centers}\label{app:sharp:centers}\label{scn:section}
+\noindent\emph{Purpose. Proves once the deterministic approximation used by the two-choice and fixed-sample-count arguments.}\par
+
+The estimates retain constants independent of the number of opinions.
+The admissible horizon is determined by the actual initial maximum,
+including groups whose holder mass vanishes in the limiting profile.
+The quadratic specialization at the end supplies the coefficients used
+in the polynomial-confidence proof.
+
+Fix an integer $q\ge2$ and write $b=q-1$. The argument below concerns
+deterministic centers only. It supplies no stochastic tracking estimate.
+We use scaled counts throughout; in the population application their
+weights are $\ell/n$, even when the time step is not $\ell/n$.
+
+\subsection{A finite Euler estimate with the quadratic constants retained}
+
+For arbitrary positive weights $w_1,\ldots,w_k$, put
+\[
+ \mathcal S_w=\{x\in[0,\infty)^k:\ \sum_iw_ix_i=1\},\qquad
+ D_q(x)=\sum_iw_ix_i^q,\qquad f_i(x)=x_i(x_i^b-D_q(x)).
+\]
+There is no bound on $\sum_iw_i$.
+
+\begin{aplemma}[Finite deterministic approximation]\label{scn:euler}\label{gs:lem:euler}
+Let $U_0>0$ and $h>0$. Suppose $x:[0,U_0]\to\mathcal S_w$ solves $x'=f(x)$ with
+$\max_i x_i\le L$. Choose $K\ge L+1$, set
+\[
+ L_q=(2q+1)K^b,\quad Q_q=qK^{q-2},\quad
+ C_E=\frac{K^q}{2}(e^{L_qU_0}-1),
+\]
+and suppose $hK^b\le1/2$, $C_Eh\le1/2$. For integers $0\le t\le N$
+with $Nh\le U_0$, the Euler recursion $y(0)=x(0)$,
+$y(t+1)=y(t)+hf(y(t))$ stays in $\mathcal S_w$, preserves strictly
+positive coordinates, and has maximum at most $L+1/2<K$. Moreover,
+\begin{align}
+ \|y(t)-x(th)\|_\infty
+ &\le\frac{K^qh}{2}\{(1+L_qh)^t-1\}\le C_Eh,
+ \label{scn:euler-error}\\
+ |D_q(y(t))-D_q(x(th))|&\le Q_qC_Eh,
+ \label{scn:norm-error}\\
+ |y_i(t+1)-y_i(t)|&\le hK^b y_i(t),\notag\\
+ |D_q(y(t+1))-D_q(y(t))|
+ &\le q(3/2)^b K^{2b}h\quad(t<N).
+ \label{scn:norm-step}
+\end{align}
+All constants are independent of the dimension and the weights.
+For $q=2$ these are exactly $L_q=5K$, $Q_q=2$,
+$C_E=K^2(e^{5KU_0}-1)/2$, and the norm-step bound $3K^2h$.
+\end{aplemma}
+
+\begin{proof}
+For $x,y\in\mathcal S_w$ with coordinates at most $K$, the segment
+$v(s)=(1-s)x+sy$ stays in the same simplex and box. Therefore
+\[
+ \begin{split}
+ |D_q(y)-D_q(x)|
+ &\le q\|x-y\|_\infty\int_0^1\sum_iw_iv_i(s)^{q-1}\,ds\\
+ &\le qK^{q-2}\|x-y\|_\infty
+           \int_0^1\underbrace{\sum_iw_iv_i(s)}_{=1}\,ds
+ =Q_q\|x-y\|_\infty.
+ \end{split}
+\]
+Also $D_q(x),D_q(y)\le K^b$. Separating $x_i^q-y_i^q$
+and $x_iD_q(x)-y_iD_q(y)$ yields
+\[
+ \|f(x)-f(y)\|_\infty\le L_q\|x-y\|_\infty,
+ \qquad \|f(x)\|_\infty\le K^q.
+\]
+The continuous one-step remainder is therefore at most
+$L_qK^qh^2/2$. At an Euler old state in this simplex and box, the
+multiplier $1+h(y_i^b-D_q(y))$ is at least $1/2$. The next weighted
+mass is exactly one, since $\sum_iw_if_i(y)=D_q(y)(1-1)=0$.
+The error on that entire step satisfies
+\[
+ e_{t+1}\le(1+L_qh)e_t+L_qK^qh^2/2.
+\]
+Iterating from $e_0=0$ gives \eqref{scn:euler-error} and bounds the
+next maximum by $L+1/2$. This induction includes the proposed first
+exit step and rules out an exit; no bound on its output was assumed.
+The norm error now follows from the simplex Lipschitz estimate.
+Finally write $y_i(t+1)=y_i(t)(1+a_i)$ with
+$|a_i|\le hK^b\le1/2$. Then
+$|(1+a_i)^q-1|\le q(3/2)^b|a_i|$. Multiplication by
+$w_iy_i(t)^q$, summation, and $D_q(y(t))\le K^b$ prove
+\eqref{scn:norm-step}.
+\end{proof}
+
+\subsection{Finite characteristics and a quantitative comparison}
+
+For a probability measure $\mu$ supported on $[0,Z]$, define, while
+$rZ^b<1$,
+\begin{equation}\label{scn:characteristics}
+ \begin{gathered}
+ F_\mu(r)=\int(1-rz^b)^{-1/b}\mu(dz),\qquad
+ u_\mu(r)=\frac1b\int_0^rF_\mu(s)^b\,ds,\\
+ r_\mu=u_\mu^{-1},\qquad
+ X_\mu(z,u)=\frac{z}{F_\mu(r_\mu(u))(1-r_\mu(u)z^b)^{1/b}},\qquad
+ d_\mu(u)=\frac{bF_\mu'(r_\mu(u))}{F_\mu(r_\mu(u))^q}.
+ \end{gathered}
+\end{equation}
+The coordinate formula also applies to ambient $z$ outside the support,
+provided its denominator is positive. In particular $X_\mu(0,u)=0$;
+an atom of $\mu$ at zero contributes its full mass to $F_\mu$, because
+the characteristic kernel there is one, and contributes zero to $F_\mu'$.
+
+\begin{aplemma}[Exact finite characteristics]\label{scn:finite}\label{gs:lem:characteristics}
+Given a finite initial vector $z\in\mathcal S_w$, let
+$\mu=\sum_iw_iz_i\delta_{z_i}$. On every compact interval before
+the pole of its largest coordinate, $x_i(u)=X_\mu(z_i,u)$ is the
+unique solution of $x'=f(x)$, $x(0)=z$, and
+$D_q(x(u))=d_\mu(u)$. Its weighted mass equals one; zero coordinates
+stay zero and positive coordinates stay positive.
+\end{aplemma}
+\begin{proof}
+Finite sums give
+\[
+ \sum_iw_ix_i=1,\qquad
+ \sum_iw_ix_i^q
+ =\frac{\int z^b(1-rz^b)^{-q/b}\mu(dz)}{F_\mu(r)^q}
+ =\frac{bF_\mu'(r)}{F_\mu(r)^q}.
+\]
+Also $r_\mu'=b/F_\mu^b$. Logarithmic differentiation of a positive
+coordinate yields $x_i'/x_i=x_i^b-d_\mu$; for an initial zero the
+identity holds directly. The finite-dimensional field is polynomial,
+which gives uniqueness on the interval where the displayed solution exists.
+\end{proof}
+
+Here is the finite comparison used both for weakly converging sequences
+and for fixed open neighborhoods. Choose $R,Z>0$ with
+$\omega=1-RZ^b>0$, and put
+\[
+ A_0=\omega^{-1/b},\quad
+ A_1=\frac{Z^b}{b}\omega^{-q/b},\quad
+ A_2=\frac{qZ^{2b}}{b^2}\omega^{-(q+b)/b}.
+\]
+They bound $F_\mu,F_\mu',F_\mu''$, respectively, on $[0,R]$,
+uniformly over probability measures on $[0,Z]$; also $F_\mu\ge1$.
+
+\begin{aplemma}[Comparison on a fixed characteristic rectangle]
+\label{scn:rectangle}
+Let $\nu,\mu$ be probability measures on $[0,Z]$ and suppose
+\[
+ \sup_{r\le R}\max\{|F_\mu(r)-F_\nu(r)|,
+                         |F_\mu'(r)-F_\nu'(r)|\}\le e.
+\]
+Define
+\[
+ \begin{gathered}
+ C_u=RA_0^{b-1},\quad C_r=bC_u,\quad
+ C_F=1+A_1C_r,\quad C_{F'}=1+A_2C_r,\\
+ C_d=b(C_{F'}+qA_1C_F),\qquad
+ C_x=Z\omega^{-1/b}C_F+\frac{Z^q}{b}\omega^{-q/b}C_r.
+ \end{gathered}
+\]
+Then $\|u_\mu-u_\nu\|_{[0,R]}\le C_ue$. On any interval
+$[0,U_0]$ contained in both clock ranges up to $R$,
+\begin{align}
+ \|r_\mu-r_\nu\|_{[0,U_0]}&\le C_re,\notag\\
+ \|d_\mu-d_\nu\|_{[0,U_0]}&\le C_de,\label{scn:coefficient-compare}\\
+ \sup_{z\le Z,u\le U_0}|X_\mu(z,u)-X_\nu(z,u)|&\le C_xe,
+ \label{scn:coordinate-compare}\\
+ |X_\nu(z,u)-X_\nu(z',u)|&\le\omega^{-q/b}|z-z'|.
+ \label{scn:initial-compare}
+\end{align}
+\end{aplemma}
+\begin{proof}
+Since $F\in[1,A_0]$, the mean-value bound for $F^b$ gives the clock
+estimate. Each clock derivative is at least $1/b$, hence each inverse
+is $b$-Lipschitz. Evaluating $u_\mu-u_\nu$ at $r_\nu(u)$ proves the
+inverse bound. Consequently the two $F$ values at their own inverse
+clocks differ by at most $C_Fe$, and the two derivatives by $C_{F'}e$.
+Use $F'\le A_1$ and the $q$-Lipschitz property of $F^{-q}$ on
+$[1,\infty)$ to obtain the coefficient estimate. The partial derivatives
+of $z/[F(1-rz^b)^{1/b}]$ with respect to $F$ and $r$ are bounded by
+$Z\omega^{-1/b}$ and $Z^q\omega^{-q/b}/b$. Its derivative in $z$
+is $[F(1-rz^b)^{q/b}]^{-1}$. These prove the coordinate estimates.
+\end{proof}
+
+The preceding hypothesis has a finite open form. On a fixed ambient
+interval $[0,V]$, use $\zeta(z)=\min(z,Z)$ and the continuous tests
+\[
+ g_0(r,z)=(1-r\zeta(z)^b)^{-1/b},\qquad
+ g_1(r,z)=\frac{\zeta(z)^b}{b}(1-r\zeta(z)^b)^{-q/b}.
+\]
+Their $r$-derivatives are bounded by $A_1,A_2$. A mesh of spacing at
+most $e/[4\max(1,A_1,A_2)]$, including both endpoints, and the strict
+conditions $|\int g_j(r_l,z)(\mu-\nu)(dz)|<e/2$ imply the rectangle
+hypothesis whenever the actual supports lie below $Z$. These conditions
+are open in the weak topology. The interpolation error is at most
+$2\max(A_1,A_2)$ times the mesh spacing. Clipping prevents evaluation
+at poles on unused ambient points. Alternatively, weak convergence on
+a fixed ambient interval, with eventual supports below $Z$, gives
+$e_n\to0$ by this same finite-mesh argument; it provides no rate.
+
+\subsection{The actual maximum, including zero holder mass}
+
+Set $\ell=\log n$, $\Delta_n=(\ell/n)^b=1/a_n$. For positive
+integer counts $c_i$ summing to $n$, put
+\[
+ z_{n,i}=c_i/\ell,\quad B_n=\max_i z_{n,i},\quad
+ \nu_n=\sum_i(c_i/n)\delta_{z_{n,i}},\quad w_{n,i}=\ell/n.
+\]
+Thus $\sum_iw_{n,i}z_{n,i}=1$. The discrete centers are
+\begin{equation}\label{scn:population-centers}
+ \beta_i(0)=c_i,\quad \overline D_t=n^{-1}\sum_i\beta_i(t)^q,
+ \qquad
+ \beta_i(t+1)=\beta_i(t)
+   +\frac{\beta_i(t)(\beta_i(t)^b-\overline D_t)}{n^b}.
+\end{equation}
+Dividing by $\ell$ gives the Euler recursion of Lemma~\ref{scn:euler}
+with step $\Delta_n$ and weights $\ell/n$, with
+$D_q(\beta/\ell)=\overline D/\ell^b$.
+
+\begin{aplemma}[Buffered population-center approximation]
+\label{scn:population}\label{gs:lem:compactcenters}
+Suppose $B_n\to B\ge0$, the $B_n$ are bounded, and $\nu_n\Rightarrow\nu$.
+Then $\nu$ is supported on $[0,B]$. Put $r_B=B^{-b}$ if $B>0$,
+and $r_B=\infty$ if $B=0$, and define
+\[
+ u_B=\lim_{r\uparrow r_B}u_\nu(r).
+\]
+For every fixed $U<u_B$ with $U\ge0$, there are dimension-independent
+constants $K,C$ such that, for all sufficiently large $n$, through $N_n=\lceil U/\Delta_n\rceil+1$,
+the centers are positive, sum to $n$, and are at most $K\ell$.
+On that entire grid,
+\begin{align}
+ \max_{i,t}|\beta_i(t)/\ell-X_{\nu_n}(z_{n,i},t\Delta_n)|
+       &\le C\Delta_n,\notag\\
+ \max_t|\overline D_t/\ell^b-d_{\nu_n}(t\Delta_n)|
+       &\le Q_q C\Delta_n,\label{scn:finite-grid}\\
+ \max_{i,t}|\beta_i(t)/\ell-X_\nu(z_{n,i},t\Delta_n)|&\longrightarrow0,
+       \notag\\
+ \max_t|\overline D_t/\ell^b-d_\nu(t\Delta_n)|&\longrightarrow0.
+ \label{scn:limit-grid}
+\end{align}
+Here $Q_q=qK^{q-2}$. If an initially selected coordinate satisfies
+$z_{n,i_n}\to z$, its scaled center converges uniformly to $X_\nu(z,u)$
+on $[0,U]$, including adjacent grid times. This includes $z=B$ for an
+initial maximizer whether or not $\nu$ has mass near $B$.
+For every allowed step,
+\[
+ |\beta_i(t+1)-\beta_i(t)|\le\Delta_n K^b\beta_i(t),\quad
+ |\overline D_{t+1}-\overline D_t|
+ \le q(3/2)^bK^{2b}\ell^b\Delta_n.
+\]
+Consequently the scaled norm interpolation is uniformly Lipschitz.
+\end{aplemma}
+
+\begin{proof}
+Continuous tests above $B+\epsilon$ establish the support constraint.
+Choose $0<R<r_B$ with $u_\nu(R)>U$, put
+$v=(u_\nu(R)-U)/4$, $U_0=U+2v$, and choose $Z>B$ with $RZ^b<1$.
+If $B=0$, necessarily $\nu=\delta_0$, so $u_\nu(R)=R/b$ and such
+choices exist for every finite $U$. Eventually $B_n\le Z$. Use clipped
+tests on any fixed interval containing all supports. The mesh argument
+gives errors $e_n\to0$. For $C_ue_n<v$, the finite clock satisfies
+$u_{\nu_n}(R)>U+3v>U_0$, so both inverse clocks are defined through
+$U_0$ and Lemma~\ref{scn:rectangle} applies there.
+
+The exact finite solutions in Lemma~\ref{scn:finite} have maximum at
+most $L=Z\omega^{-1/b}$ on this interval. Set $K=L+1$ and use the
+constant $C_E$ of Lemma~\ref{scn:euler} for $U_0$. For all sufficiently
+large $n$, its step hypotheses hold and $\Delta_n\le v$, so
+$N_n\Delta_n\le U+2\Delta_n\le U_0$. That lemma proves positivity,
+mass conservation, the cap, and \eqref{scn:finite-grid}, with $C=C_E$.
+Combining with the rectangle lemma gives the explicit errors
+\[
+ C_E\Delta_n+C_xe_n,\qquad Q_qC_E\Delta_n+C_de_n
+\]
+in \eqref{scn:limit-grid}. The selected-coordinate additional error is
+at most $\omega^{-q/b}|z_{n,i_n}-z|$. The step bounds follow by scaling
+\eqref{scn:norm-step}; the continuous velocity and interpolation bounds
+handle adjacent times. Every grid value uses the same fixed buffer.
+\end{proof}
+
+\paragraph{Fixed neighborhoods retain the quadratic quantitative input.}
+The same proof is finite: if $B_n\le Z$, the rectangle error is at most
+a fixed $e$ with $C_ue<v$, the explicit Euler step conditions hold,
+and $\Delta_n\le v$ (so $N_n\Delta_n\le U+2\Delta_n\le U_0$),
+its conclusions hold with errors $C_E\Delta_n+C_xe$ and
+$Q_qC_E\Delta_n+C_de$. No sequence convergence is required.
+For $q=2$, $A_1=Z/\omega^2$, $A_2=2Z^2/\omega^3$, $C_r=R$,
+and hence
+\[
+ C_d=1+A_2R+2A_1(1+A_1R),\quad
+ C_x=\frac Z\omega(1+A_1R)+\frac{Z^2}{\omega^2}R.
+\]
+These are the existing quadratic neighborhood constants. The norm error
+is $C_de+2C_E\ell/n$, the initial-maximum error has the additional
+term $\omega^{-2}|B_n-B|$, and the unscaled norm step is
+$3K^2\ell^2/n$. Thus the fixed open-neighborhood application keeps
+its original constants and common onset, rather than being replaced by
+sequencewise convergence.
+
+\paragraph{Endpoints, outliers, and the zero atom.}
+Write $\beta=\sup\operatorname{supp}\nu$. If $B=\beta>0$, the boundary
+$u_B$ is the natural characteristic endpoint, possibly infinite;
+only fixed $U<u_B$ is covered. If $B>\beta$, then $F_\nu(B^{-b})$
+is finite and positive, $u_B<\infty$, and $X_\nu(B,u)\to\infty$
+as $u\uparrow u_B$. A fixed large radius can therefore be reached by
+this deterministic initial-maximizer center on a fixed earlier horizon;
+no actual-label tracking or continuation through $u_B$ follows.
+If $\nu=\delta_0$, the exact limiting formulas are
+\[
+ F_\nu=1,\quad u_\nu(r)=r/b,\quad d_\nu=0,\qquad
+ X_\nu(B,u)=\frac B{(1-bB^bu)^{1/b}},
+\]
+with $X_\nu(0,u)=0$ and unlimited finite horizons when $B=0$.
+In all cases an atom at zero is retained continuously in the tests.
+If $\beta>0$, $F_\nu'$ has a positive lower bound on a fixed rectangle,
+so $d_\nu$ does too; this implication is not used when $\nu=\delta_0$.
+No rate follows from weak convergence alone, and no constant is asserted
+uniformly as a horizon approaches its pole.
+
+\subsection{The quadratic moving-norm coefficients}
+
+For this subsection set $q=2$ and return to the quadratic notation:
+$b=\sup\operatorname{supp}\nu$ is the support endpoint, rather than
+the exponent $q-1$. Write $F=F_\nu$, $u=u_\nu$, $r=r_\nu$,
+$d=d_\nu$ and $X=X_\nu$. The characteristic time also has the form
+\[
+ u(r)=\int\phi_r(z)\nu(dz),\qquad
+ \phi_r(z)=\begin{cases}-\log(1-zr)/z,&z>0,\\r,&z=0.\end{cases}
+\]
+Thus $d(u)=F'(r(u))/F(r(u))^2$ and
+$X(z,u)=z/[F(r(u))(1-zr(u))]$. The same formulas with $\nu_n$
+give the exact finite system of Lemma~\ref{gs:lem:characteristics}.
+
+\begin{apcorollary}[Deterministic hypotheses for a moving norm tube]\label{gs:cor:centertube}
+Suppose the hypotheses of Lemma~\ref{gs:lem:compactcenters} hold and $b>0$. For a fixed
+$U<u_B$, let $H=\lfloor Un/\ell\rfloor$ and take $K$ from that lemma.
+Then the exact centers are positive, have total mass $n$, and have maximum
+at most $K\ell$ through $H+1$. There exist fixed $c,C>0$ such that, with
+\[
+ w_n=2\sqrt K\,\ell^{3/4}+\ell^{1/2},\qquad d_t=\overline D_t+w_n,
+\]
+eventually
+\[
+ c\ell\le d_t\le C\ell,\qquad
+ |d_{t+1}-d_t|\le C\ell^2/n\quad(0\le t\le H).
+\]
+Its interpolation in scaled time, divided by $\ell$, converges uniformly
+to $d(u)$ on $[0,U]$ and has a common Lipschitz constant. For the fixed
+polylogarithmic cap $A=\lceil\ell^{10}\rceil$, eventually
+$d_t<n$ and $(A-1)^2\le nd_t$ at every such old time.
+\end{apcorollary}
+
+
+\begin{proof}
+Choose the fixed characteristic rectangle covering the buffered horizon
+in Lemma~\ref{gs:lem:compactcenters}. Since $b>0$,
+$F'(r)\ge\int z\nu(dz)>0$, while $F$ is bounded on that rectangle.
+Hence $d$ has a fixed positive lower bound. The uniform norm convergence
+and $w_n/\ell\to0$ give the stated coefficient bounds. Scaling
+\eqref{scn:norm-step} at $q=2$ gives the increment and interpolation
+bounds, including the update from $H$ to $H+1$. Finally
+$\ell^{20}/(n\ell)\to0$ proves the kernel inequalities.
+These are deterministic conditions; stochastic norm safety is a
+separate assertion. When $\nu=\delta_0$, the positive lower bound
+does not apply.
+\end{proof}

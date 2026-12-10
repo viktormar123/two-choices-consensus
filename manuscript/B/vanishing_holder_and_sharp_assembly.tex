@@ -1,0 +1,282 @@
+\section{Vanishing holder mass at logarithmic size}
+\label{vh:section}
+
+A weak holder limit concentrated at zero does not force every initial
+group to have sublogarithmic size. A logarithmic group can have vanishing
+holder mass. We therefore keep both the holder measure and the initial
+maximum in this case.
+
+\begin{approposition}[A vanishing holder limit]
+\label{vh:upper}
+Suppose the deterministic initial profiles satisfy
+\[
+ \nu_n=\sum_i\frac{c_i}{n}\delta_{c_i/\ell}\Rightarrow\delta_0,
+ \qquad M_n=\max_i c_i,\qquad \frac{M_n}{\ell}\longrightarrow B<\infty.
+\]
+Then, for every fixed \(\epsilon>0\),
+\[
+ \PP_{\mathbf c}\bigl(T>(C_q+\epsilon)a_n\bigr)\longrightarrow0.
+\]
+\end{approposition}
+
+The conclusion is an upper bound. A sufficiently large logarithmic
+initial group can finish earlier. Since the supports of \(\nu_n\) are
+eventually in one fixed compact interval, its weak convergence here is
+equivalent to
+\begin{equation}
+ \frac{D_0}{\ell^b}
+       =\int z^b\,\nu_n(dz)\longrightarrow0.
+ \label{vh:initial-norm}
+\end{equation}
+Indeed, weak convergence proves the moment limit on that interval.
+Conversely, the moment bounds \(\nu_n([\delta,\infty))\) by
+\(\delta^{-b}D_0/\ell^b\) for every \(\delta>0\), which proves convergence
+to \(\delta_0\).
+
+\subsection{The deterministic centers before their first singularity}
+
+Use the exact discrete centers \(\beta_i(t)\) and \(\overline D_t\)
+from \eqref{mc:centers}. These centers start from every positive initial
+count, including those much smaller than \(\ell\).
+
+\begin{aplemma}[Centers for a vanishing holder limit]
+\label{vh:centers}
+Under the hypotheses of Proposition~\ref{vh:upper}, fix \(U>0\) with
+\(bB^bU<1\), interpreting this condition as automatic when \(B=0\).
+There is a fixed \(1\le K_U<\infty\) such that
+\begin{equation}
+ \max_{i,\,0\le t\le\lfloor Ua_n\rfloor}\beta_i(t)\le K_U\ell,
+ \qquad
+ \sup_{0\le t\le\lfloor Ua_n\rfloor}
+          \frac{\overline D_t}{\ell^b}\longrightarrow0.
+ \label{vh:center-bounds}
+\end{equation}
+If \(i_*\) is an initially largest label selected by a deterministic
+tie rule, then
+\begin{equation}
+ \sup_{0\le t\le\lfloor Ua_n\rfloor}
+ \left|\frac{\beta_{i_*}(t)}{\ell}
+                 -X_B(t/a_n)\right|\longrightarrow0,
+ \qquad
+ X_B(u)=\frac{B}{(1-bB^bu)^{1/b}}.
+ \label{vh:max-center}
+\end{equation}
+For \(B=0\), set \(X_B\equiv0\). The centers remain positive and have
+sum \(n\) on this horizon.
+\end{aplemma}
+
+\begin{proof}
+Use Lemma~\ref{scn:population} with $\nu=\delta_0$, weights $\ell/n$
+and time step $1/a_n$. Its center recursion is \eqref{mc:centers}.
+The limiting characteristics simplify to
+\[
+ F_\nu(r)=1,\qquad u_\nu(r)=r/b,\qquad d_\nu=0,\qquad
+ X_\nu(B,u)=\frac{B}{(1-bB^bu)^{1/b}}.
+\]
+The actual-maximum boundary is $1/(bB^b)$ when $B>0$ and is infinite
+when $B=0$. The stated strict condition on $U$ is therefore exactly
+the common lemma's horizon condition. Its uniform norm and
+selected-coordinate conclusions prove \eqref{vh:center-bounds}
+and \eqref{vh:max-center}, including positivity, mass conservation
+and $X_0\equiv0$. The buffered grid also covers adjacent times.
+\end{proof}
+
+\subsection{Rare growth or a tracked initial group}
+
+\begin{proof}[Proof of Proposition~\ref{vh:upper}]
+Fix \(\epsilon>0\), and put
+\begin{equation}
+ B_0=\left\{\frac1{b(C_q+\epsilon/8)}\right\}^{1/b},
+ \qquad U_-=C_q+\epsilon/16,\qquad H_-=\lfloor U_-a_n\rfloor.
+ \label{vh:branch-threshold}
+\end{equation}
+
+\paragraph{The branch \(B\le B_0\).}
+The strict inequality
+\[
+ bB^bU_-\le
+       \frac{C_q+\epsilon/16}{C_q+\epsilon/8}<1
+\]
+allows Lemma~\ref{vh:centers} on the entire horizon \(H_-\).
+Define the deterministic cap
+\begin{equation}
+ d_n=1+\max_{0\le t\le H_-}\overline D_t+\ell^{b-1/8}.
+ \label{vh:norm-cap}
+\end{equation}
+It satisfies \(d_n=o(\ell^b)\) and \(d_n\ge1\).
+Theorem~\ref{mc:theorem}, with cap exponent \(4\), gives
+\begin{equation}
+ \PP\left(\max_{0\le t\le H_-}D_{t\wedge\tau_A}>d_n\right)=o(1).
+ \label{vh:bulk-event}
+\end{equation}
+The entire first-\(A\) row is included. Eventually
+\(d_n<N\), \((A-1)^q\le nd_n\), \(A<n\), and \(H_-\ge A\),
+so the finite scalar kernel \(K_{d_n,A}\) is legal.
+
+Let \(p_n\) be its probability of hitting \(A\) by \(H_-\), starting
+at one. Lemma~\ref{sc:leading-loss}, at the fixed scaled deadline
+\(H_-/a_n\to U_-\), gives
+\begin{equation}
+ \log p_n\ge-\rho_-\ell+o(\ell),
+ \qquad \rho_-=\left(\frac{C_q}{U_-}\right)^{1/b}<1.
+ \label{vh:scalar-success}
+\end{equation}
+This bound retains departures in the exact scalar kernel.
+
+For some fixed \(Z>B\), eventually \(M_n\le Z\ell\).
+There are \(k_n\ge n/(Z\ell)\) positive initial labels. Start one
+singleton \(K_{d_n,A}\) witness below each such label. Initially
+the maximum is below \(A\) and \(D_0\le d_n\).
+Apply Lemma~\ref{se:witness} with \(A_0=U=A\), and let
+\(\tau_d=\inf\{t:D_t>d_n\}\). Decomposing target failure yields
+\begin{align}
+ \PP(\tau_A>H_-)
+ &\le (1-p_n)^{k_n}
+       +\PP(\tau_d\le H_-,\ \tau_d<\tau_A) \notag\\
+ &\le \exp(-k_np_n)+o(1)=o(1).
+ \label{vh:low-hit}
+\end{align}
+Here \eqref{vh:scalar-success} gives
+\(\log(k_np_n)\ge(1-\rho_-)\ell-o(\ell)\to\infty\).
+The ordinary exception in \eqref{vh:bulk-event} is charged once,
+after this amplification. A simultaneous norm and support crossing
+is a support success.
+
+At the bounded observed time \(\sigma=\tau_A\wedge H_-\), the event
+\(\{\tau_A\le H_-\}\) is observed and its actual state has maximum
+at least \(A\). Corollary~\ref{fin:maximum} supplies a uniformly
+negligible mean remaining time there. Conditional Markov's inequality,
+integrated over this observed event, consequently gives
+\[
+ \PP\bigl(T>H_-+\lceil(\epsilon/4)a_n\rceil\bigr)=o(1).
+\]
+Since \(U_-+\epsilon/4<C_q+\epsilon\), this proves the proposition
+in this branch, including \(B=0\) and \(B=B_0\).
+
+\paragraph{The branch \(B>B_0\).}
+Set \(\zeta=\epsilon/4\). Corollary~\ref{tr:completion} supplies a
+finite \(R_\zeta\), chosen before \(n\) grows, for which
+\begin{equation}
+ \sup_{\mathbf x:\,\max_i x_i\ge R_\zeta\ell}
+       \PP_{\mathbf x}(T>\lceil\zeta a_n\rceil)\longrightarrow0.
+ \label{vh:fixed-radius-use}
+\end{equation}
+This corollary uses the finite every-history algorithm
+\ref{lt:fixed-radius} and the post-\(A\) remainder \ref{fin:maximum}.
+It does not substitute a fixed radius into a theorem requiring a
+diverging maximum.
+
+Fix \(R>\max\{B+1,R_\zeta,1\}\), and put \(B_n=M_n/\ell\). Define
+\begin{align}
+ u_R&=\frac1{bB^b}-\frac1{b(2R)^b},
+ &U_+&=\frac1{bB^b}-\frac1{2b(2R)^b}, \notag\\
+ H_n&=\left\lfloor a_n
+           \left\{\frac1{bB_n^b}-\frac1{b(2R)^b}\right\}\right\rfloor.
+ \label{vh:high-horizon}
+\end{align}
+Then \(0<u_R<U_+<1/(bB^b)\), and eventually
+\(0<H_n\le\lfloor U_+a_n\rfloor\). Lemma~\ref{vh:centers} applies
+on this one fixed larger horizon and gives
+\[
+ \frac{\beta_{i_*}(H_n)}{\ell}
+       \longrightarrow X_B(u_R)=2R.
+\]
+The prescribed-label estimate \eqref{mc:tracking}, on the same
+horizon, therefore implies
+\[
+ \PP\{\tau_A>H_n,\ N_{i_*}(H_n)<R\ell\}=o(1).
+\]
+Choose \(\sigma=\tau_A\wedge H_n\). Except on this \(o(1)\) event,
+the actual maximum at \(\sigma\) is at least \(R\ell\): an earlier
+support hit gives maximum at least \(A\), and otherwise the tracked
+coordinate gives the claim at \(H_n\).
+
+The event that this state is large enough is
+\(\mathcal F_\sigma\)-measurable. Applying
+\eqref{vh:fixed-radius-use} conditional on this observed history,
+then integrating its uniform error once, gives
+\[
+ \PP\bigl(T>H_n+\lceil\zeta a_n\rceil\bigr)=o(1).
+\]
+No future tracking event or future winner is used as a conditioning
+event. Finally,
+\[
+ \frac{H_n}{a_n}\longrightarrow u_R
+       <\frac1{bB^b}\le C_q+\epsilon/8.
+\]
+Adding \(\zeta=\epsilon/4\) leaves a fixed margin below
+\(C_q+\epsilon\); the integer roundings vanish on this scale.
+This proves the second branch and completes the proposition.
+\end{proof}
+
+\section{The sharp bound over all initial profiles}
+\label{main:section}
+
+The three profile regimes now give a uniform upper bound without
+requiring a convergence rate for their holder measures. Restarting that uniform
+probability bound then controls all positive moments.
+
+
+
+\begin{proof}[Proof of Theorem~\ref{main:sharp}]
+Use the conditional assembly in Section~\ref{ub:assembly}.
+Theorem~\ref{lt:large} gives its first input, and
+Proposition~\ref{vh:upper} gives its second. For the third,
+Theorem~\ref{app:theorem} applies to every extracted pair $(B,\nu)$
+with $\beta=\sup\operatorname{supp}\nu>0$, including $B>\beta$.
+Since $t_q(\beta)<C_q$, choose fixed $\eta>0$ with
+$t_q(\beta)+\eta<C_q+\epsilon$. Its consensus bound gives the required
+third estimate, so the assembly proves \eqref{main:upper}.
+\end{proof}
+
+
+
+\begin{proof}[Proof of Corollary~\ref{main:moments}]
+Put \(X_{n,\mathbf c}=T/a_n\). Apply the all-state Markov restart
+in Section~\ref{ub:moments} to Theorem~\ref{main:sharp}. For every
+fixed \(s>0\), its geometric block tail gives
+\begin{equation}
+ \sup_{n\ge n_0,\mathbf c}\E\bigl[
+   X_{n,\mathbf c}^s\mathbf1_{\{X_{n,\mathbf c}>K\}}\bigr]
+       \longrightarrow0\quad(K\to\infty).
+ \label{main:uniform-integrability}
+\end{equation}
+The onset depends only on \(q\). This uses the already established
+probability bound from every state, not a moment conclusion.
+
+Apply the truncation deduction in Section~\ref{ub:moments} using
+\eqref{main:uniform-integrability}, Theorem~\ref{main:sharp}, and
+the all-distinct lower bound of Theorem~\ref{lb:theorem}.
+It gives $\sup_{\mathbf c}\E X_{n,\mathbf c}^s\to C_q^s$ and
+all-distinct moment convergence for every fixed real $s>0$.
+The case $s=1$ is \eqref{main:mean-limit}; a maximum exists because
+there are finitely many initial integer partitions for each $n$.
+\end{proof}
+
+\begin{apcorollary}[Worst-case fixed quantiles]
+\label{main:quantiles}
+For fixed \(\alpha\in(0,1)\), define
+\[
+ Q_\alpha(\mathbf c,n)
+     =\inf\{t\ge0:\PP_{\mathbf c}(T\le t)\ge\alpha\}.
+\]
+Then
+\[
+ \frac{\max_{\mathbf c}Q_\alpha(\mathbf c,n)}{a_n}
+       \longrightarrow C_q.
+\]
+\end{apcorollary}
+
+\begin{proof}
+Apply the fixed-quantile deduction in Section~\ref{ub:moments} to
+$X=T/a_n$, using Theorem~\ref{main:sharp} for the uniform upper
+bound and Theorem~\ref{lb:theorem} for the all-distinct lower bound.
+Since $Q_\alpha(T/a_n)=Q_\alpha(T)/a_n$, this is exactly the
+displayed assertion for each fixed $\alpha\in(0,1)$.
+\end{proof}
+
+The coefficient describes the worst leading time, not an exact
+finite-\(n\) maximizing profile or a common clock for every start.
+The quantile level is fixed. The sharp upper has vanishing failure
+probability; prescribed polynomial confidence belongs to the separate
+adjustable-constant bound in Theorem~\ref{lt:tail}.

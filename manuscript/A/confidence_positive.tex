@@ -1,0 +1,329 @@
+\section{Positive-mass open neighborhoods}\label{uc:app:positive}
+\noindent\emph{Purpose. Proves the remaining uniform neighborhood estimate needed for the finite-cover proof of Theorem~\ref{thm:sharp}.}\par
+
+\begin{aplemma}\label{uc:lem:positive}
+Fix \(V_0,\varepsilon>0\). For every
+\(\xi=(B,\nu)\in\mathcal K_{V_0}\) with \(b=\sup\operatorname{supp}\nu>0\), there
+are a relatively open neighborhood \(\mathcal O_\xi\) and fixed
+\(C_\xi<\infty,c_\xi>0,N_\xi\) such that every actual profile with
+\((B_n,\nu_n)\in\mathcal O_\xi\), at every \(n\ge N_\xi\), satisfies
+\[
+ \PP(T>(\kap+\varepsilon)n/\ell)\le C_\xi n^{-c_\xi}.
+\]
+\end{aplemma}
+Choose the branch at the center \(\xi\); nearby profiles reuse it,
+including when the two center boundary times are equal.
+
+\subsection{Finite open conditions for the deterministic centers}
+For \(r<1/B\), define
+\[
+ F(r)=\int\frac{\nu(\mathrm dz)}{1-zr},\qquad
+ u(r)=\int_0^r F(s)\,\mathrm d s,\qquad
+ u_B=\lim_{r\uparrow1/B}u(r).
+\]
+Let \(r(u)\) be its inverse and set
+\[
+ d(u)=\frac{F'(r(u))}{F(r(u))^2},\qquad
+ X(z,u)=\frac{z}{F(r(u))[1-zr(u)]}.
+\]
+Take any fixed needed horizon \(U_{\rm need}<u_B\).
+Choose \(r_0<1/B\) with \(u(r_0)>U_{\rm need}\), and put
+\[
+ v=\frac{u(r_0)-U_{\rm need}}4,\qquad
+ U_+=U_{\rm need}+2v.
+\]
+Choose \(\chi_0>0\) such that \(Z=B+\chi_0\) and
+\(\omega=1-r_0Z>0\), and restrict \(|B'-B|<\chi_0/2\).
+Thus all nearby actual supports lie below \(Z\).
+Use the clipped tests \(g_0,g_1\) and finite mesh following
+Lemma~\ref{scn:rectangle}, with \(q=2\), \(R=r_0\), and ambient
+interval \([0,V_0]\). In this specialization the derivative bounds are
+\(L_0=Z/\omega^2\) and \(L_1=2Z^2/\omega^3\).
+Choose a fixed \(e>0\) with \(r_0e<v\), use the prescribed mesh
+spacing \(e/[4\max(1,L_0,L_1)]\), and impose
+\begin{equation}\label{uc:eq:mesh}
+ \left|\int g_j(r_l,z)\nu'(\mathrm dz)
+             -\int g_j(r_l,z)\nu(\mathrm dz)\right|<e/2,
+ \qquad j=0,1,\quad\text{all mesh points }r_l.
+\end{equation}
+These conditions and the maximum-coordinate restriction define an
+open neighborhood. The mesh estimate gives
+\(\|F_{\nu'}-F\|_{[0,r_0]}\le e\) and
+\(\|F_{\nu'}'-F'\|_{[0,r_0]}\le e\).
+Since \(r_0e<v\), both inverse clocks extend through \(U_+\).
+Lemma~\ref{scn:rectangle}, with the fixed quadratic constants
+\(C_d,C_x\) following Lemma~\ref{scn:population}, gives,
+uniformly through \(U_+\),
+\begin{align}
+ |d_{\nu'}^{\rm ode}(u)-d(u)|&\le C_de,\label{uc:eq:neighborODE}\\
+ |x_{\nu'}(z,u)-X(z,u)|&\le C_xe\quad(0\le z\le Z),\\
+ |X(B',u)-X(B,u)|&\le\omega^{-2}|B'-B|.\label{uc:eq:maxcontinuous}
+\end{align}
+For an actual profile the finite characteristic solution is positive,
+has weighted mass \(\sum_i(\ell/n)x_i=1\), and has maximum at most
+\(L=Z/\omega\) through \(U_+\).
+Set \(K=L+1\), \(\Delta=\ell/n\), and
+\[
+ C_{\rm Eul}=\frac{K^2}{2}(e^{5KU_+}-1).
+\]
+Apply Lemma~\ref{gs:lem:euler} with $q=2$,
+\(\Delta K\le1/2\) and \(C_{\rm Eul}\Delta\le1/2\).
+The state estimates hold for $t\Delta\le U_+$ and the increment
+estimate when both endpoints lie there. Also require $\Delta\le v$;
+then the grid through $\lceil U_{\rm need}/\Delta\rceil+1$ lies below
+$U_{\rm need}+2\Delta\le U_+$, including all crossing updates.
+\begin{align}
+ &\max_i\beta_i(t)\le K\ell,\quad \sum_i\beta_i(t)=n,
+       \quad\beta_i(t)>0,\label{uc:eq:neighborcenters}\\
+ &|\overline D_t/\ell-d(t\Delta)|\le C_de+2C_{\rm Eul}\Delta,\\
+ &|\beta_{i_{\max}}(t)/\ell-X(B,t\Delta)|
+       \le C_xe+\omega^{-2}|B_n-B|+C_{\rm Eul}\Delta,\label{uc:eq:maxcenter}\\
+ &|\overline D_{t+1}-\overline D_t|\le3K^2\ell^2/n.\label{uc:eq:deathstep}
+\end{align}
+Select \(i_{\max}\) initially with deterministic tie breaking.
+All constants are common to the neighborhood.
+
+Let \(d_{\min}=\min_{u\le U_+}d(u)>0\) and
+\(D_{\max}=\max_{u\le U_+}d(u)<\infty\).
+Positivity follows from positive \(\nu\)-mass at positive \(z\).
+Shrink \(e\) so that \(C_de<\min(d_{\min}/4,1/4)\).
+Apply Lemma~\ref{uc:lem:energy} with these fixed \(K,C_H=U_++1\).
+For its deterministic \(w_n\), put
+\[
+ d_t=\overline D_t+w_n
+ \qquad\text{at integer times with }t\Delta\le U_+.
+\]
+Uniformly in the neighborhood, for all sufficiently large \(n\),
+\begin{equation}\label{uc:eq:deathlegal}
+ \frac{d_{\min}}2\ell\le d_t\le(D_{\max}+1)\ell,\quad
+ d_t<n,\quad (A-1)^2\le nd_t,\qquad A=\left\lceil \ell^{10}\right\rceil.
+\end{equation}
+At the needed grid times, the center bound gives directly
+\begin{equation}\label{uc:eq:discreteenvelope}
+ \max_{0\le t\le\lfloor U_{\rm need}/\Delta\rfloor}
+ \left|d_t/\ell-d(t\Delta)\right|
+ \le C_de+2C_{\rm Eul}\Delta+w_n/\ell.
+\end{equation}
+Thus any sufficiently small fixed envelope holds uniformly after
+shrinking the neighborhood and increasing a common threshold.
+
+\subsection{The controlled top path and branch selection}
+Apply the controlled path \eqref{gs:cp:control} at the center point to
+\(x(u)=X(b,u)\) and \(d(u)\).
+Its controlled path \(z=x+v\) has
+\[
+ \tau_z\le t(b)<\kap,\qquad
+ \text{every finite-prefix action is at most }I_*(b)<1.
+\]
+Split into \(\tau_z<u_B\) and \(u_B\le\tau_z\).
+If \(B=b\), then \(u_B=u_*\) and the control's strict pre-boundary
+property forces the first case.
+
+\subsection{A fixed cohort and an exact discrete hit}
+Suppose \(\tau_z<u_B\). Set \(\eta=\varepsilon/4\), and take
+the fixed constants \(V_\eta,N_\eta\) from
+Lemma~\ref{uc:lem:finish}. Choose
+\[
+ \tau_z<U<\min(u_B,\kap+\varepsilon/4),
+\]
+and use the preceding neighborhood construction with
+\(U_{\rm need}=U\). Choose a fixed
+\[
+ R>\max(V_0+2,V_\eta,b+3,2).
+\]
+The controlled path increases to infinity at \(\tau_z\), so its
+first time \(U_R\) at \(R+2\) satisfies
+\(U_R<\tau_z<U<u_B\) and \(U_R<\kap\).
+Fix its bounded continuous nonnegative momentum \(p\) on this prefix.
+The path lies strictly inside \((b/2,R+3)\), starts at \(b<R\),
+and ends strictly above \(R\).
+By \eqref{gs:cp:actiongap}, its action \(I\) satisfies
+\[
+ I\le I_*(b)<\rho:=\frac{1+I_*(b)}2<1.
+\]
+
+Lemma~\ref{dt:lemma}, with \(q=2\), \(x=z\), \(T=U_R\)
+and the fixed band, coefficient, momentum, target and \(\rho\),
+supplies a tolerance \(\delta_{\rm sc}>0\) and a uniform threshold.
+Its scales are \(N=n\), \(a_n=n/\ell\). Choose
+\begin{align*}
+ 0<\delta&<\min(b/2,\delta_{\rm sc}/4),&
+ j_0&=\left\lfloor(b-\delta)\ell\right\rfloor,\\
+ J&=\lceil R\ell\rceil,&
+ H&=\left\lceil U_Rn/\ell\right\rceil.
+\end{align*}
+For large \(n\), \(1\le j_0<J\) and
+\(|j_0/\ell-b|\le\delta_{\rm sc}/2\).
+
+To obtain an actual cohort, use the continuous bump
+\[
+ \psi(z)=\max\{0,\min(1,(z-(b-\delta))/\delta)\},\qquad
+ q_\psi=\int\psi\,\mathrm d\nu>0.
+\]
+The support has positive mass above \(b-\delta/2\), where
+\(\psi\ge1/2\). Add the strict open condition
+\(|\int\psi\,\mathrm d\nu'-q_\psi|<q_\psi/2\).
+The deterministic actual cohort
+\(\mathcal I=\{i:m_i/\ell>b-\delta\}\) then has holder mass
+at least \(q_\psi/2\). Since every initial count is at most
+\(V_0\ell\),
+\begin{equation}\label{uc:eq:cohort}
+ k_{\mathcal I}\ge\frac{q_\psi n}{2V_0\ell},
+ \qquad j_0\le m_i\quad(i\in\mathcal I).
+\end{equation}
+The continuous test allows atoms at the cutoff.
+
+Use the deterministic schedule \(d_t=\overline D_t+w_n\) from
+Lemma~\ref{uc:lem:energy}, through \(t=H\). Its value at \(H\)
+will only define a terminal exit. Shrink the fixed mesh neighborhood
+so that \(C_de\le\delta_{\rm sc}/4\), preserving the earlier
+positive-coefficient constraints. Equation~\eqref{uc:eq:discreteenvelope}
+gives, uniformly,
+\[
+ \max_{t<H}|d_t/\ell-d(t\ell/n)|
+ \le C_de+2C_{\rm Eul}\ell/n+w_n/\ell
+ \le\delta_{\rm sc}/2
+\]
+for all sufficiently large \(n\). Increase one common threshold so
+that the scalar lemma, the energy lemma, and
+\eqref{uc:eq:deathlegal} all apply, and
+\[
+ H\ell/n<U,\qquad J<A<n,\qquad n\ge N_\eta.
+\]
+The terminal grid value lies within the \(U\)-buffer. In particular,
+\(0\le d_t<n\) and \((J-1)^2\le nd_t\) for \(t<H\), and
+\(M_0<J\) since \(R>V_0\).
+
+The center recursion fixes the schedule before scalar sampling.
+The exact kernel on \(\{0,\ldots,J\}\), absorbed at its endpoints, is
+\begin{equation}\label{uc:eq:discreteJkernel}
+ K_t(j)=\min\!\left\{J,
+  \operatorname{Bin}(n-j,j^2/n^2)
+  +\operatorname{Bin}(j,1-d_t/n+j^2/n^2)\right\},
+\end{equation}
+with independent binomials. Lemma~\ref{dt:lemma} therefore gives,
+uniformly,
+\begin{equation}\label{uc:eq:discreteJrare}
+ p_n:=\PP_{j_0}(K_t\text{ hits }J\text{ by }H)\ge n^{-\rho}.
+\end{equation}
+
+\subsection{Actual witnesses and completion in the top branch}
+Let \(\tau_J=\inf\{t:M_t\ge J\}\) be the genuine actual hit, and put
+\[
+ \zeta=\inf\{0\le t\le H:D_t>d_t\},\qquad
+ \sigma=\tau_J\wedge\zeta,
+\]
+with an empty infimum equal to infinity. Apply
+Lemma~\ref{uc:lem:witness} with cap and actual target \(J\), cohort
+\eqref{uc:eq:cohort}, start \(j_0\), and absolute-time schedule
+\(d_t\), retaining its full entering-row convention.
+
+Let \(\mathcal G\) be the energy event
+\eqref{uc:eq:normtube}, whose exception has probability at most
+\(C_En^{-a_E}\). If \(\zeta\le H\) and \(\zeta<\tau_J\), then
+\(\zeta<\tau_J\le\tau_A\), since \(J<A\). On \(\mathcal G\),
+the full-row estimate therefore gives
+\(D_\zeta\le\overline D_\zeta+w_n=d_\zeta\), a contradiction.
+Thus a strict concentration-first exit lies in \(\mathcal G^c\).
+A simultaneous exit is target success, including overshoots above
+\(A\). Equations
+\eqref{uc:eq:witnessbound}, \eqref{uc:eq:cohort}, and
+\eqref{uc:eq:discreteJrare} yield
+\begin{equation}\label{uc:eq:discreteJemergence}
+ \begin{aligned}
+ \PP(\tau_J>H)
+ &\le\frac1{1+k_{\mathcal I}p_n}+C_En^{-a_E}\\
+ &\le\frac{2V_0}{q_\psi}\ell n^{-(1-\rho)}+C_En^{-a_E}.
+ \end{aligned}
+\end{equation}
+The energy error is paid once, after amplification.
+
+At the bounded observed stop \(\theta=\tau_J\wedge H\), use only
+the measurable event \(E_J=\{\tau_J\le H\}\in\Fil_\theta\).
+The observed state has maximum at least
+\(J\ge R\ell>V_\eta\ell\). Conditioning on that state and applying
+Lemma~\ref{uc:lem:finish} gives
+\[
+ \PP(E_J,\ T-\theta>\eta n/\ell)\le n^{-1/3}.
+\]
+Since \(\theta\le H\),
+\begin{equation}\label{uc:eq:discreteJfinish}
+ \PP(T>H+\eta n/\ell)
+ \le\frac{2V_0}{q_\psi}\ell n^{-(1-\rho)}
+       +C_En^{-a_E}+n^{-1/3}.
+\end{equation}
+Here \(H\le U_Rn/\ell+1\), \(U_R<\kap\), and
+\(\eta=\varepsilon/4\), so the deadline is below
+\((\kap+\varepsilon)n/\ell\) for all sufficiently large \(n\).
+Any fixed positive exponent smaller than
+\(\min((1-\rho)/2,a_E/2,1/6)\), with a fixed enlarged prefactor,
+proves Lemma~\ref{uc:lem:positive} in this branch.
+
+\subsection{Above-support outliers and equality of boundary times}
+Suppose instead \(u_B\le\tau_z\). The strict pre-boundary control
+property implies \(B>b\). The support is separated from \(B\), so
+\(F(1/B)<\infty\), \(u_B<\infty\), and
+\[
+ X(B,u)\longrightarrow\infty\quad\text{as }u\uparrow u_B.
+\]
+Take \(\eta=\varepsilon/4\) and \(V_{\rm finish}=V_\eta\) from
+Lemma~\ref{uc:lem:finish}. Choose a fixed \(U_R<u_B\) with
+\(X(B,U_R)>3V_{\rm finish}\). It satisfies
+\(U_R<u_B\le\tau_z\le t(b)<\kap\).
+
+Use the deterministic neighborhood construction with
+\(U_{\rm need}=U_R\). Shrink \(e\) and the maximum-coordinate
+radius \(\chi'\) so that
+\[
+ C_xe+\omega^{-2}\chi'<V_{\rm finish}/4.
+\]
+At \(H_R=\left\lfloor U_Rn/\ell\right\rfloor\), the floor changes the bounded
+reference path by \(O(\ell/n)\).
+Equation \eqref{uc:eq:maxcenter} then gives, uniformly in the
+neighborhood,
+\[
+ \beta_{i_{\max}}(H_R)>\tfrac52V_{\rm finish}\ell
+\]
+for all large \(n\).
+Use fixed-coordinate tracking from Lemma~\ref{uc:lem:energy} with
+the \emph{fixed} tolerance \(h=V_{\rm finish}/2\).
+Except with probability \(C_hn^{-a_h}\), either \(\tau_A\le H_R\)
+or the selected count at \(H_R\) is at least
+\(2V_{\rm finish}\ell\).
+Since \(A\ge V_{\rm finish}\ell\) eventually, either case implies
+that the genuine hitting time
+\[
+ \tau_V=\inf\{t:M_t\ge V_{\rm finish}\ell\}
+\]
+is at most \(H_R\). Define the bounded stop
+\(\theta=\tau_V\wedge H_R\). Only on its measurable event
+\(\{\tau_V\le H_R\}\) do we restart Lemma~\ref{uc:lem:finish}.
+Uniformity in the observed state gives
+\begin{equation}\label{uc:eq:outlierfinish}
+ \PP(T>H_R+\eta n/\ell)\le C_hn^{-a_h}+n^{-1/3}.
+\end{equation}
+The budget is below \((\kap+\varepsilon)n/\ell\); for example a smaller
+exponent than \(\min(a_h/2,1/6)\) suffices.
+
+This construction remains open at equality \(u_B=\tau_z\):
+both \(U_R<u_B\) and \(X(B,U_R)>3V_{\rm finish}\) have fixed
+strict margins. Nearby profiles reuse this construction regardless
+of how their own hypothetical boundary classification would differ.
+
+\subsection{Closure of the neighborhood proof}
+In either branch, the neighborhood is a finite intersection of
+strict continuous mesh-test inequalities, a strict maximum-coordinate
+condition, and, in the top branch, a strict continuous bump-integral
+condition. It contains the center point and is relatively open in
+\(\mathcal K_{V_0}\).
+All radii, tolerances and margins precede one common threshold
+on \(n\), determined only by these fixed construction constants.
+No rate of weak convergence is assumed.
+The uniform bounds \eqref{uc:eq:discreteJemergence} or
+\eqref{uc:eq:outlierfinish} complete Lemma~\ref{uc:lem:positive}.
+Together with the low-norm proof and finite-radius extraction, this
+also completes Proposition~\ref{uc:prop:interfaces}.
+
+
+
+

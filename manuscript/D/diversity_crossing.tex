@@ -1,0 +1,77 @@
+\section{The first diversity crossing is an observed entrance}
+\label{div:crossing:section}
+We now assemble the bounded-profile window, using the selected-entry
+proposition and the absolute histogram. This section states exactly
+where their stronger information is needed.
+
+\begin{proof}[Proof of Theorem~\ref{div:window}]
+For $x\in[0,1]$ define
+\[
+ F_1(x)=\sum_i[1-(1-x)^{c_i}],\qquad x_t=(n-N_I(t))/n.
+\]
+The absolute histogram and acquisition budgets give, on the event
+that the observed $I$ wins by $t_0+Q$,
+\begin{equation}
+ \sup_{t_0\le t\le T}\lvert K(t)-1-F_1(x_t)\rvert=o_{\PP}(n).
+ \label{div:crossing:hist}
+\end{equation}
+They also give $V_{\rm pre}=o_{\PP}(n)$ changes before and including
+the $t_0$ row. Every label lost before $t_0$ requires a change by
+one of its old holders. Distinct labels have disjoint old holder
+sets in that row. Therefore, pathwise,
+$K_0-K(t)\le V_{\rm pre}$ for all $t\le t_0$.
+Since $K_0\ge n/M$, it follows that
+\[
+ \PP(t_0<\sigma_\alpha\le T\le t_0+Q)\longrightarrow1.
+\]
+These future events are used only to establish the probability of
+an observed gate below.
+
+For every state, even if $I$ is absent, $K(t)\le m_t+1$, where
+$m_t=n-N_I(t)$. Immediately before the first diversity crossing,
+\[
+ m_{\sigma_\alpha-1}\ge K(\sigma_\alpha-1)-1
+       >\alpha K_0-1\ge\alpha n/M-1\ge c_0n,
+ \qquad c_0=\alpha/(2M),
+\]
+eventually. At any eligible old state with $m\ge c_0n$, the first
+binomial in \eqref{div:terminal:row} gives
+\begin{equation}
+ \PP(M'<c_\alpha n\mid\Fil)\le e^{-g_q(c_0n)/8},
+ \qquad c_\alpha=c_0[1-(1-c_0)^q]/2>0.
+ \label{div:crossing:lower}
+\end{equation}
+The deterministic horizon $Q$ is polynomial in $n$ for fixed $q$.
+A stopped union bound over its rows after $t_0$ therefore controls
+the whole $\sigma_\alpha$ entering row and gives
+$m_{\sigma_\alpha}\ge c_\alpha n$ with probability tending to one.
+No small-overshoot assumption has been made.
+
+For the other direction, $1-(1-x)^{c_i}\ge x$ gives
+$F_1(x)\ge K_0x$. At the crossing $K(\sigma_\alpha)\le\alpha K_0$.
+Combining this inequality with \eqref{div:crossing:hist} and
+$K_0\ge n/M$ yields $x_{\sigma_\alpha}\le\alpha+o_{\PP}(1)$.
+Set $d_\alpha=(1+\alpha)/2<1$. The actual crossing thus satisfies,
+with probability tending to one,
+\begin{equation}
+ c_\alpha n\le m_{\sigma_\alpha}\le d_\alpha n,
+ \qquad \max_{i\ne I}N_i(\sigma_\alpha)<2B.
+ \label{div:crossing:gate}
+\end{equation}
+
+For an explicit stopping-time application let
+$S=\min(\inf\{t\ge t_0:K(t)\le\alpha K_0\},t_0+Q)$.
+The gate comprising $t_0<\sigma_\alpha=S\le t_0+Q$ and the
+current-state bounds \eqref{div:crossing:gate} is $\Fil_S$-measurable.
+Its probability tends to one by the preceding argument. It contains
+no future cap, completion or winning condition. Apply
+Lemma~\ref{div:terminal:lemma} to each eligible observed state at $S$,
+with $c=c_\alpha$, $d=d_\alpha$ and the fixed polylogarithmic cap
+$2B$. Its conditional error is uniform. Integrating it and paying
+the gate complement proves the required fixed-constant window.
+A finite union handles a fixed list of $\alpha$ values.
+Finally monotonicity gives $\sigma_\beta\le\sigma_\alpha$ for
+$\alpha<\beta$; subtracting their two centered bounds gives the
+bounded difference assertion. No moment limit or phase distribution
+is inferred from these high-probability statements.
+\end{proof}

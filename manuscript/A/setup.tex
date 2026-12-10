@@ -1,0 +1,127 @@
+\section{Model, sharp statement and proof order}
+There are $n\ge2$ agents. Each round, every agent independently samples
+two agents uniformly from the old population, with replacement and
+self-sampling. It adopts a sampled agreement and otherwise retains its
+opinion. All updates are simultaneous. Write $N_i(t)$ for original-label
+counts, including zero coordinates, and
+\[
+ T=\inf\{t:\max_iN_i(t)=n\},\qquad
+ D_t=\frac1n\sum_iN_i(t)^2,\qquad
+ \ell=\log n,\quad \kappa=\frac{\pi^2}{4},\quad Y_n=T\log n/n.
+\]
+Let $\mathcal C_n$ be all deterministic positive integer partitions of $n$.
+The collision statistic always satisfies
+\begin{equation}\label{eq:Dmax}
+ 1\le D_t\le\max_iN_i(t)\le n.
+\end{equation}
+All logarithms are natural. Conditional estimates are always with respect
+to the full observed sampling history. The entire row entering a stop is
+retained.
+
+The sharp probability conclusion is the following.
+\begin{aptheorem}\label{uc:thm:main}\label{thm:sharp}\label{thm:main}
+For every fixed \(\varepsilon>0\), there exist \(\gamma_\varepsilon>0\) and an integer
+\(n_0(\varepsilon)\) such that, for every \(n\ge n_0(\varepsilon)\),
+\[
+ \sup_{\text{deterministic initial profiles}}
+ \PP\!\left(T>(\kap+\varepsilon)\frac n{\log n}\right)
+ \le n^{-\gamma_\varepsilon}.
+\]
+\end{aptheorem}
+
+\begin{aptheorem}[Diffuse attainment]\label{thm:diffuse}
+For every prescribed integer envelope $M_n=o(\log n)$ and every
+$\varepsilon>0$,
+\[
+ \sup_{c\in\mathcal C_n:\max_i c_i\le M_n}
+ \PP_c(|Y_n-\kappa|>\varepsilon)\longrightarrow0.
+\]
+The same profiles satisfy convergence to $\kappa$ in every fixed positive
+moment, uniformly over that envelope. In particular the all-distinct
+profile attains the coefficient.
+\end{aptheorem}
+
+\begin{apcorollary}[Worst-case expectation, moments and quantiles]
+\label{thm:expectation}
+For every fixed $p>0$,
+\[
+ \sup_{c\in\mathcal C_n}\E_c[Y_n^p]\longrightarrow\kappa^p,
+ \qquad
+ \max_{c\in\mathcal C_n}\E_c[T]
+     =\left(\frac{\pi^2}{4}+o(1)\right)\frac n{\log n}.
+\]
+For each fixed quantile level $r\in(0,1)$, the supremum of the
+$r$-quantiles of $Y_n$ also tends to $\kappa$.
+\end{apcorollary}
+The moment proof obtains an all-state block tail by restarting the
+uniform sharp probability bound. These are
+asymptotic extrema, not an assertion that all-distinct is exactly slowest
+for every finite $n$.
+
+\begin{approposition}[Uniform order bound]\label{thm:uniform}
+For every fixed $r>0$ there are $C_r>0$ and $n_0(r)$ such that
+\[
+ \sup_{c\in\mathcal C_n}\PP_c(T>C_r n/\log n)\le n^{-r}
+ \qquad(n\ge n_0(r)).
+\]
+\end{approposition}
+
+\subsection{The explicitly borrowed completion theorem}
+The only imported population-time theorem in this chapter is the
+post-threshold completion statement below. D'Archivio's versioned
+Theorem 5.1 uses the same synchronous complete-graph sampling model and
+defines high probability as failure at most $n^{-2}$~\cite{da}.
+\begin{approposition}[Public completion, Theorem 5.1 of~\cite{da}]
+\label{prop:publictime}
+There is a universal $C_P>0$ such that from every state with maximum
+$j\ge C_P(\log n)^2$, the remaining consensus time is at most
+\begin{equation}\label{eq:public}
+             \lceil C_P n{\log n}/j\rceil
+\end{equation}
+except with probability $n^{-2}$. No leader-gap condition is required.
+\end{approposition}
+
+Its conditional observed-stop form follows from the same bound for every
+deterministic eligible state and fresh future query panels. At an actual
+first crossing of a deterministic threshold, an overshoot helps. We never
+condition this restart on a future winning label or future norm safety.
+The cited theorem need not be reproduced here, but the proofs below still
+establish eligibility and pay its deadline and failure probability.
+
+\subsection{Profile coordinates used in the upper bound}\label{q2:profilecoordinates}
+For \(V>0\), use the compact parameter space
+\[
+ \mathcal K_V=
+ \{(B,\nu):0\le B\le V,\ \nu\in\mathcal P([0,V]),\
+                       \operatorname{supp}\nu\subseteq[0,B]\},
+\]
+with its relative Euclidean--weak topology. The actual initial profile
+\((m_i)_i\) has coordinates
+\begin{equation}\label{uc:eq:profile}
+ B_n=\frac{\max_i m_i}{\ell},\qquad
+ \nu_n=\sum_i\frac{m_i}{n}\delta_{m_i/\ell},\qquad
+ \int z\,\nu_n(\mathrm dz)=\frac{D_0}{\ell}.
+\end{equation}
+The separate coordinate \(B_n\) records large labels of vanishing mass
+which weak convergence of \(\nu_n\) can miss.
+
+
+\subsection{How the argument is organized}
+The exact one-label law and the classical quadratic growth distribution
+come first. The scalar formula has classical antecedents~\cite{J61,FY82,we};
+the population transfer is a separate argument. Ignoring losses gives a
+faster comparison and hence a lower bound on real time. For the upper
+bound we keep departures and use conditional categorical inequalities
+for dependent candidate labels.
+
+Section~\ref{sec:uniform} proves the heterogeneous progress step needed
+for large-group completion. The deterministic profile estimates and later
+confidence sections establish polynomial control on fixed neighborhoods,
+then use a finite cover in Section~\ref{uc:sec:confidence}.
+Section~\ref{sec:moments} restarts this uniform sharp bound to obtain
+the coarse all-state tail. It then deduces diffuse attainment from the
+sharp upper and common lower bounds, and proves moments and quantiles.
+The quadratic CDF remains an input to the sharp low-norm upper bound.
+The main consensus-time proof ends with Section~\ref{sec:moments}.
+Section~\ref{app:diffuse} then supplies the stronger first-hit and
+background estimates needed for the later seed and diversity results.

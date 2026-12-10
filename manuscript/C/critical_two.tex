@@ -1,0 +1,625 @@
+\section{The critical winner window for two choices}
+\label{seed:q2:section}
+Throughout this section $q=2$, so $C=\pi^2/4$, $\kappa=1/C$,
+$a=n/\ell$, and $v=n/\ell^{3/2}$. Fix $y\in\mathbb R$ and assume
+\begin{equation}
+ m=\ell/C+y\sqrt\ell+o(\sqrt\ell).
+ \label{seed:q2:initial}
+\end{equation}
+We prove the two-choice case of Theorem~\ref{seed:critical}. The proof
+constructs a seed clock using actual updates until an observed exit.
+That clock has a normal limit, but identifying the actual winner requires
+separate bounds on the singleton competitors on both sides of the
+critical deadline.
+
+\subsection{Finite inputs and the required precision}
+
+Write $D_t=n^{-1}\sum_iN_i(t)^2$. The exact one-label law and the
+quadratic-clock formula from Lemmas~\ref{dc:lem:kernel}
+and~\ref{dc:lem:cdf} are the following. Given the entire old state and a focal count $j$, the
+nonholder and holder updater sets give independent variables
+\begin{equation}
+ I\sim\Bin(n-j,j^2/n^2),\qquad
+ E\sim\Bin(j,D_t/n-j^2/n^2),\qquad
+ N_i(t+1)=j+I-E.
+ \label{seed:q2:row}
+\end{equation}
+Thus $\E[I-E\mid\Fil_t]=j(j-D_t)/n$ and
+$\Var(I-E\mid\Fil_t)\le j(j+D_t)/n$. No independence between
+labels is asserted. Also $D_t-1$ is a nonnegative submartingale:
+writing $x_i=N_i/n$, $S=\sum_i x_i^2$ and
+$F_i=x_i(1+x_i-S)$, weighted Cauchy--Schwarz gives
+$\sum_i x_i^3\ge S^2$, hence
+$\langle x,F-x\rangle\ge0$. Conditional Jensen then gives
+$\E[D_{t+1}\mid\Fil_t]\ge D_t$, while integer counts imply $D_t\ge1$.
+
+The second input, proved in Lemma~\ref{dc:lem:cdf}, is the exact transform and positive CDF series
+\begin{align}
+ Z_\infty=\sum_{j\ge1}\frac{E_j}{j^2},\qquad
+ \E e^{-sZ_\infty}&=\frac{\pi\sqrt s}{\sinh(\pi\sqrt s)},
+ \label{seed:q2:transform}\\
+ F(u):=\PP(Z_\infty\le u)
+ &=2\sqrt{\pi/u}\sum_{r\ge0}e^{-C(2r+1)^2/u}
+ \ge2\sqrt{\pi/u}\,e^{-C/u},\qquad u>0.
+ \label{seed:q2:cdf}
+\end{align}
+Here the $E_j$ are independent unit exponentials. These are scalar
+identities, not an independent-clock representation of the population.
+The finite, full-row comparison needed to apply them to a focal label
+has already been proved in Lemma~\ref{seed:finite}. In particular, if
+$U_{1,A}=n\sum_{j=1}^{A-1}E_j/j^2$, then Markov's inequality and
+\eqref{seed:q2:transform} give, for $u,s>0$,
+\begin{equation}
+ \PP(U_{1,A}\le nu)
+ \le\frac{2\pi\sqrt s}{1-e^{-2\pi\sqrt s}}
+       \exp\{su-\pi\sqrt s+s/(A-1)\}.
+ \label{seed:q2:finite-chernoff}
+\end{equation}
+Indeed the omitted logarithmic product is at most
+$s\sum_{j\ge A}j^{-2}\le s/(A-1)$. Keeping this finite-target
+correction is necessary at the thresholds used below.
+
+We also state the two public population inputs explicitly. The
+complete-graph, self-sampling, synchronous two-choice results of
+\cite{da} give:
+\begin{enumerate}
+\item There is an absolute $C_{\rm P}$ such that, from every deterministic
+state of maximum count $M\ge C_{\rm P}\ell^2$, consensus occurs within
+$Q_M=\lceil C_{\rm P}n\ell/M\rceil$ additional rounds with failure at
+most $n^{-2}$.
+\item For every deterministic sequence of states whose unique largest
+count is $M$ and whose second largest count is $M_2$, if
+\[
+ M/\ell^2\longrightarrow\infty,
+ \qquad (M-M_2)/\sqrt{M\ell}\longrightarrow\infty,
+\]
+then the largest label wins with probability tending to one.
+\end{enumerate}
+The first is Theorem 5.1 of \cite{da}, restated as
+Proposition~\ref{prop:publictime}. The second is the theorem entitled
+``Plurality consensus, informal'' and its plurality-analysis proof in
+\cite{da}. It identifies the winner and is not a
+consequence of a time bound. We only use its qualitative probability
+conclusion; uniformity over the random crossing states used here is
+proved below.
+
+Set
+\begin{equation}
+ \begin{gathered}
+ A=\lceil\ell^2\rceil,\quad B=\lceil\ell^{11/4}\rceil,\quad
+ L=\lceil\ell^{10}\rceil,\\
+ \eta=\ell^{-1/2},\quad H=\lceil10Cn/\ell\rceil,\quad
+ \tau_L=\inf\{t:\max_iN_i(t)\ge L\}.
+ \end{gathered}
+ \label{seed:q2:thresholds}
+\end{equation}
+Eventually $m<A<B<L<n$, $B^2<n$, and $m\asymp\ell$.
+All statements about good bulk behavior below are intersections of
+unconditional events. No row is sampled conditionally on future bulk
+safety.
+
+\begin{aplemma}[Bulk control including the crossing row]
+\label{seed:q2:bulk}
+For the initial profile \eqref{seed:q2:initial},
+\[
+ \mathcal G=\{D_{t\wedge\tau_L}\le1+\eta\text{ for all }t\le H\}
+ \quad\hbox{satisfies}\quad
+ \PP(\mathcal G^c)=O(\ell^{-1/2}).
+\]
+\end{aplemma}
+\begin{proof}
+Equation~\eqref{seed:q2:initial} gives \(m/\ell\to1/C\in(0,\infty)\),
+and every other label starts with one holder. Apply
+Lemma~\ref{seed:leading2:bulk} with the fixed constant \(c_H=10C\).
+Its threshold \(L\), first hitting time \(\tau_L\), and horizon
+\(\lceil c_Ha\rceil=\lceil10Cn/\ell\rceil=H\) agree exactly with
+\eqref{seed:q2:thresholds}; its deviation threshold is
+\(\ell^{-1/2}=\eta\). Thus its exceptional event is precisely
+\(\mathcal G^c\), and its bound is \(O(\ell^{-1/2})\).
+The cited lemma includes the full update entering \(\tau_L\).
+\end{proof}
+
+\subsection{The background deadline at the smaller time scale}
+
+\begin{aplemma}[Two sides of the background deadline]
+\label{seed:q2:background}
+For every fixed $\delta>0$, with
+$t_-(\delta)=\lfloor Ca-\delta v\rfloor$,
+\begin{align}
+ \PP(\text{some initially singleton label hits }A
+                 \text{ by }t_-(\delta))&=o(1),
+ \label{seed:q2:early-rival}\\
+ \PP(\tau_L>Ca+\delta v)+\PP(T>Ca+\delta v)&=o(1).
+ \label{seed:q2:late-background}
+\end{align}
+The second assertion is about global emergence and completion; it does
+not assert an unconditional actual rival clock after the seed has won.
+\end{aplemma}
+\begin{proof}
+We first prove \eqref{seed:q2:early-rival}. Use
+\eqref{seed:q2:finite-chernoff} with $u=t_-(\delta)/n$ and
+$s=\pi^2/(4u^2)$, then union over the $n-m$ singleton labels.
+The logarithm of the resulting bound is at most
+\[
+ \ell-C/u+O(\log\ell)+s/(A-1)
+   =-(\delta/C)\sqrt\ell+O(\log\ell)+O(1)\longrightarrow-\infty.
+\]
+The correction $s/(A-1)=O(1)$ is retained. This argument is valid in
+any environment and needs no bulk condition.
+
+For the upper deadline put $t_0=\lfloor Ca+(\delta/3)v\rfloor$ and
+$\tau_A=\inf\{t:\max_iN_i(t)\ge A\}$. Give each of the $n-m$
+singletons an auxiliary witness. An active witness uses its actual
+label's row, and is killed if any current holder leaves or at least
+two nonholders join. Otherwise its count stays or increases by one;
+at $A$ it freezes successfully. At the common observed time
+\[
+ \rho=\min\{\tau_A,\inf\{t:D_t>1+\eta\}\}
+\]
+first perform the actual entering row for every active witness. Only
+subsequent rows of still-active witnesses are replaced by mutually
+independent reference chains. A killed or successful witness stays
+frozen. The reference chain $K_d$ has transitions, for $j<A$,
+\begin{equation}
+ K_d(j,j+1)=j^2/n,\quad K_d(j,\dagger)=dj/n,\quad
+ K_d(j,j)=1-(j^2+dj)/n,
+ \label{seed:q2:killed-kernel}
+\end{equation}
+where $A$ and $\dagger$ are absorbing; after $\rho$ use $d=1$.
+These are legal probabilities for $1\le d\le2$ for large $n$.
+The population itself is never changed. An actual jump over $A$ may
+kill a witness but still establishes the actual target hit.
+
+Here is the relative comparison, including its finite error. Select
+$r\in\{1,2\}$ active witnesses, with counts $j_i<A$. Put
+$J_* =\sum_i j_i$, $Q_* =\sum_i j_i^2$, $a_i=j_i^2/n^2$ and
+$a_* =\sum_i a_i$. For $b_i\in\{0,1\}$ and $b_* =\sum_i b_i$,
+the exact probability that none of these witnesses is killed and that
+witness $i$ gains $b_i$ is
+\begin{equation}
+ W_{\boldsymbol b}=
+ \prod_i(1-D/n+a_i)^{j_i}
+ (n-J_*)_{b_*}\prod_i a_i^{b_i}
+ (1-a_*)^{n-J_*-b_*}.
+ \label{seed:q2:witness-row}
+\end{equation}
+All protected holders must stay. Thus their incoming adopters come from
+the common outsider set and have a multinomial law. In particular the
+simultaneous case $b_1=b_2=1$ is included, not replaced by independent
+actual incoming binomials.
+
+The corresponding product reference weight is
+\[
+ K_{\boldsymbol b}(D)=\prod_i(j_i^2/n)^{b_i}
+                  (1-\lambda_i)^{1-b_i},
+ \qquad \lambda_i=(j_i^2+Dj_i)/n.
+\]
+If $n\ge64A^2$ and $1\le D\le1+\eta\le2$, then
+\begin{equation}
+ \left|\log\frac{W_{\boldsymbol b}}{K_{\boldsymbol b}(D)}\right|
+ \le20A^4/n^2+10b_*A^2/n.
+ \label{seed:q2:row-relative}
+\end{equation}
+For explicit verification use
+$0\le-\log(1-z)-z\le z^2$ for $0\le z\le1/2$.
+For $\boldsymbol b=0$ the two logarithms are
+\begin{align*}
+ \log W_0&=-(DJ_*+Q_*)/n
+       +(\sum_i j_i^3+J_*Q_*)/n^2-R_W,\\
+ \log K_0(D)&=-(DJ_*+Q_*)/n-R_K,
+\end{align*}
+with $0\le R_W\le8A/n^2+4A^4/n^3$ and
+$0\le R_K\le8A^4/n^2$. Their difference is bounded by $20A^4/n^2$.
+For general $\boldsymbol b$, divide by the zero-birth ratio. The extra
+factor is
+\[
+ \frac{(n-J_*)_{b_*}}{n^{b_*}}
+       \frac{\prod_{i:b_i=1}(1-\lambda_i)}{(1-a_*)^{b_*}}.
+\]
+Using $|\log(1-z)|\le2z$, its absolute logarithm is at most
+$5b_*A/n+4b_*A^2/n+4b_*A^2/n^2\le10b_*A^2/n$.
+This proves \eqref{seed:q2:row-relative} for every full old history.
+
+Each nonkilled reference weight is decreasing in $D$. Hence it is
+bounded below using $K_{1+\eta}$ and above using $K_1$, with the
+multiplicative errors just proved. After the switch the same bounds
+hold because the continuation is exactly $K_1$. Conditional on a
+projected witness past, average the full-history bounds; they remain
+valid. A successful coordinate is dropped from the active set, so
+unequal success times introduce no additional factor. A successful
+one- or two-witness path has at most $2(A-1)$ births. Summing its
+logarithmic row errors and then summing over all successful paths gives,
+with $p_d=\PP_1(K_d\text{ hits }A\text{ by }t_0)$,
+\begin{equation}
+ e^{-\varepsilon_n}p_{1+\eta}^r
+ \le\PP(\text{all selected }r\text{ witnesses succeed})
+ \le e^{\varepsilon_n}p_1^r,\qquad
+ \varepsilon_n=20t_0A^4/n^2+20A^3/n=O(\ell^7/n).
+ \label{seed:q2:path-relative}
+\end{equation}
+This is a relative estimate even when an individual success is rare.
+No additive approximation has been substituted for it.
+
+The reference probability has the exact formula
+\begin{equation}
+ p_d=\prod_{j=1}^{A-1}\frac{j}{j+d}\;
+      \PP\left(\sum_{j=1}^{A-1}G_j(d)\le t_0\right),
+ \qquad G_j(d)\sim\operatorname{Geom}(j(j+d)/n),
+ \label{seed:q2:reference-formula}
+\end{equation}
+where the independent geometric variables take values in
+$\{1,2,\ldots\}$. At a visited level the exit time and the birth-versus-
+killing mark are independent, proving the formula. Increasing $d$
+shortens those waiting times. Therefore
+\[
+ p_{1+\eta}\ge p_1
+  \prod_{j<A}\frac{j+1}{j+1+\eta}\ge A^{-\eta}p_1.
+\]
+For $d=1$ the product is $1/A$. If $p_j=j(j+1)/n$, then
+$G_j(1)=\lceil E_j/[-\log(1-p_j)]\rceil$ is an exact coupling and
+\[
+ \sum_{j<A}G_j(1)
+ \le n\sum_{j<A}\frac{E_j}{j(j+1)}+(A-1)
+ \le nZ_\infty+(A-1).
+\]
+Writing $w=(t_0-A)/n>0$, \eqref{seed:q2:cdf} yields
+\begin{equation}
+ p_1\ge\frac2A\sqrt{\pi/w}\,e^{-C/w},\qquad
+ \log((n-m)p_1)\ge\frac{\delta}{3C}\sqrt\ell-O(\log\ell)
+ \longrightarrow\infty.
+ \label{seed:q2:reference-mass}
+\end{equation}
+The ceiling cost of $A$ full rounds and the actual cohort size $n-m$
+have both been retained.
+
+Let $Z$ be the number of successful modified witnesses. The one- and
+two-witness bounds imply
+\[
+ \E Z\ge(n-m)e^{-\varepsilon_n}A^{-\eta}p_1,\qquad
+ \E Z^2\le(n-m)e^{\varepsilon_n}p_1
+             +(n-m)(n-m-1)e^{\varepsilon_n}p_1^2.
+\]
+Cauchy--Schwarz consequently gives
+\begin{equation}
+ \PP(Z=0)\le3\varepsilon_n+2\eta\log A+\frac1{(n-m)p_1}=o(1).
+ \label{seed:q2:second-moment}
+\end{equation}
+If $\tau_A>t_0$ and $\mathcal G$ holds, there is no switch before
+$t_0$ and no witness can have succeeded. Thus
+$\PP(\tau_A>t_0)\le\PP(Z=0)+\PP(\mathcal G^c)=o(1)$.
+The ordinary bulk failure is paid once, after amplification to this
+global event, not subtracted from a rare individual success.
+
+It remains to grow from $A$ to $L$ while retaining actual departures.
+Apply the conditional finite stage estimates
+\eqref{dc:eq:bernstein}--\eqref{dc:eq:growthtime} with $d=2$ and
+$A_*=A=\lceil\ell^2\rceil\ge8$. At the bounded observed stop
+$\tau_A\wedge t_0$, on $\{\tau_A\le t_0\}$, no stage is needed if
+$L$ has already been reached. Otherwise choose the least-index label
+of count at least $A$, starting in its actual containing dyadic interval;
+an observed $D>2$ is charged to $\mathcal G^c$. Each stage retains its
+full entering row, with any-label $L$ and then bulk exits taking priority.
+After an upper exit skip all levels crossed by the actual overshoot.
+Thus at most $d_* =\lceil\log_2(L/A)\rceil$ stages are used, with total
+deadlines at most $32n/A+d_*$ and total conditional bad-stage probability
+at most $d_*e^{-A/820}$. Put
+\[
+ R_n=\lceil32n/A\rceil+d_*=O(n/\ell^2)=o(v),
+ \qquad d_*e^{-A/820}=o(1).
+\]
+Eventually $t_0+R_n<H$. On $\mathcal G$, $D\le1+\eta\le2$
+through the full $\tau_L$ row, so no strict pre-$\tau_L$ bulk exit
+can occur in this interval. The preceding witness estimate therefore gives
+\[
+ \PP(\tau_L>t_0+R_n)
+ \le\PP(Z=0)+\PP(\mathcal G^c)+d_*e^{-A/820}=o(1).
+\]
+These are conditional observed-history stage estimates followed by a union
+bound; no update is conditioned on future bulk safety, and the bulk event
+is paid once.
+
+At the bounded observed stop $\tau_L\wedge(t_0+R_n)$, on the event
+that $L$ has been hit, the actual maximum is at least $L$. Apply
+Proposition~\ref{prop:publictime} at that full state, giving an additional
+\[
+ Q_L=\lceil C_{\rm P}n\ell/L\rceil=O(n/\ell^9)=o(v)
+\]
+with failure at most $n^{-2}$. Since $R_n+Q_L\le2\delta v/3$
+eventually, $\PP(T>Ca+\delta v)=o(1)$. Also $\tau_L\le T$,
+which proves \eqref{seed:q2:late-background}.
+\end{proof}
+
+\subsection{A seed clock that retains the effect of departures}
+
+\begin{aplemma}[The stopped seed clock]
+\label{seed:q2:clock}
+There is an actual-history auxiliary clock $\tau^*$ such that
+\begin{equation}
+ \frac{\tau^*-Ca}{v}\ \Longrightarrow\
+ G,\qquad G\sim\operatorname{Normal}(-C^2y,C^3/3).
+ \label{seed:q2:clock-limit}
+\end{equation}
+It agrees with an actual seed $B$ hit until the full-row exits specified
+in the proof, with coupling failure probability $o(1)$. No agreement
+with the actual seed after an independent continuation is claimed.
+\end{aplemma}
+\begin{proof}
+Put $a_0=\lfloor m/2\rfloor$, $H_0=\lceil3n/m\rceil$, and
+$\sigma_0=\min\{\tau_L,\inf\{t:D_t>1+\eta\}\}$.
+Eventually $2\le a_0<m<B$ and $H_0<H$. Start an auxiliary count
+$X_0=m$ in actual-coupled mode. At an unabsorbed state $a_0<j<B$,
+use the actual $I,E$ in \eqref{seed:q2:row}. If $I+E\le1$ use its
+increment $I-E$; if $I+E\ge2$ use increment zero, record a coupling
+failure, and switch to auxiliary mode for subsequent rows. First
+absorb at $a_0$ or $B$ after the update. If not absorbed, also switch
+on an actual entry into $\sigma_0$. Thus the full common-exit row is
+retained and a simultaneous seed $B$ hit has priority.
+
+In auxiliary mode draw fresh independent variables
+\begin{equation}
+ I\sim\Bin(n-j,j^2/n^2),\qquad
+ E\sim\Bin(j,1/n-j^2/n^2),
+ \label{seed:q2:aux-row}
+\end{equation}
+and again replace the increment by zero when $I+E\ge2$.
+The second parameter is nonnegative since $B^2<n$. The new draws are
+independent of the population's future; the population continues with
+its original rule. Absorb at $a_0,B$ and stop all moves at $H_0$.
+With the augmented filtration the exact nearest-neighbor kernel is
+\begin{equation}
+ p_+(j,d)=\PP(I=1,E=0),\quad p_-(j,d)=\PP(I=0,E=1),\quad
+ p_0=1-p_+-p_-,
+ \label{seed:q2:nearest}
+\end{equation}
+for a predictable $d\in[1,2]$: the observed $D_t\le1+\eta$ before
+switching, and $1$ after. This kernel also holds on the row detecting
+a failure or common exit. It is never conditioned on avoiding that exit.
+
+Before failure the actual seed and $X$ agree. The sum $I+E$ has mean
+at most a constant times $B^2/n$. Its second factorial moment is at
+most its squared mean, since it is a sum of independent Bernoulli
+variables. Hence the total probability of a coupling failure in
+actual mode through $H_0$ is at most
+\begin{equation}
+ O(H_0B^4/n^2)=O(\ell^{10}/n)=o(1).
+ \label{seed:q2:coupling-error}
+\end{equation}
+Let $\sigma$ be the first hit of $\{a_0,B\}$, capped at $H_0$.
+Define $\tau^*$ to be the $B$ hit if that occurs by $H_0$ before
+$a_0$; otherwise set $\tau^*=H_0$.
+
+We derive the reciprocal drift and variance uniformly over the full
+predictable environment. Write
+\[
+ \mu_I=j^2/n-j^3/n^2,\quad \mu_E=jd/n-j^3/n^2,\quad
+ \lambda_j=\mu_I+\mu_E=O(j^2/n).
+\]
+The probability of exactly one Bernoulli success differs from the sum
+of its success probabilities by at most that sum times the total
+mean. Consequently
+\[
+ |p_+-\mu_I|\le\mu_I\lambda_j,\qquad
+ |p_--\mu_E|\le\mu_E\lambda_j.
+\]
+For $g(j)=1/j$ its two nonzero increments are
+$-1/[j(j+1)]$ and $1/[j(j-1)]$. Replacing $p_+,p_-$ by
+$\mu_I,\mu_E$ in the drift costs $O(j^2/n^2)$, and the resulting
+principal expression is exactly
+\[
+ -\frac1n+\frac1{n(j+1)}+\frac d{n(j-1)}
+           -\frac{2j^2}{n^2(j^2-1)}.
+\]
+Thus, uniformly for $a_0<j<B$ and $d\in[1,2]$,
+\begin{align}
+ \beta(j,d):=\E[\Delta g\mid\Fil_t]
+  &=-1/n+r(j,d),&
+ |r(j,d)|&\le c_1/(nm)+c_1B^2/n^2,
+ \label{seed:q2:reciprocal-drift}\\
+ \gamma(j,d):=\Var(\Delta g\mid\Fil_t)
+  &=\frac1{nj^2}\{1+O(1/m+B^2/n)\},&
+ \gamma(j,d)&\le c_1/(nm^2).
+ \label{seed:q2:reciprocal-var}
+\end{align}
+Here and below $c_1$ denotes a fixed numerical bound, enlarged if
+needed, not the sharp coefficient $C$. To check the variance, replacing
+the probabilities in the second raw moment costs $O(n^{-2})$.
+The incoming term is $1/[n(j+1)^2]-j/[n^2(j+1)^2]$; the outgoing
+term is relatively $O(1/j)$. Subtracting the squared conditional mean
+costs another $O(n^{-2})$, proving the displayed relative error.
+
+Let $M_t$ have differences
+$\ind_{\{t<\sigma\}}(g(X_{t+1})-g(X_t)-\beta(X_t,d_t))$.
+For all $t\le H_0$,
+\begin{equation}
+ \frac1{X_{t\wedge\sigma}}=
+ \frac1m-\frac{t\wedge\sigma}{n}+R_t+M_t,
+ \qquad \sup_t|R_t|\le c_1(m^{-2}+B^2/(nm)).
+ \label{seed:q2:reciprocal-decomp}
+\end{equation}
+The variance bound gives $\E M_{H_0}^2\le c_1/m^3$. Doob's
+inequality and \eqref{seed:q2:reciprocal-decomp} therefore imply
+\begin{equation}
+ \sup_{t\le H_0}\left|
+ \frac m{X_{t\wedge\sigma}}-1+\frac{m(t\wedge\sigma)}n
+ \right|\ \xrightarrow{\PP}\ 0.
+ \label{seed:q2:fluid}
+\end{equation}
+An $a_0$ hit would put the first term near $2$, although
+$1-m\sigma/n\le1$. If no endpoint is reached by $H_0$, the latter
+expression is near $-2$, although the reciprocal is positive.
+Both contradict \eqref{seed:q2:fluid} outside probability $o(1)$.
+Thus $\sigma$ is a $B$ hit before $H_0$ with probability tending to
+one, and, since $m/B\to0$,
+\begin{equation}
+ m\tau^*/n\xrightarrow{\PP}1.
+ \label{seed:q2:clock-fluid}
+\end{equation}
+This endpoint conclusion precedes any central limit theorem.
+
+The predictable bracket of $m^{3/2}M_{H_0}$ is
+\begin{equation}
+ V_n=(1+o(1))\sum_{t<\sigma}\frac mn
+                          \left(\frac m{X_t}\right)^2
+       \xrightarrow{\PP}\int_0^1(1-u)^2\,du=\frac13.
+ \label{seed:q2:bracket}
+\end{equation}
+Indeed $u_t=mt/n$ has vanishing mesh, the stopping endpoint tends
+to $1$ by \eqref{seed:q2:clock-fluid}, and \eqref{seed:q2:fluid}
+approximates the summands uniformly. Before stopping, $m/X_t\le2$;
+the scaled horizon is at most $3+o(1)$. These deterministic bounds
+both justify the stopped Riemann sum and give $V_n\le c_1$.
+Every normalized centered increment is at most $c_1/\sqrt m$.
+
+For completeness the bounded-increment martingale CLT needed here
+follows directly from characteristic functions. For centered increments
+$Y_t$ with $|Y_t|\le\epsilon_n\to0$, total bracket $V_n\le c_1$
+and $V_n\to\sigma_*^2$ in probability, let
+$\phi_t=\E[e^{i\theta Y_t}\mid\Fil_t]$. Taylor's formula gives
+\[
+ \phi_t=1-\tfrac12\theta^2\E[Y_t^2\mid\Fil_t]
+          +O_\theta(\epsilon_n\E[Y_t^2\mid\Fil_t]).
+\]
+Since the sum of squared conditional variances is at most
+$\epsilon_n^2c_1$, the product of the $\phi_t$ differs uniformly by
+$o(1)$ from $e^{-\theta^2V_n/2}$. For large $n$ all factors are
+nonzero, and
+$e^{i\theta\sum_{s<t}Y_s}/\prod_{s<t}\phi_s$ is a complex
+martingale of mean one and uniformly bounded absolute value. The
+product converges in $L^1$ to the deterministic value
+$e^{-\theta^2\sigma_*^2/2}$, so multiplication by that bounded
+martingale proves convergence of the characteristic function.
+Applied to \eqref{seed:q2:bracket}, this proves
+$m^{3/2}M_{H_0}\Longrightarrow\operatorname{Normal}(0,1/3)$.
+
+At a successful $B$ hit, \eqref{seed:q2:reciprocal-decomp} yields
+\[
+ m^{3/2}(\tau^*/n-1/m)
+   =m^{3/2}M_{H_0}+m^{3/2}R_\sigma-m^{3/2}/B.
+\]
+The last terms vanish, since
+$m^{3/2}\sup|R|=O(m^{-1/2}+B^2\sqrt m/n)=o(1)$ and
+$m^{3/2}/B=o(1)$. Failure has probability $o(1)$ and its assigned
+clock value does not affect convergence in distribution. Finally
+\[
+ n/m=Ca-C^2yv+o(v),\qquad n/m^{3/2}=C^{3/2}v(1+o(1)),
+\]
+which proves \eqref{seed:q2:clock-limit}. This calculation retains
+the actual departure drift; its clock correction $O(n/m^2)$ is
+$o(v)$, not silently set equal to zero.
+\end{proof}
+
+\subsection{From an observed crossing to the actual winner}
+
+\begin{aplemma}[Uniform finishing and exclusion at observed states]
+\label{seed:q2:finishing}
+At any actual stopping time at which the seed has count $B$ and every
+rival has count below $A$, the conditional seed-loss probability is
+at most $\epsilon_n\to0$, uniformly over those states. Remaining
+consensus time exceeds
+\begin{equation}
+ Q_B=\lceil C_{\rm P}n\ell/B\rceil=O(n/\ell^{7/4})=o(v)
+ \label{seed:q2:QB}
+\end{equation}
+with conditional probability at most $n^{-2}$.
+At an actual $\tau_L$ state where the seed has count below $B$,
+the conditional probability of eventual seed victory is at most
+\begin{equation}
+ n^{-2}+Q_LB^2/n=o(1),\qquad
+ Q_L=\lceil C_{\rm P}n\ell/L\rceil.
+ \label{seed:q2:late-seed-exclusion}
+\end{equation}
+\end{aplemma}
+\begin{proof}
+For the first family of states,
+\[
+ B/\ell^2\longrightarrow\infty,\qquad
+ (B-A)/\sqrt{B\ell}\longrightarrow\infty.
+\]
+The public plurality theorem is uniform on this family: otherwise
+select a state with loss probability bounded below along a subsequence,
+and arbitrary eligible states at the other $n$. This deterministic
+sequence satisfies both diverging conditions and contradicts that
+theorem. The public time theorem gives \eqref{seed:q2:QB} independently.
+Conditional application of these state-wise bounds at the observed
+stop and integration give joint-event bounds, without conditioning on
+subsequent victory. The choice $B=\lceil\ell^{11/4}\rceil$ is useful:
+$B=\ell^{5/2}$ would leave only an $O(v)$ public completion budget.
+
+For the second family, the actual maximum is at least $L$, including
+any overshoot, so completion within $Q_L$ fails with probability at
+most $n^{-2}$. Before its first incoming adoption the seed can only
+shrink. Its incoming-adoption probability in each such row is at most
+$B^2/n$. A stopped union bound over $Q_L$ rows therefore gives
+\[
+ \PP(\text{an incoming seed adoption within }Q_L\mid\Fil_{\tau_L})
+ \le Q_LB^2/n=O(\ell^{-7/2}).
+\]
+Without an incoming adoption a seed starting below $B<n$ cannot become
+the consensus label. This proves \eqref{seed:q2:late-seed-exclusion}
+without requiring a unique rival or specifying its identity.
+\end{proof}
+
+\begin{proof}[Proof of Theorem~\ref{seed:critical} for $q=2$]
+Fix $\delta>0$. Outside the bulk failure, early rival hit, and coupling
+failure events in Lemmas~\ref{seed:q2:bulk}, \ref{seed:q2:background}
+and \ref{seed:q2:clock}, a hybrid-clock hit
+$\tau^*\le t_-(\delta)$ is an actual seed $B$ crossing with all
+rivals below $A$. To verify this, a common switch cannot be caused by
+a bulk exit before $\tau_L$ on $\mathcal G$. A rival-caused $L$ hit
+before $t_-(\delta)$ would entail a rival $A$ hit and is excluded.
+A seed $L$ hit before its $B$ hit would require a multiple-change
+failure while it is being tracked. The entering row is retained and
+$B$ has priority. Also the failure-clock value $H_0$ exceeds
+$t_-(\delta)$ for large $n$. Thus the first bound in
+Lemma~\ref{seed:q2:finishing}, applied at this actual stopping state
+before any future intersection, gives
+\begin{equation}
+ \PP(\tau^*\le t_-(\delta),\ W=0)=o(1).
+ \label{seed:q2:early-win}
+\end{equation}
+The independent time bound there also supplies the $o(v)$ continuation,
+although the winner conclusion alone needs only
+\eqref{seed:q2:early-win}.
+
+Conversely set $t_+(\delta)=\lceil Ca+\delta v\rceil$.
+By Lemma~\ref{seed:q2:background}, $\tau_L\le t_+(\delta/2)$
+outside probability $o(1)$. Also remove the lower-exit or horizon-failure
+event in the proof of Lemma~\ref{seed:q2:clock}, whose probability is
+$o(1)$. On the remaining event, on $\mathcal G$, and without coupling
+failure, if $\tau^*>t_+(\delta)$ then the actual seed has not reached
+$B$ by $\tau_L$. Before the common exit it agrees with the auxiliary
+chain, and a target hit has priority on the common crossing row.
+Its actual count at $\tau_L$ is therefore below $B$.
+The second state-wise bound in Lemma~\ref{seed:q2:finishing} gives
+\begin{equation}
+ \PP(\tau^*>t_+(\delta),\ W=1)=o(1).
+ \label{seed:q2:late-loss}
+\end{equation}
+Formally, bound the larger actual event
+$\{N_{\rm seed}(\tau_L)<B,\ W=1\}$ before intersecting with the
+future hybrid-clock event. This avoids conditioning a transition law
+on the later value of that clock.
+
+Writing $G_n=(\tau^*-Ca)/v$, the normal limit and
+\eqref{seed:q2:early-win}--\eqref{seed:q2:late-loss} show
+\[
+ \PP(G\le-\delta)\le\liminf_n\PP(W=1)
+ \le\limsup_n\PP(W=1)\le\PP(G\le\delta).
+\]
+Integer floors and ceilings change the scaled thresholds by $o(1)$.
+Letting $\delta\downarrow0$ and using the continuous normal density,
+\[
+ \PP(W=1)\longrightarrow\PP(G<0)
+   =\Phi(y\sqrt{3C})=\Phi(y\sqrt{3/\kappa}).
+\]
+For $y=r\sqrt{\kappa/3}$ this is $\Phi(r)$, as stated.
+\end{proof}
+
+\begin{apremark}
+This proof is sequence-wise for fixed $y$ and permits the stated
+$o(\sqrt\ell)$ seed rounding. It supplies neither a finite-$n$ error
+rate nor critical-scale moment convergence. Its auxiliary clock after
+a common exit is only a calculation device. Neither the seed and
+background histories nor the selected actual witness paths have been
+assumed independent.
+\end{apremark}

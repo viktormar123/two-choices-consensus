@@ -1,0 +1,145 @@
+\section{Applying the transfer to a compact profile}
+\label{app:section}
+
+We now prove Theorem~\ref{app:theorem}. Use the characteristic functions
+$A(h)$, $u(h)$, $x_z(u)$ and $d(u)$ from Section~\ref{cc:section} for the
+limiting holder measure $\nu$. Write $u_*$ for the natural endpoint at
+$h=\beta^{-b}$. The largest initial group imposes a possibly earlier
+boundary
+\[
+ u_B=\begin{cases}
+       u(B^{-b}),&B>\beta,\\
+       u_*,&B=\beta.
+      \end{cases}
+\]
+The deterministic trajectory $x_B$ is used only for $u<u_B$. If
+$B>\beta$, then $A(B^{-b})$ is finite and $x_B(u)\to\infty$ as
+$u\uparrow u_B$. The natural norm is an average of $x_z^b$ over the
+current holder measure, so $d\le x_\beta^b\le x_B^b$ and $x_B$ is
+nondecreasing.
+
+\subsection{Checking the deterministic centers without a dimension factor}
+\label{app:centers}
+Let $\beta_i(t)$ and $\overline D_t$ be the exact discrete centers in
+Section~\ref{mc:section}. For every fixed $U<u_B$, we claim that there
+is a fixed $K_U$ with
+\begin{equation}
+ \max_{i,t\le\lfloor Ua_n\rfloor}\beta_i(t)\le K_U\ell,
+ \qquad
+ \sup_{t\le\lfloor Ua_n\rfloor}
+ \left|\frac{\overline D_t}{\ell^b}-d(t/a_n)\right|\longrightarrow0.
+ \label{app:centerbound}
+\end{equation}
+For an initially largest label chosen by deterministic tie-breaking,
+\begin{equation}
+ \sup_{t\le\lfloor Ua_n\rfloor}
+ \left|\frac{\beta_{i_*}(t)}\ell-x_B(t/a_n)\right|
+                  \longrightarrow0.
+ \label{app:largestcenter}
+\end{equation}
+
+Apply Lemma~\ref{scn:population} with $q\ge3$ and the limiting
+pair $(B,\nu)$. Its characteristic parameter $r$ is the $h$ used here,
+and $F_\nu=A$, $X_\nu(z,u)=x_z(u)$, $d_\nu=d$.
+With scaled counts $x_i=\beta_i/\ell$, the weights are $\ell/n$
+and the Euler time step is $(\ell/n)^b=1/a_n$. In particular,
+$D_q(x)=\overline D/\ell^b$, and its recursion is exactly the
+discrete-center recursion in Section~\ref{mc:section}.
+The common lemma proves \eqref{app:centerbound} and
+\eqref{app:largestcenter}, positivity and exact mass conservation
+through the larger grid $\lceil Ua_n\rceil+1$. It includes the
+selected initial maximum even when that label carries vanishing
+holder mass. No lower bound on individual initial counts is needed.
+
+\subsection{The controlled path finishes before the outlier boundary}
+\label{app:controlfirst}
+Let $\tau_z$ be the controlled explosion time from
+Theorem~\ref{cc:theorem}. First suppose $\tau_z<u_B$.
+Fix $\eta>0$, and put $\zeta=\eta/4$. The fixed-radius completion bound
+in Corollary~\ref{tr:completion} supplies a finite $R_\zeta$.
+Choose a fixed
+\[
+ R>\max\{R_\zeta,B+2,\beta+2,2\},
+ \qquad \tau_z<U<\min\{u_B,C_q\}.
+\]
+Let $t_R<\tau_z$ be the controlled path's first hit of $3R$.
+On this finite prefix its optimizing momentum is bounded and continuous.
+Its action is at most the fixed number $I_q(\beta)<1$.
+Choose
+\[
+ I_q(\beta)<\rho_0<\rho_1<\rho<1.
+\]
+The finite-prefix stability proved in Section~\ref{cc:section} allows a
+fixed $\delta\in(0,\beta/2)$ so that, with the same momentum but initial
+value $\beta-\delta$, the controlled path remains between $\beta/2$
+and $4R$, ends above $2R$ at $t_R$, and has action below $\rho_0$.
+Only after these choices let $n\to\infty$, with
+\[
+ j_0=\lfloor(\beta-\delta)\ell\rfloor,\quad
+ J=\lceil R\ell\rceil,\quad H=\lceil t_Ra_n\rceil,
+ \quad d_t=\overline D_t+\ell^{b-1/8}+1\quad(0\le t\le H).
+\]
+All initial counts are below $J$ eventually. The limiting holder mass
+in $(\beta-\delta/2,\infty)$ is positive by the definition of the support
+edge. Weak convergence gives a fixed positive lower bound for the finite
+holder mass in that open set. Each such label has at most $(B+1)\ell$
+holders. Consequently at least $c_\delta n/\ell$ deterministic labels
+start above $j_0$. No atom at $\beta$ is needed.
+
+Equation~\eqref{app:centerbound} gives the deterministic envelope
+convergence required by the transfer lemma. The function $d(u)$ is
+positive and bounded away from zero on the fixed interval. Apply the
+moving-center theorem with its exponent $p=4$. Since $J<A=\lceil\ell^4\rceil$
+for large $n$, a strict envelope exit before the genuine $J$-hit is also
+before the $A$-hit. At that same observed time it violates the moving-center
+norm bound. Thus its probability is $o(1)$, including the full entering row.
+
+The population-transfer theorem of Section~\ref{tr:section} now gives
+\[
+ \Pr(\tau_J>H)=o(1),
+ \qquad \tau_J=\inf\{t:\max_i N_i(t)\ge J\}.
+\]
+Restart the completion bound at $\theta=\tau_J\wedge H$, only on the
+$\mathcal F_\theta$-measurable event $\tau_J\le H$. The actual maximum
+then satisfies the completion hypothesis. Integrating its uniform error,
+\[
+ \Pr\{T>H+\lceil\zeta a_n\rceil\}=o(1).
+\]
+Since $H/a_n=t_R+o(1)<\tau_z\le t_q(\beta)$, this proves the claimed
+bound with room for the integer roundings.
+
+\subsection{An initially rare outlier reaches the target first}
+\label{app:outlier}
+The remaining case has $B>\beta$ and $u_B\le\tau_z$. Equality is included
+here. Choose the same $\zeta=\eta/4$ and a fixed
+$R>\max\{R_\zeta,B+2,2\}$. Because $x_B$ diverges at $u_B$, there is a
+fixed $U_R<u_B$ with $x_B(U_R)>2R$. Set
+\[
+ H_R=\lfloor U_Ra_n\rfloor,\qquad J=\lceil R\ell\rceil.
+\]
+Select an initially largest label by deterministic tie-breaking.
+The deterministic center estimates above and the prescribed-label
+part of the moving-center theorem imply, except on an event of
+probability $o(1)$, either $\tau_A\le H_R$ or $N_{i_*}(H_R)\ge J$. In the first case the actual first $J$-hit obeys
+$\tau_J\le\tau_A\le H_R$. The second case also implies $\tau_J\le H_R$.
+We make no assertion that a group stays large at $H_R$ after an earlier hit.
+
+Apply the completion bound at $\theta=\tau_J\wedge H_R$ on its genuine
+hit event. This gives
+\[
+ \Pr\{T>H_R+\lceil\zeta a_n\rceil\}=o(1).
+\]
+Since $U_R<u_B\le\tau_z\le t_q(\beta)$, the desired upper bound follows.
+If $B=\beta$, the deterministic control theorem puts $\tau_z$ strictly
+before $u_*$ when finite, and at a finite time when $u_*=\infty$.
+That case was already covered by Section~\ref{app:controlfirst}.
+The two cases exhaust the initial profiles and prove
+Theorem~\ref{app:theorem}.\qed
+
+\paragraph{Role in the full sharp bound.}
+This theorem gives the positive-holder-mass case of the all-profile
+assembly in Section~\ref{main:section}. The other cases use
+Theorem~\ref{lt:large} and Proposition~\ref{vh:upper}. Once the
+all-state probability bound is established, the Markov restart in
+Section~\ref{ub:moments} supplies moments. The present profile-wise
+convergence-in-probability statement alone would not imply them.

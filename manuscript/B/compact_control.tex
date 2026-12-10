@@ -1,0 +1,99 @@
+\section{Deterministic control of a compact holder profile}
+\label{cc:section}
+
+The common argument in Section~\ref{q2:controlsection} applies here with
+$q\ge3$ fixed. We give its formulas in the notation used in this appendix.
+Let $\nu$ be a holder-weighted probability measure on a bounded interval
+$[0,B]$ with support endpoint $\beta>0$. No density or endpoint atom is
+required, and an atom at zero is retained. Put $b=q-1$. In the common
+construction, substitute $m=b$, $a=\beta$, $F=A$, and $E=E_*$, where
+\begin{equation}\label{cc:normalization}
+ J_q=\frac{\pi}{q\sin(\pi/q)},\qquad E_*=(bJ_q)^{-q},\qquad C_q=b^bJ_q^q.
+\end{equation}
+For $0\le h<\beta^{-b}$ the characteristic time and its inverse are
+\begin{equation}\label{cc:characteristic-time}
+ A(h)=\int(1-h\xi^b)^{-1/b}\nu(d\xi),\qquad
+ u(h)=\frac1b\int_0^h A(s)^b\,ds,\qquad
+ u_* =\lim_{h\uparrow\beta^{-b}}u(h),\qquad h=h(u).
+\end{equation}
+The coordinates and their holder weights are
+\begin{equation}\label{cc:characteristics}
+ w_\xi=\frac1{A(h)(1-h\xi^b)^{1/b}},\qquad
+ x_\xi=\xi w_\xi,\qquad d=\frac{bA'(h)}{A(h)^q},\qquad x=x_\beta.
+\end{equation}
+The same formula defines an ambient coordinate $x_\xi$ for $\xi>\beta$
+only while $h\xi^b<1$; the holder normalization and the bound
+$d\le x_\beta^b$ use the $\nu$-supported coordinates.
+Thus $w_\xi\nu(d\xi)$ is a probability measure, with zero atom
+$\nu(\{0\})/A(h)$. Equations~\eqref{sc:natural} give
+\[
+ d=\int x_\xi^b w_\xi\nu(d\xi),\qquad
+ x_\xi'=x_\xi(x_\xi^b-d),\qquad 0<d\le x^b,\qquad x\ge\beta.
+\]
+All coefficients and their derivatives are bounded on a compact interval
+before $u_*$. The endpoint conclusions, including a possible finite
+$u_*$, are proved in \eqref{sc:edge}--\eqref{sc:endpoint-integral}.
+
+Use the same Hamiltonian and action as in the common proof,
+\begin{equation}\label{cc:hamiltonian}
+ H_d(z,p)=z^q(e^p-1)+dz(e^{-p}-1),\qquad
+ L_d(z,w)=\sup_{p\in\mathbb R}\{pw-H_d(z,p)\}.
+\end{equation}
+Set $c=b\beta^b$ and $R=E_*/c$. The bounds become
+\begin{align}
+ t_q(\beta)&=\int_0^R\frac{dv}{v^q+E_*}
+                 +\int_R^\infty\frac{dv}{v^q+cv},\label{cc:time-bound}\\
+ I_q(\beta)&=\int_0^R\left[\log(1+E_*/v^q)
+                        -\frac{E_*}{v^q+E_*}\right]dv.\label{cc:action-bound}
+\end{align}
+
+\begin{aptheorem}[Controlled growth of a compact holder profile]
+\label{cc:theorem}
+For the characteristics \eqref{cc:characteristics}, there is a strictly
+increasing controlled path \(z\), starting at \(z(0)=\beta\), with
+explosion time \(\tau_z\) satisfying
+\begin{equation}
+  0<\tau_z\leq t_q(\beta)<C_q,\qquad
+  \tau_z<u_*\quad\text{if }u_*<\infty.
+  \label{cc:strict-time}
+\end{equation}
+Every finite prefix of this same path satisfies
+\begin{equation}
+  0\leq \int_0^t L_{d(u)}(z(u),z'(u))\,du
+       \leq I_q(\beta)<1,\qquad 0\leq t<\tau_z.
+  \label{cc:strict-action}
+\end{equation}
+On each such prefix, the unique maximizing momentum in
+\eqref{cc:hamiltonian} is a bounded continuous nonnegative function.
+\end{aptheorem}
+\begin{proof}
+This is Theorem~\ref{sc:control} under the stated substitutions. Its path
+is $z=x+v$, where
+\begin{equation}\label{cc:controlled-ode}
+ v'=v^q+\max\{E_*,(x+v)^q-x^q-v^q-dv\},\qquad v(0)=0.
+\end{equation}
+The proof there excludes termination at a finite natural endpoint,
+compares the explosion time with \eqref{cc:time-bound}, and bounds every
+prefix action by \eqref{cc:action-bound}. The maximizing momentum is
+exactly \eqref{sc:momentum}.
+\end{proof}
+
+\paragraph{Using a bounded prefix.}
+Choose $\tau_z<U<\min\{u_*,C_q\}$. For fixed $K>\beta$, let $t_K$
+be the first time $z=K$, and retain its momentum $p_K$ on $[0,t_K]$.
+Lemma~\ref{sc:stability} applies with $a=\beta$. For
+$I_q(\beta)<\rho<1$, sufficiently small continuous perturbations of $d$
+and of the initial point preserve existence on this interval, a lower
+bound $\beta/2$, uniform convergence to $z$, endpoint $K+o(1)$, and
+action below $\rho$. The same perturbed coefficient must be used in
+the tilted equation and in the action. In particular this holds for
+initial value $\beta-\delta$ and the unchanged $d$ as $\delta\downarrow0$,
+with path error $O_K(\delta)$. The tolerance may depend on $K$.
+
+An endpoint $K+o(1)$ need not reach $K$. A prescribed target is therefore
+handled by choosing a strictly larger fixed prefix radius first.
+Every interval $[\beta-\delta,\beta]$ has positive $\nu$-mass for
+$\delta>0$. This is only a support fact. No uniform positive time or
+action gap as $\beta\downarrow0$ is claimed. The separate population
+transfer below is still needed to count successful labels, control the
+actual norm and bound consensus time.

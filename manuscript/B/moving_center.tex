@@ -1,0 +1,502 @@
+\section{Tracking deterministic moving centers}
+\label{mc:section}
+
+The deterministic mean map provides a useful reference for the population,
+even though its iterates are not the unconditional means of the random
+counts.  This section controls the difference between the actual collision
+norm and that reference until the first polylogarithmic support is reached.
+An estimate for one label chosen initially is obtained at the same time.
+The argument allows a small number of labels to grow unusually quickly;
+it controls their aggregate contribution rather than excluding every such
+label.
+
+Fix constants $K\geq1$, $U>0$, and $p>1$, in addition to the fixed integer
+$q\geq3$.  Recall that $b=q-1$, $\ell=\log n$, and $N=n^b$.  Set
+\begin{equation}
+ H=\left\lfloor\frac{UN}{\ell^b}\right\rfloor,
+ \qquad A=\lceil\ell^p\rceil,
+ \qquad \tau_A=\inf\{t\geq0:\max_i N_i(t)\geq A\}.
+ \label{mc:horizon}
+\end{equation}
+All times in this section are integers.  Index the initially present
+labels by $1,\ldots,k$, write their positive initial counts as
+$c_1,\ldots,c_k$, and retain their coordinates after extinction.  Thus
+$k\leq n$ and $\sum_i c_i=n$.  Define the deterministic centers by
+\begin{align}
+ \beta_i(0)&=c_i,
+ &\overline D_t&=\frac1n\sum_i\beta_i(t)^q,
+ \notag\\
+ \beta_i(t+1)&=\beta_i(t)
+   +\frac{\beta_i(t)\bigl(\beta_i(t)^b-\overline D_t\bigr)}{N}.
+ \label{mc:centers}
+\end{align}
+The hypothesis on this reference path is
+\begin{equation}
+ \max_{i,\,0\leq t\leq H}\beta_i(t)\leq K\ell.
+ \label{mc:bounded-centers}
+\end{equation}
+In particular, this hypothesis must be verified on the deterministic
+horizon of each application.  Introduce
+\begin{equation}
+ e_i(t)=N_i(t)-\beta_i(t),\qquad
+ V_t=\frac1n\sum_i e_i(t)^2,\qquad
+ w_n=\ell^{b-1/8}.
+ \label{mc:errors}
+\end{equation}
+
+\begin{aptheorem}[Moving-center population tube]
+\label{mc:theorem}
+There are constants $C,c,C_{\mathrm{tr}},c_{\mathrm{tr}}>0$ and an onset,
+depending only on $q,K,U,p$, with the following property.  For every
+initial profile satisfying \eqref{mc:bounded-centers} and every sufficiently
+large $n$, define
+\begin{equation}
+ \varepsilon_n=
+ C\ell^{-1/2}
+ +C A^q\ell^{-b+1/8}n^{-c}
+ +n(H+1)\left(\frac{\mathrm e A^b}{N}\right)^A.
+ \label{mc:epsilon}
+\end{equation}
+Then
+\begin{equation}
+ \mathbb P\left(
+   \max_{0\leq t\leq H}
+   \left|D_{t\wedge\tau_A}-\overline D_{t\wedge\tau_A}\right|
+       >w_n\right)\leq\varepsilon_n.
+ \label{mc:tube}
+\end{equation}
+Moreover, for any one label $i$ chosen from the initial configuration,
+\begin{equation}
+ \mathbb P\left(
+   \max_{0\leq t\leq H}
+   \left|N_i(t\wedge\tau_A)-\beta_i(t\wedge\tau_A)\right|
+      >C_{\mathrm{tr}}\ell^{7/8}\right)
+ \leq\varepsilon_n+2\exp(-c_{\mathrm{tr}}\ell^{3/4}).
+ \label{mc:tracking}
+\end{equation}
+The constants are uniform in the initial profile and in the initially
+chosen label.  The whole row entering $\tau_A$ is included in both
+conclusions, and each center is evaluated at the same stopped time as
+its actual count.
+\end{aptheorem}
+
+The second and third terms of \eqref{mc:epsilon} are smaller than every
+fixed inverse power of $\ell$.  Consequently
+\eqref{mc:tube} gives a stopped norm error $o(\ell^b)$ in probability,
+and \eqref{mc:tracking} gives an error $o(\ell)$ for one prescribed label.
+There is no restriction on the number of labels or the number of initial
+size classes, and no positive lower bound on a center is required.
+
+\begin{proof}
+Throughout the proof, constants denoted by $C$ may increase from one
+display to the next and depend only on $q,K,U,p$.  All bounds are for
+sufficiently large $n$, uniformly over the admissible initial profiles.
+Let $\mathcal F_t$ be the complete population history through time $t$.
+
+\paragraph{The centers and the exact row drift.}
+Suppose that the old centers are positive and have sum $n$.
+The sum of their increments in \eqref{mc:centers} is zero.  Furthermore,
+\[
+ \overline D_t\leq\max_i\beta_i(t)^b
+       \leq(K\ell)^b<N,
+\]
+so every multiplier $1+(\beta_i(t)^b-\overline D_t)/N$ is positive.
+Induction from the initial profile proves positivity and total mass $n$
+through time $H$.  Thus, on the entire deterministic horizon,
+\begin{align}
+ \overline D_t&\leq(K\ell)^b,
+ &\frac1n\sum_i\beta_i(t)^2&\leq K\ell,
+ \notag\\
+ \frac1n\sum_i\beta_i(t)^{2b}&\leq(K\ell)^{2b-1},
+ &\sum_i e_i(t)&=0,\qquad V_0=0.
+ \label{mc:center-identities}
+\end{align}
+These identities do not require $\beta_i(t)\geq1$.
+
+For a fixed label of old count $j=N_i(t)$, the incoming and departing
+updater sets are disjoint.  Conditional on $\mathcal F_t$, their counts
+are independent and satisfy
+\[
+ I_i(t)\sim\operatorname{Bin}\left(n-j,\frac{j^q}{n^q}\right),
+ \qquad
+ O_i(t)\sim\operatorname{Bin}\left(j,\frac{D_t}{N}-\frac{j^q}{n^q}\right),
+ \qquad
+ \Delta N_i(t)=I_i(t)-O_i(t).
+\]
+Write
+$g_i(t)=\mathbb E[\Delta N_i(t)\mid\mathcal F_t]$ and
+$\omega_i(t)=\operatorname{Var}(\Delta N_i(t)\mid\mathcal F_t)$.
+The binomial means and variances give
+\begin{equation}
+ g_i(t)=\frac{j(j^b-D_t)}{N},\qquad
+ \omega_i(t)\leq\frac{j(j^b+D_t)}{N},\qquad
+ \sum_i\omega_i(t)\leq\frac{2nD_t}{N}.
+ \label{mc:row-moments}
+\end{equation}
+The last bound uses $\sum_i j_i^q=nD_t$ and $\sum_i j_i=n$.
+No independence between different label counts is used.
+
+Let $\delta_i(t)=\mathbb E[\Delta e_i(t)\mid\mathcal F_t]$.
+Subtracting the next-center increment, and writing
+$\beta=\beta_i(t)$ and $e_i=e_i(t)$, yields the exact identity
+\begin{equation}
+ \delta_i(t)=
+ \frac{j^q-\beta^q-D_t e_i-\beta(D_t-\overline D_t)}{N}.
+ \label{mc:error-drift}
+\end{equation}
+In particular, the new error uses $\beta_i(t+1)$, not $\beta_i(t)$.
+Expanding its square therefore gives
+\begin{equation}
+ \mathbb E[V_{t+1}-V_t\mid\mathcal F_t]
+ =\frac2n\sum_i e_i(t)\delta_i(t)
+   +\frac1n\sum_i\delta_i(t)^2
+   +\frac1n\sum_i\omega_i(t).
+ \label{mc:energy-identity}
+\end{equation}
+
+\paragraph{A common stop and the probability of a local excursion.}
+Set
+\begin{align}
+ J&=\lceil(K+2)\ell\rceil,
+ \notag\\
+ \sigma_D&=\inf\{0\leq t\leq H:
+                    |D_t-\overline D_t|>w_n\},
+ \notag\\
+ \sigma_V&=\inf\{0\leq t\leq H:V_t\geq\sqrt\ell\},
+ \qquad
+ R=H\wedge\tau_A\wedge\sigma_D\wedge\sigma_V.
+ \label{mc:common-stop}
+\end{align}
+An empty infimum is infinity.  Initially all boundaries are strictly
+safe: $c_i\leq K\ell<J<A$, $V_0=0$, and $D_0=\overline D_0$.
+Every estimate below is imposed on an old state $t<R$; the new row is
+not truncated according to which boundary it crosses.
+
+For each original label define
+$\tau_{i,J}=\inf\{t\geq0:N_i(t)\geq J\}$ and
+$S_i=R\wedge\tau_{i,J}$.  At an old time $t<S_i$, the bounds
+$j<J$, $\beta\leq K\ell$, and
+$D_t\leq\overline D_t+w_n\leq C\ell^b$, together with the
+mean-value theorem and \eqref{mc:error-drift}, imply
+\begin{equation}
+ |\delta_i(t)|\leq\frac{C\ell^b}{N}|e_i(t)|
+                        +\frac{K\ell w_n}{N},
+ \qquad
+ \omega_i(t)\leq\frac{C\ell^q}{N}.
+ \label{mc:local-drift}
+\end{equation}
+The absolute value is necessary: the moving center has no fixed drift
+sign.
+
+Consider the stopped martingale
+\[
+ \mathcal M_i(t)=\sum_{s=0}^{t-1}\mathbf1_{\{s<S_i\}}
+                      \bigl(\Delta N_i(s)-g_i(s)\bigr),
+ \qquad 0\leq t\leq H.
+\]
+Reveal the complete updater outputs successively within each round.
+Conditional on the history before that row, the outputs are independent
+and their laws and the indicator $\mathbf1_{\{s<S_i\}}$ stay fixed.
+The centered focal contributions are therefore martingale differences
+of absolute value at most one. By \eqref{mc:local-drift}, their total
+predictable variance is at most
+$\sum_{s<H}\mathbf1_{\{s<S_i\}}\omega_i(s)\leq HC\ell^q/N\leq C\ell$.
+Their round-end sums are $\mathcal M_i(t)$.
+Scalar Freedman's inequality applied to both signs
+\cite[Theorem~1.1]{tropp-freedman} gives
+\begin{equation}
+ \mathbb P\left(\max_{0\leq t\leq H}|\mathcal M_i(t)|\geq x\right)
+ \leq2\exp\left\{-\frac{x^2}{2(C\ell+x/3)}\right\},
+ \qquad x>0.
+ \label{mc:martingale-max}
+\end{equation}
+Here the indicator $\mathbf1_{\{s<S_i\}}$ is measurable before the row.
+The full row entering $S_i$ is therefore included.
+
+Freeze the center and the actual count at the same time $S_i$.
+The exact stopped error decomposition is
+\[
+ e_i(t\wedge S_i)
+   =\mathcal M_i(t)+\sum_{s=0}^{t-1}
+                       \mathbf1_{\{s<S_i\}}\delta_i(s).
+\]
+Applying \eqref{mc:local-drift} to this equality and then the discrete
+Gronwall inequality yields a fixed constant $G$ such that
+\begin{equation}
+ \max_{0\leq t\leq H}|e_i(t\wedge S_i)|
+ \leq G\left(
+       \max_{0\leq t\leq H}|\mathcal M_i(t)|
+                 +C\ell^{7/8}\right).
+ \label{mc:local-gronwall}
+\end{equation}
+Indeed, the accumulated linear coefficient is at most
+$CH\ell^b/N=O(1)$, and the accumulated forcing is at most
+$KH\ell w_n/N=O(\ell^{7/8})$.
+If $\tau_{i,J}\leq R$, the count on that entering row is at least $J$
+while its center is at most $K\ell$.  Thus its error is at least
+$2\ell$.  Since the deterministic forcing in
+\eqref{mc:local-gronwall} is $o(\ell)$, such a hit requires
+$\max_t|\mathcal M_i(t)|\geq c_0\ell$ for a fixed $c_0>0$.
+Equation \eqref{mc:martingale-max} gives a fixed $c>0$ for which
+\begin{equation}
+ \mathbb P(\tau_{i,J}\leq R)\leq2n^{-c}.
+ \label{mc:rare-label-probability}
+\end{equation}
+Let
+\[
+ K_* =\sum_{i=1}^k\mathbf1_{\{\tau_{i,J}\leq R\}},
+ \qquad
+ K_J(t)=\#\{i:N_i(t)\geq J\}.
+\]
+Summing \eqref{mc:rare-label-probability} over the at most $n$ original
+labels gives
+\begin{equation}
+ \mathbb E K_*\leq2n^{1-c},
+ \qquad K_J(t)\leq K_*\quad(t\leq R).
+ \label{mc:rare-label-count}
+\end{equation}
+This controls an expected number of exceptional labels.  It is neither
+an independence assertion nor a claim that all labels stay below $J$.
+
+\paragraph{The norm difference and the moving-center cross term.}
+For all $j,\beta\geq0$, Taylor's formula gives
+\begin{equation}
+ 0\leq j^q-\beta^q-q\beta^b(j-\beta)
+ \leq C(j+\beta)^{q-2}(j-\beta)^2.
+ \label{mc:taylor}
+\end{equation}
+At an old time $t<R$, split the remainder between $j<J$ and $j\geq J$.
+In the first case its coefficient is at most $C\ell^{b-1}$.
+In the second case $j>\beta$, so the nonnegative remainder is at most
+$j^q<A^q$.  The linear term is bounded using
+\eqref{mc:center-identities}:
+\[
+ \left|\frac qn\sum_i\beta_i(t)^b e_i(t)\right|
+ \leq q\left(\frac1n\sum_i\beta_i(t)^{2b}\right)^{1/2}\sqrt{V_t}
+ \leq C\ell^{b-1/2}\sqrt{V_t}.
+\]
+It follows that
+\begin{equation}
+ |D_t-\overline D_t|
+ \leq C\ell^{b-1/2}\sqrt{V_t}
+        +C\ell^{b-1}V_t+\frac{A^qK_J(t)}n.
+ \label{mc:norm-algebra}
+\end{equation}
+The linear term need not vanish for a nonconstant center vector.
+
+Define $B_t=n^{-1}\sum_i\beta_i(t)e_i(t)$.  Cauchy--Schwarz and
+\eqref{mc:center-identities} give
+\begin{equation}
+ |B_t|\leq\sqrt{K\ell V_t}.
+ \label{mc:cross-factor}
+\end{equation}
+Multiplying \eqref{mc:norm-algebra} by this bound, and using
+$V_t<\sqrt\ell$, gives
+\begin{align}
+ |D_t-\overline D_t|\,|B_t|
+ &\leq C\ell^bV_t
+       +C\ell^{b-1/2}V_t^{3/2}
+       +C\ell^{1/2}\sqrt{V_t}\frac{A^qK_J(t)}n
+ \notag\\
+ &\leq C\ell^bV_t+\frac{CA^{q+1}K_J(t)}n.
+ \label{mc:cross-closure}
+\end{align}
+For the second inequality,
+$\ell^{-1/2}\sqrt{V_t}\leq\ell^{-1/4}$ and
+$\ell^{1/2}\sqrt{V_t}\leq\ell^{3/4}\leq A$ eventually.
+This is why the algebraic norm estimate is used here: inserting only
+the stopping width $w_n$ in this cross term would not yield the energy
+bound below.
+
+\paragraph{Energy up to and including the first exit.}
+The signed energy drift from \eqref{mc:error-drift} is
+\begin{equation}
+ \frac1n\sum_i e_i(t)\delta_i(t)
+ =\frac1N\left\{
+    \frac1n\sum_i e_i(t)\bigl(N_i(t)^q-\beta_i(t)^q\bigr)
+        -D_tV_t-(D_t-\overline D_t)B_t\right\}.
+ \label{mc:signed-energy}
+\end{equation}
+When $j<J$, the mean-value theorem bounds
+$e_i(j^q-\beta^q)$ by $qJ^b e_i^2$.
+When $j\geq J$, one has $0<e_i\leq j<A$, and the same expression is
+at most $j^{q+1}<A^{q+1}$.
+The term $-D_tV_t$ is nonpositive.  Thus
+\eqref{mc:cross-closure} proves
+\begin{equation}
+ \frac2n\sum_i e_i(t)\delta_i(t)
+ \leq\frac{C\ell^b}{N}V_t
+             +\frac{CA^{q+1}K_J(t)}{nN},
+ \qquad t<R.
+ \label{mc:energy-linear}
+\end{equation}
+
+To bound the square of the drift, note that both old maxima are below
+$A$, whence $D_t,\overline D_t\leq A^b$.  Subtracting the two count
+drifts directly gives
+\[
+ |\delta_i(t)|\leq\frac{2A^b}{N}\bigl(N_i(t)+\beta_i(t)\bigr).
+\]
+Also,
+$n^{-1}\sum_iN_i(t)^2\leq2V_t+2K\ell$ by
+\eqref{mc:center-identities}.  Consequently, at every $t<R$,
+\begin{equation}
+ \frac1n\sum_i\delta_i(t)^2
+       \leq\frac{CA^{2b}}{N^2}(V_t+\ell),
+ \qquad
+ \frac1n\sum_i\omega_i(t)\leq\frac{C\ell^b}{N}.
+ \label{mc:energy-square-variance}
+\end{equation}
+Combining \eqref{mc:energy-identity}, \eqref{mc:energy-linear}, and
+\eqref{mc:energy-square-variance} gives
+\begin{align}
+ \mathbb E[V_{t+1}-V_t\mid\mathcal F_t]
+ &\leq
+ \left(\frac{C\ell^b}{N}+\frac{CA^{2b}}{N^2}\right)V_t
+       +\frac{C\ell^b}{N}
+ \notag\\
+ &\quad+\frac{CA^{2b}\ell}{N^2}
+       +\frac{CA^{q+1}K_J(t)}{nN},
+ \qquad t<R.
+ \label{mc:energy-recursion}
+\end{align}
+The variable $V_{t+1}$ in this inequality is untruncated.  In particular,
+no upper bound on the new maximum, the new norm, or the new energy was
+assumed in its derivation.
+
+Put $z_t=\mathbb E[V_{t\wedge R}]$.  Multiplication of
+\eqref{mc:energy-recursion} by $\mathbf1_{\{t<R\}}$ gives the exact
+stopped increment.  Nonnegativity implies
+$\mathbb E[\mathbf1_{\{t<R\}}V_t]\leq z_t$, while
+\eqref{mc:rare-label-count} bounds
+$\mathbb E[\mathbf1_{\{t<R\}}K_J(t)]$ by $2n^{1-c}$.
+Since $z_0=0$, $H\ell^b/N=O(1)$, and $HA^{2b}/N^2=o(1)$,
+discrete Gronwall applied to this stopped recursion gives
+\begin{equation}
+ \mathbb E V_R
+ \leq C\left(1+\frac{A^{2b}\ell^{1-b}}N
+                   +A^{q+1}\ell^{-b}n^{-c}\right)
+ \leq C.
+ \label{mc:energy-mean}
+\end{equation}
+On the event that the energy is the first boundary reached, allowing
+ties, $V_R\geq\sqrt\ell$.  Markov's inequality thus gives
+\begin{equation}
+ \mathbb P\bigl(\sigma_V\leq H\wedge\tau_A\wedge\sigma_D\bigr)
+ \leq C\ell^{-1/2}.
+ \label{mc:energy-exit}
+\end{equation}
+This argument includes arbitrary energy overshoots and simultaneous
+boundary crossings.  It does not require $V_t$ to be a submartingale.
+
+\paragraph{Norm control on the complete crossing row.}
+At every old time before $\tau_A$, an incoming count $I_i(t)$ has mean
+at most $A^q/N$.  For large $n$ this is smaller than $A$, so the
+binomial tail bound gives
+\[
+ \mathbb P\bigl(I_i(t)\geq A\mid\mathcal F_t\bigr)
+       \leq\left(\frac{\mathrm e A^b}{N}\right)^A,
+       \qquad t<\tau_A.
+\]
+Let $\mathcal O$ be the event that such an incoming count is at least
+$A$ for some label and some row with $0\leq t<H$ and $t<\tau_A$.
+A union bound with these old-state indicators gives
+\begin{equation}
+ \mathbb P(\mathcal O)
+ \leq n(H+1)\left(\frac{\mathrm e A^b}{N}\right)^A.
+ \label{mc:overshoot-payment}
+\end{equation}
+On $\mathcal O^c$, every actual count through $R$ is below $2A$:
+before the first support hit the old count is below $A$, and the next
+count is at most its old count plus its incoming count.  This also
+bounds the row entering $\tau_A$ or any other earlier boundary.
+
+Apply \eqref{mc:taylor} now at an arbitrary time $s\leq R$, using
+the center at that same time.  A label with $N_i(s)\geq J$ has already
+hit $J$ by $R$, so it is included in $K_*$.  On $\mathcal O^c$ the
+same decomposition as in \eqref{mc:norm-algebra} therefore gives
+\begin{equation}
+ |D_s-\overline D_s|
+ \leq C\ell^{b-1/2}\sqrt{V_s}
+          +C\ell^{b-1}V_s+\frac{(2A)^qK_*}n,
+ \qquad s\leq R.
+ \label{mc:full-row-norm}
+\end{equation}
+If $V_s<\sqrt\ell$, the first two terms are
+\[
+ O(\ell^{b-1/4}+\ell^{b-1/2})=o(w_n).
+\]
+By \eqref{mc:rare-label-count} and Markov's inequality,
+\begin{equation}
+ \mathbb P\left(\frac{(2A)^qK_*}n\geq\frac{w_n}2\right)
+ \leq C A^q\ell^{-b+1/8}n^{-c}.
+ \label{mc:rare-norm-payment}
+\end{equation}
+
+Exclude the three events in \eqref{mc:energy-exit},
+\eqref{mc:overshoot-payment}, and \eqref{mc:rare-norm-payment}.
+If the norm boundary were reached by $H\wedge\tau_A$, then either
+the energy boundary would have been reached no later, which has
+already been excluded, or $R=\sigma_D$ and $V_R<\sqrt\ell$.
+The latter case contradicts \eqref{mc:full-row-norm}, whose right
+side is less than $w_n$ for large $n$.
+This also treats a norm hit simultaneous with a support hit;
+a simultaneous energy hit belongs to the first excluded event.
+It follows that, outside those three events,
+\begin{equation}
+ R=H\wedge\tau_A,
+ \qquad
+ \max_{0\leq t\leq H}
+   |D_{t\wedge\tau_A}-\overline D_{t\wedge\tau_A}|\leq w_n.
+ \label{mc:stop-removal}
+\end{equation}
+Their total probability is bounded by \eqref{mc:epsilon}, proving
+\eqref{mc:tube}.  This is an exclusion of first exits under the
+ordinary population law, not a calculation of transition probabilities
+conditioned on future safety.
+
+Since $A$ is a fixed power of $\ell$, the second term in
+\eqref{mc:epsilon} is a fixed polylogarithmic factor times $n^{-c}$.
+The logarithm of its last term is at most
+\[
+ O(\log n)-bA\log n+O(A\log\log n).
+\]
+Both terms are thus smaller than any fixed inverse logarithmic power.
+
+\paragraph{One label selected initially.}
+Return to the same local stop $S_i$ and martingale $\mathcal M_i$.
+Putting $x=\ell^{7/8}$ in \eqref{mc:martingale-max} gives
+\begin{equation}
+ \mathbb P\left(
+       \max_{0\leq t\leq H}|\mathcal M_i(t)|>\ell^{7/8}\right)
+ \leq2\exp(-c_{\mathrm{tr}}\ell^{3/4}),
+ \label{mc:tracking-martingale}
+\end{equation}
+after choosing a fixed $c_{\mathrm{tr}}>0$.
+On the complementary event, \eqref{mc:local-gronwall} bounds
+the entire stopped error by $C_{\mathrm{tr}}\ell^{7/8}$.
+For large $n$ this is less than $2\ell$, so a $J$ hit at or before
+$R$ is impossible.  Thus $S_i=R$ there.
+Excluding additionally the three global events used in
+\eqref{mc:stop-removal} makes $R=H\wedge\tau_A$.
+Substitution into the same stopped error bound proves
+\eqref{mc:tracking}, with the stated sum of probabilities and with
+the full entering row retained.
+\end{proof}
+
+\begin{apremark}[Scope of the tracking statement]
+\label{mc:scope}
+The prescribed label may be an initially largest label, with deterministic
+tie-breaking.  The theorem does not say that it remains largest, reaches
+$A$ first, or eventually wins.  It does not track a label selected from
+its future behavior, and the one-label estimate cannot be unioned over
+all labels to obtain the same conclusion.  Rare fast-growing labels are
+precisely what the aggregate term $K_*$ accommodates.
+
+Both conclusions stop at the actual first $A$ hit and require the
+deterministic bounded-center hypothesis on the stated horizon.  They
+give ordinary probability errors only.  In particular, subtracting
+$\varepsilon_n$ from an event of probability $n^{-\rho}$ would not
+give a relative rare-event approximation.  Such a transfer, and any
+continuation beyond this stopped regime, requires a separate argument.
+\end{apremark}

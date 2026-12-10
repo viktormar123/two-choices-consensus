@@ -1,0 +1,400 @@
+\section{Diffuse emergence with at most one logarithmic seed}\label{app:diffuse}
+
+
+\begin{aplemma}[Uniform growing-prefix bound]\label{dc:lem:prefix}
+Fix $a\in(0,\kk)$ and a prescribed integer $M=o(\ell)$. For a collection
+of at most $n$ actual labels, all initially of count at most $M$, the
+probability that any reaches $U$ by $\lfloor an/\ell\rfloor$ tends to
+zero, for either $U=\lceil\ell^2\rceil$ or $U=\lceil\ell^{10}\rceil$.
+This assertion remains true in the presence of other labels of any sizes.
+\end{aplemma}
+\begin{proof}
+Apply \eqref{lb:diffuse-early} with $q=2$, $c=a$, and each stated
+target $L_n=U$. Both targets satisfy $U/\ell\to\infty$, and
+$C_2=\kk$. The bound applies to the selected small labels in every
+initial environment, so other labels may have arbitrary sizes.
+Its exponent $1-\kk/a+o(1)$ is negative eventually, proving the claim.
+\end{proof}
+
+
+\subsection{Bulk control with at most one exceptional logarithmic seed}
+
+For the remainder of this section, allow one exceptional label of count
+$0\le c=O(\ell)$, where $c=0$ means that there is no exceptional label.
+All remaining labels have positive counts $m_i\le M=o(\ell)$ summing
+to $n-c$.
+
+\begin{aplemma}[Stopped bulk control]\label{dc:lem:bulk}
+Fix $C_H>0$ and put
+\[
+ L=\lceil\ell^{10}\rceil,\quad H=\lceil C_Hn/\ell\rceil,
+ J=2M+48,\quad u=JH/n,\quad d=\sqrt{M\ell}.
+\]
+Let $\tau_L=\inf\{t:\max_iN_i(t)\ge L\}$ and $R=H\wedge\tau_L$.
+Then for all sufficiently large $n$,
+\[
+ \E[D_R]\le3M,\qquad
+ \PP(\mathcal G_H^c)\le3\sqrt{M/\ell}\longrightarrow0,
+ \quad
+ \mathcal G_H=\{D_{t\wedge\tau_L}\le d\text{ for all }t\le H\}.
+\]
+The maximum includes the genuine update entering $\tau_L$.
+\end{aplemma}
+\begin{proof}
+Eventually $M<J<L<n$, $J=o(\ell)$, and $u=o(1)$. For a nonexceptional
+label, before its local first $J$ hit the Poisson bound in
+Lemma~\ref{dc:lem:birthdom} has rate $j^2/n\le Jj/n$. Couple the actual
+count through that local crossing update to a Yule process of rate
+$Jy/n$, started from $m_i$. Conditional completion with the actual
+updater outcomes preserves both local and global events. After its
+local crossing continue the Yule process on its own; no further
+domination of the actual count is asserted.
+
+At deterministic time $H$, this Yule process is a sum of $m$ independent
+positive geometric variables with parameter $e^{-u}$. Thus
+\begin{align}
+ \E[Y_H^2]&=m^2e^{2u}+m(e^{2u}-e^u),\label{dc:eq:Ymoment}\\
+ \PP(Y_H\ge J)
+ &=\PP\{\Bin(J-1,1-e^{-u})\ge J-m\}
+ \le(2eu)^{J-M}.\label{dc:eq:Ytail}
+\end{align}
+For the last inequality, the binomial mean is at most $Ju$, its
+threshold is at least $J-M\ge J/2$, and eventually $2eu<1$.
+Choose a fixed $C'>0$ so $2eu\le C'J/\ell$. Since $J-M=(J+48)/2$,
+the derivative of
+\[
+ f(z)=\frac{z+48}{2}\log(C'z/\ell)
+ \quad\text{is}\quad
+ f'(z)=\tfrac12\log(C'z/\ell)+\tfrac12+24/z.
+\]
+It is negative on $[50,J]$ eventually, uniformly along $J=o(\ell)$.
+Therefore
+\begin{equation}
+ L^2(2eu)^{J-M}\le O(\ell^{20})(50C'/\ell)^{49}
+                         =O(\ell^{-29}).\label{dc:eq:Yuniform}
+\end{equation}
+No fixed-$M$ constant has been used.
+
+Let $\mathcal O$ be the event that, in some round $s<H$ with $s<\tau_L$,
+some label receives at least $L$ incoming adopters. Its conditional
+binomial mean is at most $L^2/n$. Hence
+\begin{equation}
+                    \PP(\mathcal O)\le nH(eL/n)^L.\label{dc:eq:overshoot}
+\end{equation}
+Off $\mathcal O$, every actual count at $R$ is below $2L$, including
+the exiting update. On $\mathcal O$ use the true bound $D_R\le n$.
+For each ordinary label split its square at $R$ according to whether
+it has locally hit $J$ by $R$. Without that hit it is bounded by $Y_H^2$;
+with the hit and off $\mathcal O$ it is at most $4L^2$, and the hit
+implies $Y_H\ge J$. This is a pathwise split, not conditioning a Yule
+law on a future good event. The exceptional label costs at most
+$4L^2/n$ off $\mathcal O$. Consequently, with
+$D_{\rm tail}=n^{-1}\sum_im_i^2\le M$, summing the separate marginal
+bounds gives
+\begin{align}
+ \E[D_R]
+ &\le D_{\rm tail}e^{2u}+\frac{n-c}{n}(e^{2u}-e^u)
+       +4L^2(2eu)^{J-M}+\frac{4L^2}{n}
+       +n^2H(eL/n)^L\le3M.\label{dc:eq:bulkE}
+\end{align}
+The exceptional-label term can be omitted when $c=0$. The last term
+pays $n\PP(\mathcal O)$ globally; the actual output has not been clipped.
+Now $D_{t\wedge\tau_L}$ is a nonnegative submartingale by
+Lemma~\ref{dc:lem:kernel}. Its maximal inequality and \eqref{dc:eq:bulkE}
+give $\PP(\mathcal G_H^c)\le3M/d$.
+\end{proof}
+
+\subsection{A large opinion emerges in the actual dependent population}
+
+We first aim at a smaller target $A_*=\lceil K\ell\rceil$, with fixed
+$K$ chosen sufficiently large later. This is deliberate: with growing
+$d=o(\ell)$ the killing cost at a direct target $L$ need not be
+$o(\ell)$, whereas the refined cost at $A_*$ is.
+
+\subsubsection{Protected witnesses and their exact pair kernel}
+
+Among the nonexceptional labels choose a largest deterministic cohort
+having the same initial count $m$. Its size $N$ satisfies
+\begin{equation}
+                N\ge(n-c)/M^2,\qquad 1\le m\le M.\label{dc:eq:cohort}
+\end{equation}
+There are at least $(n-c)/M$ ordinary labels and at most $M$ possible
+positive starting sizes. Choose $K$ larger than a fixed eventual bound
+for $c/\ell$. Eventually all initial counts are below $A_*$, and
+\begin{equation}
+ A_*\ge4,\qquad A_*\ge2(d+1),\qquad n\ge64A_*^2.\label{dc:eq:finiteconditions}
+\end{equation}
+
+Give every cohort label an auxiliary witness, initially alive. While
+alive and below target it follows that actual label's count $j$.
+When the pre-round state has $D\le d$, give each of its holders an
+independent extra coin of passing probability
+\begin{equation}
+       \frac{1-d/n+j^2/n^2}{1-D/n+j^2/n^2}.\label{dc:eq:holdercoin}
+\end{equation}
+This number is in $[0,1]$. Kill the witness if any holder departs, any
+of these coins fails, or at least two outsiders adopt the label.
+Otherwise it stays or gains one. Freeze it successfully on reaching
+$A_*$. Coins never alter actual updates. Draw them independently of
+all actual query streams and of each other.
+
+Let $\tau_* =\inf\{t:\max_iN_i(t)\ge A_*\}$ and
+$\sigma_d=\inf\{t:D_t>d\}$. Through the full update entering
+$\rho=\tau_*\wedge\sigma_d$ use the actual witness rule just described.
+Only on subsequent rounds switch every still-active witness to an
+independent reference chain with probabilities
+\begin{equation}
+ j\longmapsto j+1:\frac{j^2}{n},\qquad
+ j\longmapsto\dagger:\frac{dj}{n},\qquad
+ j\longmapsto j:1-\frac{j^2+dj}{n}.\label{dc:eq:refkernel}
+\end{equation}
+The target and cemetery state absorb. These probabilities are legal under
+\eqref{dc:eq:finiteconditions}. Already frozen records remain frozen.
+The actual population continues unchanged. A real overshoot can kill its
+witness through multiple arrivals, but the real target has still been hit.
+Every surviving active record at the switch is strictly below target.
+
+For one or two selected active witnesses, write their counts $j_i<A_*$,
+$J_*=\sum_i j_i$, $m_{\rm out}=n-J_*$, and birth indicators
+$\beta_i\in\{0,1\}$, with $b=\sum_i\beta_i$. Their exact joint
+probability of this alive transition before the switch is
+\begin{equation}
+ W_\beta=
+ \prod_i(1-d/n+j_i^2/n^2)^{j_i}
+ (m_{\rm out})_b\prod_i(j_i^2/n^2)^{\beta_i}
+ \left(1-\sum_i j_i^2/n^2\right)^{m_{\rm out}-b},\label{dc:eq:Wkernel}
+\end{equation}
+where $(m)_b=m(m-1)\cdots(m-b+1)$ and $(m)_0=1$.
+Every selected holder must retain its own label and pass its coin, giving
+the first factor. Every other updater has adoption probability
+$j_i^2/n^2$ into each selected label, giving the outsider multinomial.
+Thus a jointly alive transition has no selected-holder cross-transfer.
+Unselected holders, including all holders of an exceptional seed, enter
+only through the outsider count. Extra coins for unselected witnesses
+integrate out. Formula~\eqref{dc:eq:Wkernel} has no remaining dependence
+on the actual $D$.
+
+\begin{aplemma}[Finite relative witness comparison]\label{dc:lem:relative}
+Let $q_m(t)$ be the probability that the chain \eqref{dc:eq:refkernel},
+started from $m$, succeeds by integer time $t$. For the modified witnesses
+just constructed, each single success probability is between
+$e^{-E_n}q_m(t)$ and $e^{E_n}q_m(t)$, and the corresponding pair success
+probability is between $e^{-E_n}q_m(t)^2$ and $e^{E_n}q_m(t)^2$, where
+\[
+                  E_n=20tA_*^4/n^2+20A_*^3/n.
+\]
+These bounds hold without conditioning on future bulk safety.
+\end{aplemma}
+\begin{proof}
+Let $V_\beta$ be the product alive kernel from \eqref{dc:eq:refkernel}.
+Put $Q_* =\sum_i j_i^2$, $Q_3=\sum_i j_i^3$,
+$v_i=d/n-j_i^2/n^2$, $p=Q_*/n^2$, and
+$\lambda_i=(j_i^2+dj_i)/n$. Under \eqref{dc:eq:finiteconditions},
+\[
+ 0\le v_i\le A_*/(2n),\quad p\le2A_*^2/n^2,
+ \quad\lambda_i\le2A_*^2/n,
+\]
+all at most $1/2$. Nonnegativity follows from $d\ge1$ and
+$j_i^2/n\le1/64$. For the all-hold transition, the linear logarithmic
+terms obey the exact identity
+\[
+ \sum_i j_iv_i+m_{\rm out}p
+   =\frac{Q_*+dJ_*}{n}-\frac{Q_3+J_*Q_*}{n^2}.
+\]
+The correction has absolute value at most $6A_*^3/n^2$.
+Use $0\le-\log(1-z)-z\le z^2$ for $0\le z\le1/2$.
+The actual logarithmic remainder is at most
+$A_*^3/(2n^2)+4A_*^4/n^3$; the reference remainder is at most
+$8A_*^4/n^2$. Together with the correction, this is less than
+$20A_*^4/n^2$.
+
+Dividing a birth kernel by its all-hold counterpart leaves the extra
+ratio between actual and reference rows
+\[
+ \frac{(m_{\rm out})_b}{n^b}
+     \prod_i(1-\lambda_i)^{\beta_i}(1-p)^{-b}.
+\]
+The absolute logarithm is at most
+$5bA_*/n+4bA_*^2/n+4bA_*^2/n^2\le10bA_*^2/n$.
+Hence, pointwise for every compatible full past history,
+\begin{equation}
+       |\log(W_\beta/V_\beta)|
+            \le20A_*^4/n^2+10bA_*^2/n.\label{dc:eq:rowrelative}
+\end{equation}
+After the common switch the ratio is exactly one. When one of a pair
+has already succeeded, use the single-active-coordinate bound for the
+other. A successful path has no death and at most $2(A_*-m)$ births.
+
+To apply \eqref{dc:eq:rowrelative}, condition at each round only on the
+projected past prefix, and average over all compatible augmented full
+histories. The bound is preserved by this averaging, including mixtures
+of switched and unswitched histories. Multiplication along each successful
+path and summation over those paths gives the claimed factors with
+$20tA_*^4/n^2+10(2A_*)A_*^2/n$. No transition was conditioned on its
+future survival; the full crossing update was already retained.
+\end{proof}
+
+\subsubsection{Enough reference successes}
+
+The exact exit-type and holding-time representation of
+\eqref{dc:eq:refkernel} is
+\begin{equation}
+ q_m(t)=\prod_{j=m}^{A_*-1}\frac{j}{j+d}\cdot
+ \PP\!\left\{\sum_{j=m}^{A_*-1}
+          \Geom\!\left(\frac{j(j+d)}n\right)\le t\right\},\label{dc:eq:qexact}
+\end{equation}
+with independent positive-integer geometric variables. At each state
+the holding time is independent of the type of exit. The birth-only
+exit sequence has the product probability displayed.
+
+Because $x\mapsto\log(1+d/x)$ decreases,
+\begin{align}
+ \sum_{j=m}^{A_*-1}\log(1+d/j)
+ &\le\int_0^{A_*}\log(1+d/x)\,dx\\
+ &=A_*\log(1+d/A_*)+d\log(1+A_*/d)\nonumber\\
+ &\le d[1+\log(1+A_*/d)]=:\gamma_n=o(\ell).\label{dc:eq:killingcost}
+\end{align}
+The last limit follows from $d/\ell\to0$ and $A_*/\ell\to K$,
+and remains valid for arbitrarily slowly vanishing $M/\ell$.
+
+For $E\sim\Exp(1)$, $\lceil E/[-\log(1-p)]\rceil$ has the
+$\Geom(p)$ law and is at most $1+E/p$. Since $j(j+d)\ge j^2$,
+the sum in \eqref{dc:eq:qexact} can therefore be coupled below
+$A_*+nZ$, adding unused exponential terms before $m$ and after $A_*$.
+For $t>A_*$, writing $v=(t-A_*)/n$, Lemma~\ref{dc:lem:cdf} gives
+\begin{equation}
+            q_m(t)\ge e^{-\gamma_n}2\sqrt{\pi/v}\,e^{-\kk/v}.
+            \label{dc:eq:qlower}
+\end{equation}
+
+Fix $\varepsilon>0$, and let
+$t_0=\lfloor(\kk+\varepsilon/3)n/\ell\rfloor$.
+Then $v=(\kk+\varepsilon/3)/\ell+O(A_*/n)$ and the error it induces
+in $\kk/v$ is $O(A_*\ell^2/n)=o(1)$. From \eqref{dc:eq:cohort},
+\eqref{dc:eq:killingcost}, and \eqref{dc:eq:qlower},
+\[
+ \log(Nq_m(t_0))\ge
+ \left(1-\frac{\kk}{\kk+\varepsilon/3}\right)\ell-o(\ell)
+                         \longrightarrow\infty.
+\]
+If $Z_*$ counts modified witness successes by $t_0$, then
+Lemma~\ref{dc:lem:relative} implies
+\[
+ \E[Z_*]\ge Ne^{-E_n}q_m,\qquad
+ \E[Z_*^2]\le Ne^{E_n}q_m+N(N-1)e^{E_n}q_m^2.
+\]
+Cauchy--Schwarz consequently gives
+\begin{equation}
+       \PP(Z_*=0)\le3E_n+\frac1{Nq_m}=o(1).\label{dc:eq:secondmoment}
+\end{equation}
+For example, the resulting success lower bound is at least
+$e^{-3E_n}/(1+1/(Nq_m))$, and $1-e^{-3E_n}\le3E_n$.
+
+If neither actual target nor bulk exit has occurred by $t_0$, no witness
+has switched and none can have succeeded unless an actual target was hit.
+Since $\tau_*\le\tau_L$, Lemma~\ref{dc:lem:bulk} implies, for $H\ge t_0$,
+\begin{align}
+ \PP(\tau_*>t_0)
+ &\le\PP(Z_*=0)+\PP(\sigma_d\le t_0,\ \sigma_d<\tau_*)\nonumber\\
+ &\le3E_n+(Nq_m)^{-1}+\PP(\mathcal G_H^c)=o(1).\label{dc:eq:actualemergence}
+\end{align}
+The bulk error is paid once for the global construction. A reference
+success after a bulk-triggered switch is not claimed to be an actual hit.
+
+\subsubsection{A finite growth argument and completion}
+
+We record the martingale inequality used here. If a centered increment
+is a sum of conditionally independent centered signed Bernoulli variables
+with total mean-event proxy at most $v_t$, then for $|\theta|<3$ its
+conditional log moment generating function is at most
+$\theta^2v_t/[2(1-|\theta|/3)]$. This follows from
+$e^x-1-x\le x^2/[2(1-|x|/3)]$ and multiplication of the Bernoulli
+moment generating functions. If the accumulated predictable proxy is
+at most $V$, the exponential supermartingale and the choice
+$\theta=y/(V+y/3)$ give
+\begin{equation}
+       \PP\!\left(\min_{s\le h}\mathcal M_s\le-y\right)
+              \le\exp\!\left(-\frac{y^2}{2(V+y/3)}\right).
+              \label{dc:eq:bernstein}
+\end{equation}
+The same calculation applies to predictably stopped increments. It
+bounds an entire synchronous update via its independent updater summands,
+without assuming the whole update has absolute size at most one.
+
+Suppose an observed history has a measurably selected count in $[r,2r)$,
+where $r\ge A_*\ge4d$, with $D\le d$ and all counts below $L$.
+Stop its stage on a focal lower exit below $r/2$, a focal upper exit
+at least $2r$, an actual bulk exit, or an any-label $L$ hit. Include
+the entering increment, giving global $L$ and then bulk exits priority.
+Before this stage stop, \eqref{dc:eq:drift} gives
+\[
+          \mu\ge r^2/(8n),\qquad
+          \E[I+E]\le6r^2/n.
+\]
+For $h_r=\lceil16n/r\rceil$ the accumulated proxy is at most
+$96r+6r^2/n\le102r$. A lower exit without a global exception forces
+the stopped count martingale below $-r/2$. If no exit occurs by the
+deadline, the drift sum is at least $2r$, the initial count at least
+$r$, and the final count below $2r$, forcing the martingale below
+$-r$. Taking $y=r/2$ in \eqref{dc:eq:bernstein} yields, conditional on
+the observed starting history,
+\begin{equation}
+ \PP(\text{lower exit or no exit by }h_r
+          \text{ without a global exception})\le e^{-r/820}.
+          \label{dc:eq:stage}
+\end{equation}
+This permits bulk exits and charges them elsewhere. It is not a bound
+conditional on future bulk survival.
+
+At first global $A_*$ hit, if $L$ has not already been reached, select
+the least-index label of count at least $A_*$. Start with its actual
+containing dyadic interval $[2^qA_*,2^{q+1}A_*)$. After each upper exit
+start at its new containing interval, skipping levels crossed by an
+overshoot. At most $m_* =\lceil\log_2(L/A_*)\rceil$ stages are used,
+with total deadlines at most
+\begin{equation}
+                     32n/A_*+m_* .\label{dc:eq:growthtime}
+\end{equation}
+Their conditional bad-stage probabilities sum to at most
+$m_*e^{-A_*/820}=o(1)$. On $\mathcal G_H$, bulk exits cannot occur
+before $\tau_L$ within the available horizon. These are joint bad-event
+bounds obtained after conditional history-wise estimates, not a modified
+process conditioned on good future behavior.
+
+\begin{approposition}[Background completion with or without a seed]
+\label{dc:prop:background}
+Under the common setup $c=O(\ell)$, $M=o(\ell)$, for every fixed
+$\varepsilon>0$,
+\[
+ \PP\{\tau_L>(\kk+\varepsilon)n/\ell\}\to0,
+ \qquad \PP\{T>(\kk+\varepsilon)n/\ell\}\to0.
+\]
+\end{approposition}
+\begin{proof}
+Choose $K>\max\{32,128/\varepsilon\}$ and larger than a fixed bound
+for $c/\ell$. Set $H=\lceil(\kk+\varepsilon)n/\ell\rceil$ and use
+Lemma~\ref{dc:lem:bulk} on that horizon. Eventually $A_*\ge4d$.
+Equation~\eqref{dc:eq:actualemergence} gives an $A_*$ hit by $t_0$ with
+probability tending to one. Equations~\eqref{dc:eq:stage}--\eqref{dc:eq:growthtime}
+give an $L$ hit by
+$(\kk+7\varepsilon/12+o(1))n/\ell$, with probability tending to one.
+There is a fixed positive margin to the stated deadline.
+
+At the actual $L$-crossing state the maximum is at least $L$, so
+Proposition~\ref{prop:publictime}, used at this bounded observed stop,
+gives additional time
+\begin{equation}
+            Q_L=\left\lceil C_P n\ell/L\right\rceil
+                       =O(n/\ell^9),\label{dc:eq:QL}
+\end{equation}
+with conditional failure at most $n^{-2}$. This fits the remaining
+margin. Upward overshoots improve the available maximum. The first
+$L$ label need not be the winner.
+\end{proof}
+
+The first-hit and background estimates above are used in the later seed
+and diversity arguments. The consensus-time statement of
+Theorem~\ref{thm:diffuse} has a shorter deduction from the all-profile
+upper bound, given in Section~\ref{sec:moments}.
+
+

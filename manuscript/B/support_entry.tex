@@ -1,0 +1,254 @@
+\section{High-norm progress and dependent witnesses}
+\label{se:section}
+\label{sec:entry}
+
+Throughout this section \(q\ge3\) is fixed, \(b=q-1\),
+\(N=n^b\), \(\ell=\log n\), and \(a_n=N/\ell^b\).
+The population uses independent synchronous uniform panels, with
+replacement and self-sampling, unanimous adoption, and retention on
+disagreement. Put
+\[
+ A=\lceil\ell^4\rceil,\qquad
+ D(t)=\frac1n\sum_iN_i(t)^q,\qquad
+ \tau_A=\inf\{t\ge0:\max_iN_i(t)\ge A\}.
+\]
+Constants and the sufficiently-large-\(n\) qualifications below may depend
+on fixed \(q\) and on other explicitly fixed parameters. They do not
+depend on the initial profile.
+
+The conditional witness and high-norm iteration below are used in the
+sharp main-time proof. Uniform support entry from arbitrary initial states
+is proved separately in Section~\ref{se:uniform-section}, before the
+stronger tail bounds that require it.
+
+\subsection{A finite conditional operator for actual population rows}
+\label{se:operator-section}
+
+Fix an integer \(2\le U<n\) and a real \(d\) satisfying
+\[
+ 1\le d<N,\qquad (U-1)^q\le nd.
+\]
+Let \(K_{d,U}\) be the scalar kernel on \(\{0,\ldots,U\}\), absorbing
+at 0 and \(U\), whose interior row is
+\begin{equation}
+ K_{d,U}(j)=
+ \min\!\left\{U,\,
+ \operatorname{Bin}(n-j,j^q/n^q)
+ +\operatorname{Bin}(j,1-d/N+j^q/n^q)\right\}.
+ \label{se:scalar-row}
+\end{equation}
+The two binomials here are independent. The finite conditions above
+make their probabilities legal.
+
+\begin{aplemma}[Conditional witness bound]
+\label{se:witness}
+Let \(2\le A_0\le U\), and start at an observed actual state with
+maximum below \(A_0\) and concentration \(D\) at most \(d\).
+Select \(k\) present labels using this history and choose integer
+witness starts \(j_i\le N_i(0)\).
+If each \(K_{d,U}\) witness started at \(j_i\) hits \(U\) by integer
+time \(H\) with probability at least \(p\), then
+\begin{equation}
+ \PP\{\tau_{A_0}>H,\ \tau_d>H\mid\text{entry history}\}
+       \le(1-p)^k,\qquad
+ \tau_d=\inf\{t:D(t)>d\}.
+ \label{se:witness-bound}
+\end{equation}
+All actual boundary-entering rows are included.
+\end{aplemma}
+
+\begin{proof}
+For an empty cohort, the empty product is one and the bound is immediate.
+Otherwise apply the conditional-entry form of Lemma~\ref{sw:witness} with
+this fixed panel size \(q\), actual target \(A_0\), scalar cap
+\(U\), the constant schedule \(d_t=d\), and starts \(z_i=j_i\).
+Here \(\mathcal N=N\), \(\mathcal D_t=D(t)\), and
+\eqref{sw:kernel} is exactly \eqref{se:scalar-row}.
+The stated finite restrictions imply \eqref{sw:parameters}.
+The scalar success probabilities \(p_i\) satisfy \(p_i\ge p\), so
+\eqref{sw:safe} gives the bound \(\prod_i(1-p_i)\le(1-p)^k\).
+This uses the all-subset categorical inequality
+\eqref{sw:categorical}, not only its pairwise consequence.
+The proof allows \(A_0<U\) and includes the entire first row
+crossing either actual boundary. A simultaneous norm and target
+crossing is target success.
+\end{proof}
+
+\subsection{Scalar discretization, with its error on the rare scale}
+
+Apply Lemma~\ref{sx:tv} to \eqref{se:scalar-row}, which is exactly
+\eqref{sx:kernel}. For \(d\le U^b\) and \(2U^q/N\le1\), it bounds
+hit-probability error through \(H\) rows by
+\(50H(U^{q+1}/n^q+U^{2q}/N^2)\), including capped crossing rows.
+
+In every application below \(U\le2A\) and \(H=O_{q,c_0}(N/\ell^b)\).
+Consequently the accumulated error is at most
+\begin{equation}
+ O_{q,c_0}\left(
+      \frac{\ell^{4(q+1)-b}}n+
+      \frac{\ell^{8q-b}}N\right).
+ \label{se:tv-total}
+\end{equation}
+This is smaller than the polynomially rare scalar successes used
+below. It is only a scalar comparison, not a population path
+total-variation approximation.
+
+\subsection{A high-norm phase and a sufficiently large cohort}
+
+\begin{approposition}[Observed high-norm phase]
+\label{se:high-phase}
+Fix \(c_0>0\). At any observed state with maximum below \(A\), set
+\(r=D(0)^{1/b}\), and suppose \(r\ge c_0\ell\).
+Define fixed constants and phase parameters by
+\begin{align}
+ e_0&=\frac{\min(1,\sqrt{c_0/2})}{32b2^b},
+ & a_*&=\frac{e_0}{1000b2^b},
+ & C_*&=4+\log(1+4/e_0), \notag\\
+ w&=a_*\sqrt{r\ell},&
+ m&=\lfloor r-w\rfloor,& v&=r+w,\qquad d=v^b, \label{se:phase-parameters}\\
+ H(r)&=\left\lceil\frac{N}{m^b}
+          \left[C_*+\tfrac12\log(1+m/\ell)\right]\right\rceil .
+ \notag
+\end{align}
+Let \(\sigma\) be the first actual support-\(A\) hit or norm-\(d\)
+exit, capped at \(H(r)\). Uniformly over these observed states,
+\begin{equation}
+ \PP\{\tau_A>H(r),\ \tau_d>H(r)\mid\text{entry history}\}
+      \le \exp(-n^{7/8})
+ \label{se:phase-failure}
+\end{equation}
+for all sufficiently large \(n\). On a norm-only exit,
+the new observed value of \(D^{1/b}\) exceeds \(r+w\).
+For a fixed \(K(q,c_0)\),
+\begin{equation}
+ H(r)\le K(q,c_0)N r^{-b}[1+\log(1+r/\ell)]+1.
+ \label{se:phase-budget}
+\end{equation}
+The norm is allowed to decrease inside the phase.
+\end{approposition}
+
+\begin{proof}
+Apply the shared scalar estimates with death root $s=v$ and width
+$w_0=e_0\sqrt{m\ell}$. The phase width remains $w$ from
+\eqref{se:phase-parameters}.
+Holder weighting gives $r<A$. The displayed constants and rounding give
+uniformly eventually
+\[
+ r/2\le m<r,\quad m\ge(c_0/2)\ell,\quad s\le2m,\quad
+ s-m\le3w\le\frac{w_0}{100b2^b},\quad w_0\le m/32.
+\]
+For the rounding, $w/r$ is bounded by a small fixed constant,
+$w\to\infty$,
+and $3w/w_0\le3\sqrt2/(1000b2^b)<1/(100b2^b)$.
+Set
+\[
+ j_0=\lceil s+w_0\rceil,\quad k=j_0-m,\quad U=\max(A,j_0),
+ \quad V=m(s/m)^{b/2},\quad t_0=N/m^b.
+\]
+Then $k\le1.1w_0$, $U\le2A$,
+$d\le U^b$, $d<N$, $U^q\le nd$ and $2U^q/N<1$ eventually.
+The three costs in \eqref{sx:kick-bound} are at most
+\[
+ 1.21e_0^2\ell,\qquad
+ \frac{1.1e_0^2\ell}{200\,2^b},\qquad
+ \frac{e_0^2\ell}{10^4\,2^b}.
+\]
+For the last use the derivative bound $b2^{b/2}$ for
+$u^{b/2}$ on $[1,2]$. Their sum is less than
+$2e_0^2\ell\le\ell/512$, while $\log(1+V)=O_{q,c_0}(\log\ell)$.
+Thus the kick probability is at least $n^{-1/32}$.
+If $j_0<A$, Lemma~\ref{sx:growth} with width $w_0$ supplies conditional
+success at least $c/\log\ell$ within $h=f(j_0)+t_0$. Otherwise the kick has
+already hit $U$.
+Equation~\eqref{sx:common-time}, $b\ge1$, and the unchanged $C_*$ give
+$t_0+h\le H(r)$ with fixed slack. Continuous-time success is at least
+$n^{-3/64}$ eventually.
+
+Here $H(r)=O_{q,c_0}(N/\ell^b)$. Lemma~\ref{sx:tv} costs at most
+\begin{equation}\label{se:high-tv}
+ O_{q,c_0}\left(\frac{\ell^{4(q+1)-b}}n
+                   +\frac{\ell^{8q-b}}N\right)=o(n^{-3/64}),
+\end{equation}
+so synchronous scalar success is at least
+$\tfrac12n^{-3/64}\ge n^{-1/16}$ eventually.
+For $U>A$, couple the uncapped binomial rows up to the first crossing
+of $A$, as in the two-choice application. Both record the $A$-crossing
+event on that row, including overshoots; a $U$ hit therefore implies
+an $A$ crossing.
+
+Select the $k_{\rm pop}$ actual labels of size at least $m$. Since
+unselected holder contributions are at most $m^b$ and each selected
+label contributes at most $A^q/n$ to $D$,
+\[
+ k_{\rm pop}\ge\frac{n(r^b-m^b)}{A^q}
+              \ge\frac{n r^{b-1}w}{A^q}.
+\]
+Lemma~\ref{se:witness}, with actual target $A$, scalar cap
+$U$, death parameter $d$, and all starts $m$, gives
+\begin{equation}\label{se:high-actual}
+ \Pr(\tau_A>H(r),\tau_d>H(r)\mid\text{entry history})
+ \le(1-n^{-1/16})^{k_{\rm pop}}
+ \le\exp\{-n^{15/16}r^{b-1}w/A^q\}\le e^{-n^{7/8}}.
+\end{equation}
+The last factor $r^{b-1}w/A^q$ is bounded below by a fixed positive
+inverse power of $\ell$. This is an application of the already proved
+population witness construction, not a new independence assertion.
+It keeps the whole boundary-entering row; simultaneous norm and support
+crossing is support success. The norm-only claim follows from the strict
+exit definition. Finally $m\ge r/2$ and $m\le r$ prove
+\eqref{se:phase-budget}, retaining the ceiling's added one.
+\end{proof}
+
+\subsection{Observed high-norm iteration and its deterministic budget}
+
+\begin{aplemma}[Observed high-norm iteration]\label{se:high-iteration}
+Fix \(c_0>0\). Uniformly over observed states with maximum below \(A\)
+and \(r_0=D_0^{1/b}\ge c_0\ell\), put \(x=r_0/\ell\).
+There are a stopping time \(\rho\) and \(S\in\mathcal F_\rho\)
+such that \(\max_iN_i(\rho)\ge A\) on \(S\), and, on every history,
+\begin{align}
+ \rho&\le C(q,c_0)a_n
+       \int_x^\infty[1+\log(1+s)]s^{-b-1/2}\,ds
+       +C(q,c_0)(\ell^3+1), \label{se:iteration-budget}\\
+ \PP(S^c\mid\mathcal F_0)&\le e^{-n^{7/8}/2}.
+ \label{se:iteration-failure}
+\end{align}
+The constants and sufficiently-large-\(n\) onset depend only on \(q,c_0\).
+Time is reset at the entry; all conclusions are conditional on its history.
+\end{aplemma}
+\begin{proof}
+Use Proposition~\ref{se:high-phase} with the same fixed \(c_0\) at
+every observed restart, and write \(a=a_*(q,c_0)\).
+A support hit is success, including a simultaneous norm hit or a hit
+on the deadline row. Otherwise a norm exit on or before the deadline
+starts the next phase; absence of either exit is a timeout and failure.
+This defines the stopping time and its measurable success event.
+If \(u_j=r_j/\ell\) are all attempted phase-start radii, then
+\(u_j\ge x\ge c_0\) and \(u_{j+1}>u_j+a\sqrt{u_j}\).
+Since \(r_j<A\), their number is at most
+\[
+ L_n=2+\left\lceil A/(a\sqrt{c_0}\ell)\right\rceil
+      =O_{q,c_0}(\ell^3+1).
+\]
+Put \(h_b(u)=u^{-b}[1+\log(1+u)]\) and \(B=1+a/\sqrt{c_0}\).
+Attach \([u_j,u_j+a\sqrt{u_j}]\) to every attempted phase,
+including the final one regardless of its outcome.
+The preceding successful norm-only exits make these intervals disjoint.
+For \(v\) in such an interval, \(u_j\le v\le Bu_j\), so
+\[
+ \int_{u_j}^{u_j+a\sqrt{u_j}}\frac{h_b(v)}{\sqrt v}\,dv
+ \ge aB^{-b-1/2}h_b(u_j).
+\]
+By \eqref{se:phase-budget}, summing all scheduled horizons gives
+\[
+ \rho\le\sum_jH(r_j)
+ \le \frac{K(q,c_0)B^{b+1/2}}a\,a_n
+       \int_x^\infty[1+\log(1+s)]s^{-b-1/2}\,ds+L_n.
+\]
+The final interval is only a deterministic accounting device; no final
+norm exit is assumed, even if its upper endpoint exceeds \(A/\ell\).
+At each entered phase, the conditional timeout probability is at most
+\(e^{-n^{7/8}}\). Summing over at most \(L_n\) observed entries gives
+\(\PP(S^c\mid\mathcal F_0)\le L_ne^{-n^{7/8}}\le e^{-n^{7/8}/2}\)
+eventually. Neither this sum nor the budget conditions on future success.
+\end{proof}

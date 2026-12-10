@@ -1,0 +1,264 @@
+\ifcourse
+\maketitle
+\else
+\hypersetup{pageanchor=false}
+\begin{titlepage}
+\maketitle
+\thispagestyle{empty}
+\fi
+\begin{abstract}
+We study synchronous consensus when each agent copies a uniformly sampled
+panel only if all its members agree. For every fixed panel size $q\ge2$,
+the leading worst-case consensus time over all initial opinion profiles is
+$C_q(n/\log n)^{q-1}$, where
+$C_q=(q-1)^{q-1}(\pi/[q\sin(\pi/q)])^q$.
+Initially distinct opinions attain this leading time. We identify the
+logarithmic initial support at which a designated opinion becomes likely
+to win, with a normal transition in a window of width $\sqrt{\log n}$.
+From diffuse starts, almost all opinions survive almost the entire run.
+The proofs connect classical explosive-growth calculations to a population
+in which groups also lose holders and are dependent.
+\end{abstract}
+\begin{quote}\small
+\textbf{Full working manuscript.} The opening presents the results and
+proof architecture. Complete detailed arguments follow in
+Appendices~\ref{app:two}--\ref{app:diversity}, with standard and public
+inputs explicitly cited. The appendices retain a deliberately expanded
+proof layout. Editorial consolidation and external mathematical review
+remain to be completed.
+
+ChatGPT and Claude assisted with arguments and exposition. Internal
+cross-checks and selected Lean verifications do not constitute formal
+verification of the population theorems or replace the author's reconstruction.
+\end{quote}
+\ifcourse\else
+\vfill
+\begin{center}\small Main results with complete supporting proofs in this manuscript\end{center}
+\end{titlepage}
+\setcounter{page}{1}
+\hypersetup{pageanchor=true}
+\fi
+
+\section{How long can a population take to agree?}
+A population may begin with a different opinion at every agent. No label
+then has an initial advantage. Larger groups recruit more effectively,
+but a winner must first emerge from the competition among many small
+groups. We ask how long this takes, when an initial advantage determines
+the winner, and how the losing opinions disappear.
+
+There are $n$ agents. In each round every agent independently samples two
+agents uniformly with replacement, including itself. It copies their
+opinion if they agree and otherwise keeps its old opinion. Updates are
+simultaneous. Let $T$ be the first consensus round. Logarithms are natural
+unless a base is shown. An initial configuration $\mathbf c$ lists positive
+group sizes summing to $n$; all randomness comes from the subsequent
+samples. Thus $\E_{\mathbf c}[T]$ averages runs from one fixed start.
+Write $N_i(t)$ for the number of holders of original label $i$ after
+$t$ rounds, retaining zero counts after extinction, and $\mathcal F_t$
+for the sampling history through those rounds.
+
+\begin{theorem}[The worst case for two choices]\label{thm:time2}
+For each fixed $\varepsilon>0$, some $\gamma_\varepsilon>0$ satisfies,
+for all sufficiently large $n$,
+\[
+ \sup_{\mathbf c}\PP_{\mathbf c}\left\{
+ T>\left(\frac{\pi^2}{4}+\varepsilon\right)\frac{n}{\log n}
+ \right\}\le n^{-\gamma_\varepsilon}.
+\]
+Moreover,
+\[
+ \max_{\mathbf c}\E_{\mathbf c}[T]
+   =\left(\frac{\pi^2}{4}+o(1)\right)\frac{n}{\log n}.
+\]
+If the largest initial group has $o(\log n)$ holders, then
+\[
+ \frac{T\log n}{n}\longrightarrow\frac{\pi^2}{4}
+ \quad\text{in probability and every fixed positive moment}.
+\]
+\end{theorem}
+Every start finishes within the displayed allowance with high probability.
+Diffuse starts take approximately that long and supply the matching lower
+bound. This includes the all-distinct start. It does not assert that all
+starts take the same time, or that all-distinct is the exact slowest start
+at every finite $n$.
+
+\ifcourse
+The maximum in the second display compares different starts at the same
+population size. It is not a maximum over random trajectories, whose
+lengths need not have a deterministic bound. The term $o(1)$ tends to zero
+as $n$ grows; its value and sign at a particular $n$ are not specified.
+For every fixed $\delta>0$, convergence in probability means that the
+chance of an error greater than $\delta$ tends to zero. It is a different
+assertion from convergence of means. The moment conclusion requires a
+separate bound on unusually long runs.
+\fi
+
+\subsection{Relation to prior work}
+Two-sample voting was introduced by Cooper, Els\"asser and Radzik
+\cite{cer14}; see \cite{bcn20} for a survey of consensus dynamics,
+\cite{gl18,becchetti17} for earlier many-opinion analyses and
+\cite{efkmt17,cooper25} for asynchronous variants. DejaVu \cite{dejavu}
+is an adaptive-sampling relative of 2-Choices.
+Berenbrink et al.\ \cite{berenbrink17} showed that 2-Choices needs
+$\Omega(n/\log n)$ rounds with high probability when every initial
+opinion has $O(\log n)$ holders.
+Shimizu and Shiraga's PODC 2025 analysis treats 2-Choices and 3-Majority
+with many opinions \cite{ss}. D'Archivio's September 2026 revision refines
+the bounds using the maximum initial density \cite{da}. In the diffuse
+2-Choices regime, the inspected general bounds leave a gap between
+$\Omega(n/\log n)$ and $O(n\log^3 n)$. The sharp all-profile result above
+addresses that gap and its coefficient. The earlier upper bounds cover
+all starts; their matching lower examples must not be read as lower bounds
+of the same size for every start.
+
+The independent explosive-growth mechanism is classical. Its coefficient
+is recoverable from Waclaw and Evans \cite{we}; related exponential
+embeddings appear in Mitzenmacher, Oliveira and Spencer \cite{mos}.
+The multistate nonlinear-voter drift is also established \cite{ramirez}.
+The issue here is the synchronous interacting-population theorem, including
+losses, many competing labels and the uniform upper bound. These related
+models have different update schedules or sampling conventions, which
+matter for exact finite transition probabilities.
+
+\section{The same question for larger unanimous panels}
+Now each agent samples a fixed integer $q\ge2$ agents. It copies only if
+all $q$ agree and otherwise retains its opinion. The panel size is fixed
+independently of $n$. Define
+\[
+ C_q=(q-1)^{q-1}\left(\frac{\pi}{q\sin(\pi/q)}\right)^q.
+\]
+\begin{theorem}[Fixed unanimous sample counts]\label{thm:time}
+For every fixed $q\ge2$ and $\varepsilon>0$,
+\[
+ \sup_{\mathbf c}\PP_{\mathbf c}\left\{
+ T>(C_q+\varepsilon)\left(\frac{n}{\log n}\right)^{q-1}
+ \right\}\longrightarrow0,
+ \qquad
+ \max_{\mathbf c}\E_{\mathbf c}[T]
+   =(C_q+o(1))\left(\frac{n}{\log n}\right)^{q-1}.
+\]
+If the largest initial group has $o(\log n)$ holders, then
+\[
+ T\left(\frac{\log n}{n}\right)^{q-1}\longrightarrow C_q
+ \quad\text{in probability and every fixed positive moment}.
+\]
+\end{theorem}
+The first coefficients are
+$C_2=\pi^2/4$, $C_3=32\pi^3/(81\sqrt3)$ and
+$C_4=27\pi^4/64$. Thus three unanimous samples give a time scale
+$n^2/\log^2 n$, and four give $n^3/\log^3 n$. This extension concerns
+unanimity with retention, not the different majority-panel rule
+studied in \cite{hmajority}.
+
+The sharper polynomial confidence in Theorem~\ref{thm:time2} is currently
+specific to $q=2$. For $q\ge3$, the displayed sharp coefficient has vanishing
+failure probability. A prescribed polynomial failure bound is available
+at a larger time constant. Diffuse means $o(\log n)$, not $O(\log n)$.
+Uniform conclusions hold below each prescribed sublogarithmic envelope,
+but not for a panel size growing with $n$.
+
+\section{Initial support and surviving opinions}
+Give one designated opinion $m_n$ holders and let all other agents have
+distinct labels. It is useful to state the two-choice threshold explicitly.
+\begin{theorem}[One logarithmic seed]\label{thm:seed}
+For $q=2$, suppose $m_n/\log n\to\lambda\in(0,\infty)$. Then
+\[
+ \frac{T\log n}{n}\longrightarrow
+ \begin{cases}
+ \pi^2/4,&\lambda\le4/\pi^2,\\
+ 1/\lambda,&\lambda>4/\pi^2,
+ \end{cases}
+ \quad\text{in probability and every fixed positive moment}.
+\]
+The seed wins with probability tending to zero below $4/\pi^2$ and to
+one above $4/\pi^2$. If
+\[
+ m_n=\frac{4}{\pi^2}\log n+
+ r\sqrt{\frac{4\log n}{3\pi^2}}+o(\sqrt{\log n}),
+ \qquad r\in\mathbb R,
+\]
+then its winning probability tends to $\Phi(r)$, the standard normal CDF.
+\end{theorem}
+For fixed $q\ge2$, the leading time coefficient is
+$\min\{C_q,[(q-1)\lambda^{q-1}]^{-1}\}$, and the winner threshold is
+$\kappa_q=((q-1)C_q)^{-1/(q-1)}$.
+Writing
+$m_n=\kappa_q\log n+r\sqrt{\kappa_q\log n/(2q-1)}
++o(\sqrt{\log n})$
+again gives winning probability $\Phi(r)$. At the leading threshold alone,
+the time limit holds but no winner limit is specified. The normal curve
+describes a winning probability, not a claim that consensus time is normal.
+
+\ifcourse
+\begin{center}
+\begin{tikzpicture}
+\begin{axis}[width=.78\linewidth,height=4cm,xmin=-3,xmax=3,ymin=0,ymax=1,
+ xlabel={Seed excess $r$ in the units above},ylabel={Limiting win probability},
+ xtick={-3,-2,-1,0,1,2,3},ytick={0,.5,1},axis lines=left,
+ grid=major,grid style={gray!15},tick label style={font=\small},label style={font=\small}]
+\addplot[red,very thick] table[x=r,y=phi]{core/normal.tsv};
+\end{axis}
+\end{tikzpicture}
+\end{center}
+\noindent\textit{The curve evaluates the normal CDF. It contains no fitted or simulated points.}
+\fi
+
+Let $K(t)$ count the labels present after round $t$, and let $K_0=K(0)$.
+It is nonincreasing because an extinct label cannot be sampled or retained.
+The number of agents stays equal to $n$.
+\begin{theorem}[Late diversity collapse]\label{thm:diversity}
+For every fixed $q\ge2$, if the largest initial group has $o(\log n)$
+holders, then for each fixed $0<\delta<1$,
+\[
+ \frac{K(\lfloor(1-\delta)T\rfloor)}{K_0}\longrightarrow1
+ \quad\text{in probability}.
+\]
+Under the stronger hypothesis that initial sizes are bounded by a fixed
+integer $M$, let $\sigma_\alpha=\inf\{t:K(t)\le\alpha K_0\}$ for
+fixed $0<\alpha<1$. There is $B=B(q,M,\alpha)<\infty$ such that
+\[
+ \PP\bigl(|T-\sigma_\alpha-\log_2\log n|\le B\bigr)\longrightarrow1.
+\]
+\end{theorem}
+At 90\% of the eventual duration, the fraction of initial labels still
+present tends to one. This does not exclude a few early extinctions.
+The second assertion concerns losing a fixed fraction of labels. It is
+not obtained by applying the first assertion with a changing $\delta$.
+Its bounded error has no asserted limiting distribution or moment law.
+
+\section{The proof structure}
+The lower and upper bounds use different comparisons. Removing departures
+makes a group grow faster, which can exclude an early consensus time.
+To establish a timely consensus, the upper bound must retain departures
+and show that one of many real opportunities succeeds.
+
+\input{core/roadmap}
+
+The opening proves the common sharp lower bound below. The uniform
+upper bounds are proved in Theorems~\ref{uc:thm:main} and~\ref{main:sharp}.
+Section~\ref{ub:section} restarts the uniform upper bound to control tails,
+then combines it with the lower bound to obtain diffuse attainment and
+worst-case moments. The stronger
+first-hit and population-path estimates are retained for the later results.
+Theorems~\ref{seed:leading}--\ref{seed:critical} prove the seed claims,
+and Theorems~\ref{div:relative}--\ref{div:window} prove the diversity claims.
+The summaries below explain how these arguments fit together.
+
+\ifcourse
+Markov's inequality, Chernoff bounds and the second-moment method are
+standard course tools \cite{mu}. Their hypotheses are checked at the
+point where each is used below. The main additional difficulty is the
+construction of comparisons that preserve the population's exact law.
+\fi
+
+\input{core/lower_bound}
+\input{core/upper_bound}
+\input{core/seed_proof}
+\input{core/diversity_proof}
+\ifcourse
+\input{core/experiments}
+\fi
+\input{core/limitations}
+\label{core:last}
+\clearpage
+\input{references}

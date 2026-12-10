@@ -1,0 +1,327 @@
+\section{Completion from an observed isolated leader}
+\label{div:isolated:section}
+
+This section starts from a specified observed configuration. It does
+not assert that a first large-support state has the required
+separation. The query count \(q\ge2\) is fixed, and we continue to write
+\(b=q-1\), \(N=n^b\), and \(\ell=\log n\). To distinguish a
+polylogarithmic support exponent from \(b\), fix constants
+\(p>\gamma>1\) and put
+\[
+ B=\lceil\ell^\gamma\rceil,\qquad L=\lceil\ell^p\rceil.
+\]
+
+\begin{aplemma}[Isolated-leader completion]
+\label{div:isolated:completion}
+There is a constant \(G_q\), depending only on \(q\), with the
+following property. For every fixed \(R>0\) there is a constant
+\(G_{q,R}\) such that, for all sufficiently large
+\(n\ge n_0(q,p,\gamma,R)\), the following estimate holds uniformly
+over observed stopping times \(\sigma\), on \(\{\sigma<\infty\}\), and observed states satisfying
+\[
+ N_I(\sigma)\ge L,\qquad
+ \max_{i\ne I}N_i(\sigma)\le B,
+\]
+where \(I\) is chosen measurably from the history at \(\sigma\):
+\begin{equation}
+ \PP\{N_I(\sigma+H_n)=n\mid\Fil_\sigma\}\ge1-n^{-R},
+ \qquad
+ H_n=\left\lceil G_q\frac{N}{L^b}+G_{q,R}\ell\right\rceil.
+ \label{div:isolated:statement}
+\end{equation}
+Thus the designated label, not merely an unspecified opinion,
+reaches consensus by that deadline. The leading completion constant
+\(G_q\) is independent of \(R\) and is unrelated to the sharp
+main-time coefficient \(C_q\).
+
+Moreover, over this single deterministic relative horizon the
+probability of any rival reaching \(2B\) is at most
+\begin{equation}
+ \varepsilon_{\rm cap}(n)
+     =n\left(\frac{e\mu_n}{B}\right)^B,\qquad
+ \mu_n=\frac{H_n(2B)^q}{N}.
+ \label{div:isolated:cap-bound}
+\end{equation}
+For fixed \(q,p,\gamma,R\), this bound is smaller than every fixed
+inverse power of \(n\), for sufficiently large \(n\).
+\end{aplemma}
+
+\begin{proof}
+Condition on the complete observed state and past at \(\sigma\),
+then shift its time to zero. All comparisons below are conditional
+on current observed histories. They are uniform over the allowed
+starting configurations, so the proof also establishes the stated
+stopping-time version.
+
+\subsection*{Exact rows and a single rival-cap payment}
+
+At a state where the designated label has \(j\) holders and its
+rivals have counts \(a_i\), let \(G\) and \(E\) be its incoming and
+departing counts in the next row. The two updater sets are disjoint,
+and hence, conditionally on the old state,
+\begin{equation}
+ G\sim\Bin(n-j,(j/n)^q),\qquad
+ E\sim\Bin\left(j,\sum_{i\ne I}(a_i/n)^q\right),
+ \qquad N_I'=j+G-E,
+ \label{div:isolated:row}
+\end{equation}
+with \(G,E\) independent. Replacement and self-sampling give exactly
+these probabilities. While all rivals are below \(2B\),
+\begin{equation}
+ \sum_{i\ne I}a_i^q\le(2B)^b(n-j),\qquad
+ \PP\{\text{a given holder of }I\text{ leaves}\mid\Fil_t\}
+       \le\delta_B:=\frac{(2B)^b}{N}.
+ \label{div:isolated:loss}
+\end{equation}
+
+Let \(\tau_{\rm cap}\) be the first actual row at which a rival
+has at least \(2B\) holders. For a fixed rival, each incoming count
+in an old-state-active row is stochastically bounded by
+\(\Bin(n,(2B/n)^q)\). Its departures can only reduce its count.
+Successive conditional comparisons can use fresh uniforms to give
+independent upper binomials through the row entering
+\(\tau_{\rm cap}\). Continue those upper variables independently
+after the stop, without making any assertion about later actual
+domination. A rival starting with at most \(B\) holders needs at
+least \(B\) cumulative incoming holders to reach \(2B\). Therefore
+Chernoff's inequality, followed by a union over at most \(n\)
+initial labels, gives \eqref{div:isolated:cap-bound}, as soon as
+\(\mu_n<B\). Independence between different rival labels is not
+needed.
+
+For any fixed constants in the displayed horizon,
+\begin{equation}
+ \frac{\mu_n}{B}
+ \le C(q)(B/L)^b+
+            C(q,R)\frac{B^b(\ell+1)}{N}
+       \longrightarrow0.
+ \label{div:isolated:cap-scale}
+\end{equation}
+Here and below the constants absorb the fixed chosen horizon
+coefficients. Since \(B/\ell\to\infty\), the logarithm
+\(\ell+B[1+\log(\mu_n/B)]\) is eventually below
+\(-S\ell\) for every fixed \(S>0\). This proves the asserted
+strength of the cap bound. It will be paid once over the entire
+horizon, not once per stage or once after a future safety
+conditioning.
+
+\subsection*{Growth stages, including their entering rows}
+
+Put \(K_q=2^{q+5}\). Consider an observed stage start at which
+the designated support is in \([s,2s)\), with \(s\ge L\) an
+integer, and \(s<n/4\). If support already reaches \(n/4\), no such
+stage is needed. Set
+\begin{equation}
+ h_s=\left\lceil K_qN/s^b\right\rceil,\qquad
+ u_s=\min(2s,\lceil n/4\rceil).
+ \label{div:isolated:stage}
+\end{equation}
+Stop on the first upper crossing \(N_I\ge u_s\), lower crossing
+\(N_I<s/2\), rival-cap crossing, or after \(h_s\) rows. Every
+boundary is checked after the complete synchronous update.
+All active old states have \(s/2\le j<2s\), and
+\(2s<n/2\).
+
+There are at most \(2s\) designated holders in any such old state.
+By \eqref{div:isolated:loss}, total departures through the stopped
+stage are dominated by a binomial with \(2sh_s\) trials and
+probability \(\delta_B\), using fresh conditional upper variables
+and independent padding after the stop. Its mean satisfies
+\begin{equation}
+ 2sh_s\delta_B
+ \le2(K_q+1)s(2B/s)^b
+ \le2(K_q+1)s(2B/L)^b=o(s).
+ \label{div:isolated:stage-loss}
+\end{equation}
+We used \(N/s^b\ge1\) to pay the round ceiling. The bound is uniform
+over all stages. For sufficiently large \(n\) its right side is at
+most \(s/16\), and thus
+\begin{equation}
+ \PP\{\text{at least }s/2\text{ stage departures}
+                 \mid\text{observed stage start}\}
+ \le(e/8)^{s/2}.
+ \label{div:isolated:stage-loss-tail}
+\end{equation}
+With fewer than \(s/2\) departures the leader cannot fall below
+\(s/2\), irrespective of its arrivals. This implication includes
+the row that would cause the lower crossing.
+
+In each active old state there are at least \(\lfloor n/2\rfloor\)
+nonholders, each of which adopts the designated label with
+probability at least \((s/(2n))^q\). Conditional uniform
+couplings therefore supply independent lower variables
+\[
+ Z_t\sim\Bin(\lfloor n/2\rfloor,(s/(2n))^q)
+\]
+for the incoming counts before stopping. After the stop, pad this
+lower sequence with fresh variables of the same law. Its total
+mean over \(h_s\) rows is at least
+\begin{equation}
+ h_s\frac{s^q}{3\,2^qN}
+ \ge\frac{K_q}{3\,2^q}s=\frac{32}{3}s\ge10s,
+ \label{div:isolated:stage-gain}
+\end{equation}
+where \(\lfloor n/2\rfloor\ge n/3\) for \(n\ge3\).
+The lower-tail Chernoff bound consequently gives
+\(\PP\{\sum_{t<h_s}Z_t<2s\}\le e^{-s}\).
+
+If there is no rival-cap crossing, no upper crossing, and fewer
+than \(s/2\) departures, then there is also no lower crossing.
+All \(h_s\) rows of this stage are therefore active. At least
+\(2s\) arrivals would give final support greater than \(2s\),
+contradicting the absence of the upper crossing. With
+\[
+ c_0=\min\{1,\tfrac12\log(8/e)\}>0,
+\]
+we have proved the conditional bound
+\begin{equation}
+ \PP\{\text{no upper crossing within }h_s
+       \text{ and no rival-cap crossing}
+          \mid\text{observed stage start}\}
+ \le2e^{-c_0s}.
+ \label{div:isolated:stage-error}
+\end{equation}
+This uses only a union bound for the gain and loss errors, not
+independence between their comparison arrays. It does not condition
+the actual transitions on later absence of a cap crossing.
+
+Use thresholds \(L,2L,4L,\ldots\). At each observed stage start below
+\(n/4\), choose the dyadic interval containing the actual designated
+support. A successful upper crossing either reaches \(n/4\), or
+moves into a later dyadic interval; skip all intervals passed by
+its overshoot. Thus each required threshold is used at most once.
+If the initial support is already at least \(n/4\), skip this part
+entirely. With
+\begin{equation}
+ A_q=\frac{K_q}{1-2^{-b}},\qquad
+ J_n=1+\lceil\log_2 n\rceil,
+ \label{div:isolated:stage-constants}
+\end{equation}
+the total stage budget, even on a history where an attempted stage
+fails, is at most
+\begin{equation}
+ A_q\,N/L^b+J_n.
+ \label{div:isolated:stage-budget}
+\end{equation}
+On a failure one simply stops the construction and charges its
+probability. Integrating \eqref{div:isolated:stage-error} at the
+observed stage starts gives a total error at most
+\(2J_ne^{-c_0L}\), apart from the single global rival-cap event.
+This is smaller than every fixed inverse power of \(n\), because
+\(L/\ell\to\infty\). A final upper crossing is allowed to
+overshoot \(n/4\) by any amount.
+
+\subsection*{Macroscopic completion by a killed expectation}
+
+Stop the stage construction at its first designated crossing of
+\(n/4\), or at its first failed stage. Its end time is an observed
+bounded stopping time, and the event that it ended with the
+designated crossing is measurable there. On that event write its
+time as \(\tau\); take \(\tau=0\) if the initial designated support
+was already at least \(n/4\). At an eligible start,
+\(N_I(\tau)\ge n/4\) and all rivals are below \(2B\). Give this phase
+\[
+ h=\lceil G_{q,R}\ell\rceil
+\]
+further rounds. Stop its comparison on a rival-cap crossing or
+when cumulative departures from the designated label in this
+phase reach \(n/8\). The whole row creating either event is
+included. Conditional on the observed start, total departures
+through those stopped rows are bounded by \(\Bin(nh,\delta_B)\).
+Consequently the departure exception is at most
+\begin{equation}
+ \varepsilon_{\rm dep}(n)
+       =(8e h\delta_B)^{n/8}
+       =\left[8e h(2B/n)^b\right]^{n/8}.
+ \label{div:isolated:macro-loss}
+\end{equation}
+For large \(n\) this Chernoff bound applies and is smaller than
+every fixed inverse power of \(n\). Outside the departure
+exception, at each old safe state the leader still has at least
+\(n/8\) holders, since its arrivals are nonnegative.
+
+Let \(m=n-j\) be the current minority mass. The exact next
+conditional mean from \eqref{div:isolated:row} is
+\begin{align}
+ \E[m'\mid\Fil_t]
+   &=m[1-(j/n)^q]+j\sum_{i\ne I}(a_i/n)^q\notag\\
+   &\le m[1-8^{-q}+\delta_B]
+    \le \rho_q m,\qquad
+       \rho_q=1-\tfrac12\,8^{-q}<1,
+ \label{div:isolated:contraction}
+\end{align}
+provided \(\delta_B\le8^{-q}/2\). For the second term we used
+\(j\sum_i a_i^q/n^q\le(j/n)\delta_Bm\le\delta_Bm\).
+
+Define the killed mass \(Y_r\) to be the actual mass
+\(m_{\tau+r}\) if neither comparison exception has occurred
+through that row, and zero otherwise. It stays zero after being
+killed. On a surviving old history its next value is bounded by
+the unrestricted actual next mass; killing on the entering bad
+row can only decrease this nonnegative variable. Thus
+\begin{equation}
+ \E[Y_{r+1}\mid\Fil_{\tau+r}]\le\rho_qY_r,\qquad
+ \E[Y_h\mid\Fil_\tau]\le n\rho_q^h.
+ \label{div:isolated:killed-expectation}
+\end{equation}
+Integrality gives
+\begin{equation}
+ \PP\{m_{\tau+h}>0,\ \text{no comparison exception}
+                       \mid\Fil_\tau\}
+       \le n\rho_q^h.
+ \label{div:isolated:killed}
+\end{equation}
+No actual row has been sampled under a future-survival condition.
+If the minority mass vanishes, it is precisely \(I\) that holds
+all \(n\) agents, and that state is absorbing.
+
+\subsection*{One horizon and the final error}
+
+For example, choose
+\begin{equation}
+ G_q=2A_q+2,\qquad
+ G_{q,R}=\frac{R+3}{-\log\rho_q}.
+ \label{div:isolated:chosen-constants}
+\end{equation}
+Then \(n\rho_q^h\le n^{-R-2}\).
+For large \(n\), \((G_q-A_q)N/L^b\ge J_n+1\), since
+\(N/L^b\) dominates \(\log n\). The sum of the stage budget and
+the final rounded duration therefore fits in \(H_n\) from
+\eqref{div:isolated:statement}. This proves that the single
+rival-cap payment already covers every stage and the full
+macroscopic phase, despite its random observed start.
+
+All comparisons in that phase are uniform over eligible observed
+states. They may therefore be applied at \(\tau\), and their
+conditional probabilities integrated over the preceding histories.
+Combining the errors gives
+\begin{equation}
+ \PP\{N_I(H_n)<n\}
+ \le \varepsilon_{\rm cap}(n)
+       +2J_ne^{-c_0L}+\varepsilon_{\rm dep}(n)
+       +n\rho_q^h.
+ \label{div:isolated:total-error}
+\end{equation}
+The first three terms are each eventually at most \(n^{-R-2}\);
+the fourth has that bound by the chosen constant. For \(n\ge2\)
+their sum is at most \(n^{-R}\).
+
+For clarity, sufficient large-\(n\) conditions used in the proof
+are \(2B<L<n/4\),
+\[
+ 2(K_q+1)(2B/L)^b\le1/16,\qquad
+ \delta_B\le8^{-q}/2,\qquad
+ (G_q-A_q)N/L^b\ge J_n+1,
+\]
+the applicability conditions for the two upper Chernoff bounds,
+and the three error comparisons just stated. All hold for fixed
+\(q,R,p,\gamma\) with \(p>\gamma>1\). They define a sufficiently
+large threshold; the lemma asserts no calibrated small-\(n\)
+onset. The leading constant \(G_q\) is independent of \(R\).
+Restoring the observed initial time \(\sigma\) proves the lemma.
+\end{proof}
+
+The proof begins with an isolated designated label. To use it at a
+first support crossing, a separate argument must show that every
+other label is at most \(B\) at that observed row. A maximum-based
+consensus-time bound alone does not provide this hypothesis.

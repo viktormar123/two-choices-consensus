@@ -1,0 +1,252 @@
+\section{Two finite estimates for observed restarts}\label{sec:ne}
+
+The first estimate keeps population concentration from falling very far.
+The second pays for the remaining time on an observed failure event. Neither
+uses a sharp consensus-time theorem or a continuous-time approximation.
+
+\subsection{An exponential norm supermartingale}
+
+\begin{aplemma}[Norm persistence]\label{ne:norm}
+For every finite $n\geq2$ and integer $q\geq2$, put
+$L_t=\|(N_i(t))_i\|_q$. Then $\exp(-L_t/2)$ is a nonnegative
+supermartingale. Consequently, for $u\geq0$,
+\begin{equation}\label{ne:crossing}
+ \PP\{L_t\leq L_0-u\text{ for some }t\geq0\}\leq e^{-u/2}.
+\end{equation}
+For $0<\eta<1$ this implies
+\begin{equation}\label{ne:norm-D}
+ \PP\{D_t\leq\eta D_0\text{ for some }t\geq0\}
+ \leq \exp\!\left\{-\frac{1-\eta^{1/q}}2(nD_0)^{1/q}\right\}.
+\end{equation}
+The same bounds hold conditionally at an almost surely finite observed
+stopping time, with the actual configuration there as the starting state.
+\end{aplemma}
+
+\begin{proof}
+Condition on an old count vector $c=(c_i)_i$, and write $L=\|c\|_q$.
+Define
+\[
+ w_i=\frac{c_i^{q-1}}{L^{q-1}}.
+\]
+These weights lie in $[0,1]$ and have dual norm one. H\"older's inequality
+therefore gives $\|c'\|_q\geq\sum_iw_ic'_i$ for every possible new vector
+$c'$, while $\sum_iw_ic_i=L$. If $X_v$ is the new weight of agent $v$
+minus its old weight, then
+\begin{equation}\label{ne:tangent}
+ L'-L\geq\sum_{v=1}^nX_v.
+\end{equation}
+Conditional on the old configuration, the $X_v$ are independent and belong
+to $[-1,1]$. An agent of old opinion $i$ changes to opinion $j\ne i$ with
+probability $(c_j/n)^q$. Retention and resampling of its own opinion both
+contribute zero to $X_v$.
+
+Set $z_i=c_i^{q-1}$ and let
+$d=\sum_v\E[X_v\mid c]$ and $V=\sum_v\E[X_v^2\mid c]$.
+Pairing the two directed transitions between each distinct pair of labels
+gives
+\begin{align}
+ d&=\frac1{n^qL^{q-1}}\sum_{i<j}c_ic_j(z_j-z_i)^2\geq0,
+       \label{ne:drift}\\
+ V&=\frac1{n^qL^{2q-2}}\sum_{i<j}c_ic_j(z_i+z_j)(z_j-z_i)^2
+       \leq2d.\label{ne:raw-second}
+\end{align}
+For the last inequality use $c_i\leq L$. Here $V$ is a sum of raw second
+moments, not the variance of the sum. The cancellation in
+\eqref{ne:drift} is exact, including at balanced configurations.
+
+For $|x|\leq1$ and $\theta>0$, Taylor's integral remainder gives
+\[
+ e^{-\theta x}\leq1-\theta x+\frac{\theta^2e^\theta}{2}x^2.
+\]
+Taking expectations, using $1+y\leq e^y$, and multiplying the independent
+updater factors yields
+\begin{align*}
+ \E\!\left[\exp\!\left(-\theta\sum_vX_v\right)\middle|c\right]
+ &\leq\exp\!\left(-\theta d+\frac{\theta^2e^\theta}{2}V\right)\\
+ &\leq\exp\bigl[(-\theta+\theta^2e^\theta)d\bigr].
+\end{align*}
+The intermediate affine upper bounds are positive because they bound
+expectations of positive variables. With $\theta=1/2$ we have
+$\theta e^\theta<1$. Combining the last display with
+\eqref{ne:tangent} proves
+\[
+ \E[e^{-L'/2}\mid c]\leq e^{-L/2}.
+\]
+
+Let $\tau=\inf\{t:L_t\leq L_0-u\}$. Bounded optional stopping at
+$\tau\wedge H$ gives
+\[
+ e^{-(L_0-u)/2}\PP(\tau\leq H)
+ \leq\E[e^{-L_{\tau\wedge H}/2}]\leq e^{-L_0/2}.
+\]
+Let $H\to\infty$ to obtain \eqref{ne:crossing}. Substituting
+$u=(1-\eta^{1/q})L_0$ proves \eqref{ne:norm-D}. The same calculation
+applies to fresh sampling panels after an observed stopping history.
+It includes the whole row that first crosses the boundary.
+\end{proof}
+
+\subsection{Entropy and the number of remaining opinions}
+
+For a probability vector $x$, let
+$\mathcal H(x)=-\sum_i x_i\log x_i$, with $0\log0=0$.
+
+\begin{aplemma}[Entropy restart bound]\label{ne:entropy}
+Suppose at most $K\geq2$ opinions are present. For fixed $q\geq3$, the
+remaining consensus time from the current state satisfies
+\begin{equation}\label{ne:entropy-mean}
+ \E_x T\leq72nK^{q-2}\mathcal H(x)
+       \leq72nK^{q-2}\log K.
+\end{equation}
+Put $b_K=\lceil144nK^{q-2}\log K\rceil$. For every integer $j\geq0$
+and every fixed $s>0$,
+\begin{equation}\label{ne:entropy-tail}
+ \PP_x(T>jb_K)\leq2^{-j},\qquad
+ \E_x T^s\leq C_s b_K^s.
+\end{equation}
+These bounds hold conditionally at an observed stopping time. In particular,
+if an event $E$ is measurable at such a time $\sigma$, and at most $K$
+opinions remain on $E$, then
+\begin{equation}\label{ne:observed-payment}
+ \E[(T-\sigma)_+^s\mathbf1_E]\leq C_s b_K^s\PP(E).
+\end{equation}
+For $s=1$, $C_sb_K$ in this payment may be replaced by
+$72nK^{q-2}\log K$. With $K=n$, the uniform mean bound is $72N\ell$.
+\end{aplemma}
+
+\begin{proof}
+We prove a uniform entropy decrease before consensus and then restart.
+Write $x_i=c_i/n$, $S_q=\sum_ix_i^q$, and $r=1-S_q$.
+An updater of old opinion $a$ outputs $i$ with probability
+\[
+ p_i^{(a)}=x_i^q+r\mathbf1_{\{i=a\}}.
+\]
+For the new counts $Z_i$, their means are $\mu_i=ny_i$, where
+\begin{equation}\label{ne:mean-profile}
+ y_i=x_i(r+x_i^{q-1}).
+\end{equation}
+Different agents' outputs are independent. Counts of different opinions
+need not be independent.
+
+Sort the $k$ positive $x_i$ in decreasing order. The multipliers
+$r+x_i^{q-1}$ decrease in the same order, and their $x$-weighted average
+is one. Each leading segment therefore has weighted average at least one.
+Put $D_j=\sum_{i\le j}(y_i-x_i)$. Then $D_j\ge0$ and $D_k=0$.
+Convexity of $g(z)=z\log z$ and summation by parts give
+\begin{align*}
+ \mathcal H(x)-\mathcal H(y)
+ &\ge\sum_i(1+\log x_i)(y_i-x_i)\\
+ &=\sum_{j<k}D_j\log(x_j/x_{j+1})\ge0.
+\end{align*}
+The endpoint term vanishes because $D_k=0$, and each remaining term
+is nonnegative. Only positive old coordinates are used; extinct
+coordinates remain zero.
+
+\paragraph{A finite Jensen-gap estimate.}
+Write $Z=\sum_{i=1}^m B_i$ for independent Bernoulli variables with
+means $p_i$, total mean $\mu>0$ and variance $V$. Reveal them in order.
+Put
+\[
+ A_i=\sum_{j<i}B_j+\sum_{j>i}p_j,\qquad M_i=A_i+B_i,
+ \qquad M_{i-1}=A_i+p_i.
+\]
+With $g(0)=0$, the function $g(z)-z^2/[2(a+1)]$ is convex on
+$[a,a+1]$ for every $a\ge0$, since $g''(z)=1/z\ge1/(a+1)$
+for $z>0$, with continuity at zero.
+Conditional Jensen given $B_1,\ldots,B_{i-1}$, followed by Jensen
+for the reciprocal and
+$\E A_i=\mu-p_i\le\mu$, gives
+\[
+ \E g(M_i)-\E g(M_{i-1})
+ \ge\frac{p_i(1-p_i)}2\,\E\frac1{A_i+1}
+ \ge\frac{p_i(1-p_i)}{2(\mu+1)}.
+\]
+Sum from $M_0=\mu$ to $M_m=Z$ to obtain the stronger lower bound
+$V/[2(\mu+1)]$, and hence, including $V=0$,
+\[
+ \E g(Z)-g(\mu)\geq\frac{V}{6(\mu+1)}.
+\]
+Applying this to each $Z_i$ separately is legitimate. Since
+$\sum_iZ_i=n$ deterministically, it gives
+\begin{equation}\label{ne:entropy-gap}
+ \mathcal H(y)-\E\mathcal H(Z/n)
+ \geq\frac1{6n}\sum_i\frac{\operatorname{Var}(Z_i)}{\mu_i+1}.
+\end{equation}
+
+\paragraph{States with $S_q\leq3/4$.}
+Suppose there are $k$ positive coordinates, where $2\leq k\leq K$.
+Writing $j_i=nx_i\geq1$, the exact variance is
+\[
+ \operatorname{Var}(Z_i)
+ =j_i(S_q-x_i^q)(r+x_i^q)+(n-j_i)x_i^q(1-x_i^q).
+\]
+Both factors $r+x_i^q$ and $1-x_i^q$ are at least $r$.
+Also $\mu_i\leq2j_i$ and therefore $\mu_i+1\leq3j_i$.
+It follows that
+\begin{align*}
+ \sum_i\frac{\operatorname{Var}(Z_i)}{\mu_i+1}
+ &\geq\frac r3\sum_i\left[S_q+(n/j_i-2)x_i^q\right]\\
+ &=\frac r3\left[(k-2)S_q+S_{q-1}\right].
+\end{align*}
+Jensen's inequality gives $S_{q-1}\geq k^{2-q}\geq K^{2-q}$.
+Since $r\geq1/4$, \eqref{ne:entropy-gap} yields
+\begin{equation}\label{ne:entropy-drift}
+ \mathcal H(x)-\E\mathcal H(Z/n)
+ \geq\frac1{72nK^{q-2}}.
+\end{equation}
+This decrease comes from fluctuations even when the conditional mean of
+an exactly balanced configuration is unchanged.
+
+\paragraph{States with $S_q>3/4$.}
+Let $a=\max_i x_i$ and $h=1-a$. The maximum is unique because
+$S_q\leq a^{q-1}$ implies $a^{q-1}>3/4$ and $a>3/4$.
+The increase of its mass in the mean profile is
+\begin{align*}
+ \Delta=y_1-a
+ &=a\left[h a^{q-1}-\sum_{i>1}x_i^q\right]\\
+ &\geq ah(a^{q-1}-h^{q-1})\geq\frac38h.
+\end{align*}
+Here $h<1/4$, so $h^{q-1}<1/4$.
+Before consensus $k\ge2$. In the entropy partial-sum bound above,
+$D_1=\Delta$ and $x_2\le h$. Keeping its first nonnegative term gives
+\[
+ \mathcal H(x)-\mathcal H(y)
+ \ge\Delta\log(a/x_2)
+ \ge\Delta\log(a/h)\ge\frac38h\log3,
+\]
+where $a/h>3$.
+A nonconsensus state has $h\geq1/n$. Concavity of entropy gives
+$\E\mathcal H(Z/n)\leq\mathcal H(y)$, so the last display implies
+\eqref{ne:entropy-drift} in this case as well.
+
+\paragraph{Stopping and moment bounds.}
+After consensus the entropy is zero. Sum the expected decrease
+\eqref{ne:entropy-drift} through the first $t$ rounds to obtain
+\[
+ \frac1{72nK^{q-2}}\sum_{u=0}^{t-1}\PP(T>u)
+ \leq\mathcal H(x).
+\]
+Letting $t\to\infty$ proves \eqref{ne:entropy-mean}, including almost
+sure consensus, without assuming a finite expectation in advance.
+
+Markov's inequality now gives $\PP_x(T>b_K)\leq1/2$ uniformly over
+states with at most $K$ opinions. That number cannot increase. Condition
+successively at the deterministic times $b_K,2b_K,\ldots$ and use fresh
+sampling panels to obtain the first part of \eqref{ne:entropy-tail}.
+For the moments, split time into these same blocks. For example,
+\[
+ \E_x T^s
+ \leq b_K^s\left[1+\sum_{j\geq1}(j+1)^s2^{-j}\right],
+\]
+which proves the second part with a finite constant depending only on $s$.
+Conditioning at an observed $\sigma$ and multiplying by
+$\mathbf1_E$ proves \eqref{ne:observed-payment}. No independence between
+successive blocks is asserted or needed.
+\end{proof}
+
+\begin{apremark}
+The all-state restart bound $72N\ell$ is a factor of order $\ell^q$
+larger than $a_n$. It is sufficient to pay for exponentially rare observed
+failures, but an unspecified $o(1)$ failure probability would not suffice
+for a moment argument. The later proofs retain explicit failure bounds
+until this payment is made.
+\end{apremark}

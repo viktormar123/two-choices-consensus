@@ -1,0 +1,204 @@
+\section{Large maxima and a moving norm bound}
+\label{gs:sec:large-moving}
+\noindent\emph{Purpose. Provides large-group completion and full-crossing norm control, used in Theorem~\ref{thm:sharp}.}\par
+\label{app:sharp:bulk}
+
+Throughout this section $\ell=\log n$, all original labels remain as
+coordinates, and $D=\sum_iN_i^2/n$. All stopping times refer to the full
+observed synchronous history. A stopping update is retained in full.
+We first extract a quantitative consequence of the uniform progress step;
+the later sections control the process around deterministic moving centers.
+
+\subsection{Finite completion bounds for a large norm or maximum}
+
+The threshold constant in Proposition~\ref{ua:prop:high} may be replaced
+by any fixed $C_A\ge\max\{1,C_P\}$, where $C_P$ is the constant in
+Proposition~\ref{prop:publictime}. Indeed, its scalar comparison requires
+only $A=O(\ell^2)$: enlarging the fixed coefficient changes the sufficiently
+large $n$ threshold, but not the constants $a,C_*$ in that proposition.
+In this subsection write
+\[
+ A=\lceil C_A\ell^2\rceil,\qquad \gamma=a,\qquad K_*=2C_*,
+ \qquad h(u)=\frac{1+\log(1+u)}u .
+\]
+We use the progress step only for $D\ge\ell$, within its stated range.
+
+\begin{aplemma}[A finite norm-dependent budget]\label{gs:lem:normfinish}
+For $U\ge1$, define
+\begin{align}
+ I(U)&=\int_U^\infty\frac{1+\log(1+v)}{v^{3/2}}\,dv
+   =\frac{2[1+\log(1+U)]}{\sqrt U}
+        +4\arctan\frac1{\sqrt U},\label{gs:large:integral}\\
+ \mathcal F(U)&=\frac{K_*}{\gamma}
+                 (1+\gamma/\sqrt U)^{3/2}I(U),\nonumber\\
+ J_n(U)&=\left\lceil\frac{A}{\gamma\sqrt U\,\ell}\right\rceil+1,
+ \nonumber\\
+ \mathcal B_n(U)&=\left\lceil\frac n\ell\mathcal F(U)\right\rceil
+       +J_n(U)+\left\lceil\frac{C_Pn\ell}{A}\right\rceil,
+ \nonumber\\
+ \mathcal E_n(U)&=\frac{J_n(U)A^2}{\gamma\sqrt U\,\ell n^{3/4}}
+                    +n^{-2}.\label{gs:large:budget}
+\end{align}
+For all sufficiently large $n$, uniformly over $U\ge1$ and all actual
+states with $D\ge U\ell$,
+\begin{equation}
+ \PP\{T>\mathcal B_n(U)\}\le\mathcal E_n(U).
+ \label{gs:large:normtail}
+\end{equation}
+Here $\mathcal F$ decreases to zero, with
+$\mathcal F(U)=O(\log(1+U)/\sqrt U)$, and
+$\sup_{U\ge1}\mathcal E_n(U)=O_{C_A}(\ell^4n^{-3/4})+n^{-2}$.
+\end{aplemma}
+
+\begin{proof}
+If the maximum already reaches $A$, apply
+Proposition~\ref{prop:publictime}. Otherwise, start a progress step at the
+current observed norm $D$. By Proposition~\ref{ua:prop:high}, its duration
+and failure probability are at most
+\begin{equation}
+ K_*\frac n\ell h(D/\ell)+1,
+ \qquad \frac{A^2}{\gamma\sqrt{D\ell}\,n^{3/4}}.
+ \label{gs:large:onephase}
+\end{equation}
+A success reaches $A$ or increases the observed norm past
+$D+\gamma\sqrt{D\ell}$. Restart only on these observed successes, and stop
+at the first failure or the first maximum of size $A$. No monotonicity of
+the norm between phase endpoints is needed.
+
+Let $u_j=D_j/\ell$ be the successive phase-start values. Before termination
+$U\le u_j<A/\ell$, and successful norm endpoints satisfy
+$u_{j+1}>u_j+\gamma\sqrt{u_j}$. Put $R_U=1+\gamma/\sqrt U$.
+For $v\in[u,u+\gamma\sqrt u]$, with $u\ge U$,
+\[
+ v\le R_Uu,\qquad h(v)\ge h(u)/R_U,\qquad
+ \sqrt v\le\sqrt{R_Uu}.
+\]
+Consequently
+\[
+ \int_u^{u+\gamma\sqrt u}\frac{h(v)}{\sqrt v}\,dv
+       \ge\gamma R_U^{-3/2}h(u).
+\]
+These intervals are disjoint for all phase starts, including the final
+attempt if it fails. Thus their total noninteger duration is bounded by
+$n\mathcal F(U)/\ell$. Integration by parts gives
+\eqref{gs:large:integral}. Each norm increment exceeds
+$\gamma\sqrt U\,\ell$, so there are at most $J_n(U)$ attempts.
+This pays all rounding terms and, by conditional union bounds, all phase
+failures in \eqref{gs:large:budget}. The public completion estimate at the
+observed first $A$ hit contributes its displayed time and $n^{-2}$ error.
+Its hypotheses hold at the actual entering state, including overshoots.
+If $U\ell\ge A$, the initial public-completion branch suffices; if the
+class of initial states is empty, the assertion is vacuous. All constants
+in the progress estimate are uniform over its eligible states, which also
+proves the asserted uniformity in $U$.
+\end{proof}
+
+In the next lemma only, $A$ is an arbitrary target in the stated range.
+After its proof, $A$ again denotes the completion threshold
+$\lceil C_A\ell^2\rceil$ fixed above.
+
+\begin{aplemma}[Growth to an arbitrary submacroscopic target]\label{uc:lem:growth}
+Suppose an actual state has maximum at least \(b\ge30\), where
+\(b<A\le3n/4\), and has \(D<b/2\). Except with probability
+\(4e^{-b/30}\), within \(\lceil130n/b\rceil\) rounds its actual maximum
+reaches \(A\) or its actual norm reaches \(b/2\).
+The entire entering update is retained.
+\end{aplemma}
+\begin{proof}
+If the initial maximum is already at least \(A\), the assertion is
+immediate. Otherwise choose an initially largest label. At an observed
+stage start let its actual count be \(r\ge b\). Stop at a global
+maximum at least \(A\), norm at least \(b/2\), focal count at least
+\(2r\), focal count below \(0.9r\), or after
+\(h_r=\lceil64n/r\rceil\) rounds, giving the first two exits priority.
+At a safe old state the focal count \(j\) satisfies
+\(0.9r\le j<\min(2r,A)\). Its independent arrival and departure
+means are
+\[
+ \alpha_j=(1-j/n)j^2/n,\qquad
+ \beta_j=jD/n-j^3/n^2.
+\]
+Since \(D/j\le5/9<1\) and \(j<3n/4\),
+\[
+ \frac{\beta_j}{\alpha_j}
+ =\frac{D/j-j/n}{1-j/n}\le D/j\le5/9,
+ \qquad \alpha_j\ge\frac{81r^2}{400n}.
+\]
+For \(\theta=\log(3/2)\), the independent Bernoulli update gives
+\[
+ \EE[e^{-\theta\Delta N_i}\mid\Fil_t]
+ \le\exp\{\alpha_j(e^{-\theta}-1)+\beta_j(e^\theta-1)\}
+ \le e^{-\alpha_j/18}\le e^{-9r^2/(800n)}.
+\]
+With \(\sigma\) the stage length, therefore,
+\[
+ Y_s=\exp\{-\theta(N_i(s\wedge\sigma)-r)
+                    +9r^2(s\wedge\sigma)/(800n)\}
+\]
+is a nonnegative supermartingale including the full entering update.
+At an unsuccessful lower exit it is at least \(e^{\theta r/10}\);
+at a timeout without success it is at least
+\(e^{(0.72-\theta)r}\ge e^{11r/50}\). Bounded optional stopping
+bounds failure by
+\(e^{-\theta r/10}+e^{-11r/50}\le2e^{-r/30}\).
+
+Restart a successful doubling at its actual, possibly overshot count.
+The successive stage starts at least double; their number is at most
+\(1+\log_2(n/b)\le2n/b\). Summing the noninteger durations and
+rounding terms gives at most \(130n/b\), and summing conditional
+errors gives
+\[
+ 2\sum_{q\ge0}e^{-2^q b/30}\le4e^{-b/30}.
+\]
+These arguments stop at the first failure or either successful global
+exit. Every estimate is conditional on the observed stage-start state;
+there is no conditioning on future norm safety.
+\end{proof}
+
+\begin{aplemma}[Completion from a large logarithmic maximum]
+\label{gs:lem:largefinish}
+For each $\eta>0$ there is a fixed $V_\eta<\infty$ such that
+\begin{equation}
+ \sup_{\max_iN_i(0)\ge V_\eta\ell}
+          \PP\{T>\eta n/\ell\}\longrightarrow0.
+ \label{gs:large:fixedradius}
+\end{equation}
+In particular $M_0/\ell\to\infty$, where $M_0=\max_iN_i(0)$,
+implies $T\ell/n\pto0$, uniformly over the remaining initial counts.
+\end{aplemma}
+
+\begin{proof}
+We prove a finite estimate first. Fix $M\ge\max\{30,2\ell\}$ and an
+initial maximum at least $M$. The initial public-completion branch applies
+if that maximum is at least $A$, and Lemma~\ref{gs:lem:normfinish} applies
+if $D\ge M/2$. In the remaining case $M<A\le3n/4$ eventually and $D<M/2$.
+Apply Lemma~\ref{uc:lem:growth} with $b=M$. Within
+$\lceil130n/M\rceil$ rounds, an actual maximum reaches $A$ or the
+actual norm reaches $M/2$, except with probability $4e^{-M/30}$.
+At that observed exit, apply public completion on a maximum hit or
+Lemma~\ref{gs:lem:normfinish} on a norm hit. The latter uses
+$U=M/(2\ell)\ge1$.
+Thus,
+with the definitions of \eqref{gs:large:budget},
+\begin{equation}
+ \sup_{\max_iN_i(0)\ge M}
+ \PP\!\left\{T>\left\lceil130n/M\right\rceil
+                     +\mathcal B_n(M/(2\ell))\right\}
+ \le4e^{-M/30}+\mathcal E_n(M/(2\ell)).
+ \label{gs:large:maxtail}
+\end{equation}
+All restarts are at bounded observed stopping times and use state-uniform
+bounds. An initially eligible public or norm branch only reduces this budget.
+
+To deduce \eqref{gs:large:fixedradius}, first fix $C_A$ so large that
+$C_P/C_A<\eta/4$. Then choose a fixed $V\ge2$ so that
+$130/V+\mathcal F(V/2)<\eta/2$. For $M=V\ell$, rounding and $J_n$ cost
+$o(n/\ell)$, uniformly. The right side of \eqref{gs:large:maxtail} is
+at most $4n^{-V/30}+O_{C_A}(\ell^4n^{-3/4})+n^{-2}$.
+Integer rounding of $M$ has no effect on the conclusion. The order of
+choices is $\eta$, then the fixed constants $C_A,V$, then $n$; no threshold
+constant grows with $n$ inside a public-completion estimate.
+The last assertion follows by applying this fixed-$V$ statement for each
+$\eta>0$.
+\end{proof}
+

@@ -1,0 +1,333 @@
+\section{Scalar precision on the normal-transition scale}\label{seed:scalar}
+The following calculations concern finite sums of independent exponential
+holding times. They are used to prove the population theorem in the next
+section. The growing-start Gaussian calculation is classical
+\cite{MS23}. We include the finite-target error and moderate-window
+estimates because a leading exponential rate alone is insufficient here.
+
+\subsection{Constants, finite targets, and statements}
+
+Fix an integer \(q\ge3\), and write
+
+\[
+ b=q-1,\quad \ell=\log n,\quad N=n^b,\quad
+ a_n=N\ell^{-b},\quad A=\lceil\ell^4\rceil,
+\]
+\[
+ J=\int_0^\infty\frac{dx}{1+x^q}
+   =\frac{\pi}{q\sin(\pi/q)},\qquad
+ C=b^bJ^q,\qquad \kappa=(bC)^{-1/b}.                 \tag{W1}\label{seed:scalar:W1}
+\]
+
+For integer \(1\le k<L\), let
+
+\[
+ S_{k,L}=\sum_{j=k}^{L-1}\frac{E_j}{j^q},\qquad
+ F_{1,L}(t)=\Pr(S_{1,L}\le t),                        \tag{W2}\label{seed:scalar:W2}
+\]
+
+where the \(E_j\) are independent rate-one exponential variables.
+The target convention is a start at \(k\), followed by holds at
+\(k,k+1,\ldots,L-1\), with arrival at \(L\). All asymptotics below fix
+\(q\); neither growing \(q\) nor a numerical finite-\(n\) onset is claimed.
+
+\paragraph{Finite-target moderate window.} For every fixed \(Z<\infty\),
+uniformly for real \(|z|\le Z\),
+
+\[
+ \log\left[nF_{1,A}\left(
+       \frac{C+z/\sqrt\ell}{\ell^b}\right)\right]
+ =\frac{z\sqrt\ell}{bC}+O_{q,Z}(\log\ell+z^2).       \tag{W3}\label{seed:scalar:W3}
+\]
+
+The argument of \(F_{1,A}\) is positive for all sufficiently large \(n\).
+The statement is about a relative logarithmic probability, not an
+additive approximation to a probability of order \(1/n\).
+
+\paragraph{Seed growth time at two finite targets.} Fix \(Y,R<\infty\).
+Let \(k_n\) be an integer with
+
+\[
+ k_n=\kappa\ell+y\sqrt\ell+\epsilon_n,
+ \qquad |y|\le Y,\qquad |\epsilon_n|\le R.           \tag{W4}\label{seed:scalar:W4}
+\]
+
+For either \(L=A\) or \(L=n\), put
+
+\[
+ W_{n,L}=\frac{NS_{k_n,L}-Ca_n}{a_n/\sqrt\ell},
+ \qquad \sigma_q^2=\frac{\kappa^{1-2q}}{2q-1}.
+\]
+
+Then, uniformly in these choices and in \(x\in\mathbb R\),
+
+\[
+ \left|\Pr(W_{n,L}\le x)
+   -\Phi\left(\frac{x+y\kappa^{-q}}{\sigma_q}\right)\right|
+ \le C_{q,Y,R}\ell^{-1/2}.                           \tag{W5}\label{seed:scalar:W5}
+\]
+
+In fact the same assertion holds uniformly over all integer \(L\ge A\),
+including the infinite sum as \(L=\infty\). If the error in \eqref{seed:scalar:W4} is only
+\(o(\sqrt\ell)\), the corresponding Gaussian weak limit still follows,
+but the displayed \(O(\ell^{-1/2})\) error need not hold. We do not assert
+convergence of centered moments.
+
+\subsection{Elementary integral-sum estimates}
+
+For \(s>0\), set \(r=s^{1/q}\). Define the exact transform and its
+tilted mean and variance by
+
+\[
+ Z_A(s)=\mathbb E e^{-sS_{1,A}}
+       =\prod_{1\le j<A}(1+s/j^q)^{-1},
+\]
+\[
+ m_A(s)=\sum_{j<A}\frac1{j^q+s},\qquad
+ v_A(s)=\sum_{j<A}\frac1{(j^q+s)^2}.                 \tag{W6}\label{seed:scalar:W6}
+\]
+
+For every positive decreasing integrable function \(f\) on \([0,\infty)\),
+comparison on unit intervals bounds the difference between
+\(\sum_{j\ge1}f(j)\) and \(\int_0^\infty f(x)\,dx\) by \(f(0)\).
+Applying this to the rational functions in \eqref{seed:scalar:W6}, and bounding the
+omitted tail from \(A\) onward by its integral, gives, for \(r\ge1,A\ge2\),
+
+\[
+ m_A(s)=Jr^{1-q}+O_q(r^{-q}+A^{1-q}),
+\]
+\[
+ v_A(s)=V_qr^{1-2q}+O_q(r^{-2q}+A^{1-2q}),\qquad
+ V_q=\int_0^\infty\frac{dx}{(1+x^q)^2}=\frac{bJ}{q},
+                                                               \tag{W7}\label{seed:scalar:W7}
+\]
+\[
+ \sum_{j<A}(j^q+s)^{-3}=O_q(r^{1-3q}).
+\]
+
+The evaluation of \(V_q\) follows by integrating the derivative of
+\(x/(1+x^q)\): the boundary terms vanish, and
+\(\int(1+x^q)^{-1}=q\int x^q(1+x^q)^{-2}\).
+
+For the logarithmic transform, the decreasing function
+\(f_r(x)=\log(1+(r/x)^q)\) is integrable at zero. Integration by parts
+gives
+
+\[
+ \int_0^\infty f_r(x)\,dx=qJr.
+\]
+
+Unit-interval comparison starting at \(1\), together with
+\(\int_0^1 f_r(x)\,dx=O_q(\log(2+r))\), bounds the infinite sum error
+by \(O_q(\log(2+r))\). The omitted logarithmic tail is at most
+\(r^q\sum_{j\ge A}j^{-q}=O_q(r^qA^{-b})\). Consequently
+
+\[
+ \log Z_A(s)=-qJr+
+ O_q\bigl(\log(2+r)+r^q A^{-b}\bigr).              \tag{W8}\label{seed:scalar:W8}
+\]
+
+All estimates retain the finite target \(A\). In the range \(r\asymp\ell\),
+the tail error in \eqref{seed:scalar:W8} is \(O_q(\ell^{4-3q})=o(1)\).
+
+\subsection{A real tilt gives both sides of the rare probability}
+
+Write \(t=t_z=(C+z/\sqrt\ell)\ell^{-b}\). There is a unique positive
+\(s=s_z\) satisfying \(m_A(s)=t\): \(m_A\) is continuous, strictly
+decreasing to zero, and \(m_A(0)\ge1>t\) eventually. Evaluating \eqref{seed:scalar:W7}
+first at \(r=c\ell\) and \(r=C'\ell\), for suitable positive constants,
+shows uniformly for \(|z|\le Z\) that \(r=s_z^{1/q}\asymp\ell\).
+The mean value theorem applied to \(Jr^{-b}\), whose derivative on this
+range has magnitude comparable to \(\ell^{-q}\), then yields
+
+\[
+ r=(J/t)^{1/b}+O_{q,Z}(1).                            \tag{W9}\label{seed:scalar:W9}
+\]
+
+Indeed the error \(O(r^{-q}+A^{-b})\) in \eqref{seed:scalar:W7}, multiplied by
+\(O(\ell^q)\), is \(O(1+\ell^{4-3q})=O(1)\).
+
+Under the probability measure \(Q_s\) with density
+\(e^{-sS_{1,A}}/Z_A(s)\) relative to the original exponential product,
+the holds are independent exponentials with rates \(j^q+s\). Their
+sum has exact mean \(t\) and variance \(v_A(s)\). A rate-\(\lambda\)
+exponential \(X\) satisfies
+\(\mathbb E|X-\mathbb EX|^3\le C\lambda^{-3}\), with one universal
+finite \(C\). The independent, nonidentically distributed
+Berry--Esseen theorem and \eqref{seed:scalar:W7} therefore give
+
+\[
+ \sup_x\left|
+ Q_s\left(\frac{S_{1,A}-t}{\sqrt{v_A(s)}}\le x\right)-\Phi(x)
+ \right|\le C_{q,Z}\ell^{-1/2}.                      \tag{W10}\label{seed:scalar:W10}
+\]
+
+Here \(v_A(s)\asymp\ell^{1-2q}\), and the ratio of the sum of centered
+absolute third moments to \(v_A(s)^{3/2}\) is \(O(\ell^{-1/2})\).
+This is an ordinary central limit estimate under the explicit product
+tilt, not a local central limit assertion or a population tilt.
+
+Take \(d=\ell^{-q}\log\ell\). Then \(d<t\) eventually, and
+
+\[
+ d/\sqrt{v_A(s)}\asymp (\log\ell)/\sqrt\ell\longrightarrow0.
+\]
+
+The standard normal density is bounded below on a neighborhood of zero.
+Subtracting the two distribution functions in \eqref{seed:scalar:W10} thus gives
+
+\[
+ Q_s(t-d\le S_{1,A}\le t)
+       \ge c_{q,Z}\frac{\log\ell}{\sqrt\ell}.        \tag{W11}\label{seed:scalar:W11}
+\]
+
+The \(O(\ell^{-1/2})\) Berry--Esseen payment is smaller than this
+interval probability. This is why a logarithmic-width interval is used.
+
+The exact change of measure now supplies both inequalities
+
+\[
+ Z_A(s)e^{s(t-d)}Q_s(t-d\le S_{1,A}\le t)
+ \le F_{1,A}(t)\le Z_A(s)e^{st}.                     \tag{W12}\label{seed:scalar:W12}
+\]
+
+Since \(sd=O_{q,Z}(\log\ell)\), \eqref{seed:scalar:W11}--\eqref{seed:scalar:W12} imply
+
+\[
+ \log F_{1,A}(t)=\log Z_A(s)+st+O_{q,Z}(\log\ell).
+                                                               \tag{W13}\label{seed:scalar:W13}
+\]
+
+There is no division by an unknown small probability in this argument.
+The lower bound explicitly pays the probability of a tilted interval.
+
+\subsection{Expansion on the square-root-logarithmic window}
+
+The exact equation \(m_A(s)=t\) and \eqref{seed:scalar:W7} give
+\(st=Jr+O_q(1+r^qA^{-b})\). Equations \eqref{seed:scalar:W8}, \eqref{seed:scalar:W9}, and \eqref{seed:scalar:W13} yield
+
+\[
+ \log F_{1,A}(t)=-D_q t^{-1/b}+O_{q,Z}(\log\ell),
+ \qquad D_q=bJ^{q/b}=C^{1/b}.                        \tag{W14}\label{seed:scalar:W14}
+\]
+
+For the stated \(t_z\), Taylor's formula uniformly on \(|z|\le Z\) gives
+
+\[
+ D_qt_z^{-1/b}
+ =\ell\left(1+\frac{z}{C\sqrt\ell}\right)^{-1/b}
+ =\ell-\frac{z\sqrt\ell}{bC}
+   +\frac{(b+1)z^2}{2b^2C^2}
+   +O_{q,Z}(|z|^3/\sqrt\ell).                       \tag{W15}\label{seed:scalar:W15}
+\]
+
+Adding \(\log n=\ell\) proves \eqref{seed:scalar:W3}. The proof also shows explicitly
+which errors are logarithmic and which are quadratic in the window
+parameter; it does not claim a sharp multiplicative prefactor.
+
+\paragraph{Auxiliary minimum consequence.} Suppose \(m_n\) independent copies of
+\(S_{1,A}\) have minimum \(B_n\), with
+\(\log m_n=\ell+o(\sqrt\ell)\). Then
+
+\[
+ \frac{B_n-C\ell^{-b}}{\ell^{1/2-q}}
+             \longrightarrow0\quad\hbox{in probability}.       \tag{W16}\label{seed:scalar:W16}
+\]
+
+For each fixed \(\varepsilon>0\), \eqref{seed:scalar:W3} implies
+\(m_nF_{1,A}(t_{-\varepsilon})\to0\) and
+\(m_nF_{1,A}(t_{+\varepsilon})\to\infty\). A union bound proves the
+first tail, while
+\(\Pr(B_n>t)=(1-F_{1,A}(t))^{m_n}\le e^{-m_nF_{1,A}(t)}\)
+proves the second. Independence is used for this upper-tail identity
+only; \eqref{seed:scalar:W16} is still a reference-clock statement.
+
+\subsection{Finite-target seed CLT and exact centering}
+
+For \(k=k_n\) and \(L\ge A\), integral-sum comparison gives
+
+\[
+ \mu_{k,L}:=\mathbb ES_{k,L}
+ =\frac{k^{-b}}{b}+O_q(k^{-q}+L^{-b}),
+\]
+\[
+ v_{k,L}:=\operatorname{Var}S_{k,L}
+ =\frac{k^{1-2q}}{2q-1}+O_q(k^{-2q}+L^{1-2q}).       \tag{W17}\label{seed:scalar:W17}
+\]
+
+The \(L\)-terms are read as zero at infinity. Uniformly in \eqref{seed:scalar:W4},
+\(k\asymp\ell\) and \(L/k\to\infty\), so \(v_{k,L}\asymp k^{1-2q}\).
+The sum of centered absolute third moments is at most
+\(C\sum_{j\ge k}j^{-3q}=O_q(k^{1-3q})\). Berry--Esseen therefore gives
+
+\[
+ \sup_x\left|
+ \Pr\left(\frac{S_{k,L}-\mu_{k,L}}{\sqrt{v_{k,L}}}\le x\right)
+ -\Phi(x)\right|\le C_{q,Y,R}\ell^{-1/2}.           \tag{W18}\label{seed:scalar:W18}
+\]
+
+At infinite \(L\), this follows as well by taking limits of finite
+targets in \eqref{seed:scalar:W18}. The constant is uniform for all \(L\ge A\).
+
+The identity \(\kappa^{-b}/b=C\) and Taylor expansion of \(k^{-b}/b\)
+give, uniformly under the bounded rounding assumption,
+
+\[
+ \ell^{q-1/2}(\mu_{k,L}-C\ell^{-b})
+       =-y\kappa^{-q}+O_{q,Y,R}(\ell^{-1/2}),
+\]
+\[
+ \ell^{2q-1}v_{k,L}
+       =\sigma_q^2+O_{q,Y,R}(\ell^{-1/2}).            \tag{W19}\label{seed:scalar:W19}
+\]
+
+In fact the target-tail contribution to the first line is at most
+\(O_q(\ell^{q-1/2}A^{-b})=O_q(\ell^{7/2-3q})\), which is smaller
+than \(\ell^{-1/2}\). The corresponding variance-tail error is smaller
+still. Gaussian distribution functions are uniformly Lipschitz in
+their mean and standard deviation on compact parameter ranges with
+standard deviation bounded away from zero. Thus \eqref{seed:scalar:W18}--\eqref{seed:scalar:W19} prove \eqref{seed:scalar:W5}.
+
+If the initial rounding error is \(o(\sqrt\ell)\), the same expansion
+has an \(o(1)\) normalized mean error and a variance tending to
+\(\sigma_q^2\). This proves the claimed weaker version. Similarly, the
+expected omitted tail from target \(L\ge A\) to infinity is
+\(O_q(L^{-b})=o(\ell^{1/2-q})\); Markov's inequality alone already
+shows that both targets \(A\) and \(n\) have the same weak limit.
+
+\subsection{Stable scalar threshold and race consequences}
+
+For any deterministic physical-time perturbation
+\(d_n=o(a_n/\sqrt\ell)\), \eqref{seed:scalar:W5} and continuity give, for fixed \(y\),
+
+\[
+ \Pr(NS_{k_n,L}\le Ca_n+d_n)
+   \longrightarrow
+     \Phi\left(y\sqrt{\frac{2q-1}{\kappa}}\right),
+ \qquad L\in\{A,n\}.                               \tag{W20}\label{seed:scalar:W20}
+\]
+
+This includes integer-time rounding, since \(a_n/\sqrt\ell\to\infty\).
+Any proposed depletion or other correction must separately be proved
+to satisfy the displayed \(o(a_n/\sqrt\ell)\) condition. The scalar
+lemma does not establish that condition for an actual trajectory.
+
+If \(B_n\) has the reference localization \eqref{seed:scalar:W16}, the same continuity
+sandwich gives
+
+\[
+ \Pr(S_{k_n,L}<B_n)
+   \longrightarrow
+     \Phi\left(y\sqrt{\frac{2q-1}{\kappa}}\right).    \tag{W21}\label{seed:scalar:W21}
+\]
+
+The seed and \(B_n\) need not be independent for this last implication:
+on \(|B_n-C\ell^{-b}|\le\varepsilon\ell^{1/2-q}\), the comparison is
+sandwiched by two deterministic seed thresholds; first let \(n\to\infty\)
+and then \(\varepsilon\downarrow0\). The internal independence among
+the background clocks was already used to prove \eqref{seed:scalar:W16}.
+
+Nothing here supplies independent actual labels, an actual birth/death
+comparison, an observed winner-transfer event, or a moment bound after
+conditioning on a rare path. Those are separate population obligations.
+

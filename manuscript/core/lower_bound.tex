@@ -1,0 +1,296 @@
+\section{An all-distinct lower bound}
+\label{lb:section}
+
+Suppose initially all \(n\) opinions are distinct. We use the synchronous
+unanimity-retention rule: each agent draws \(q\) independent uniform
+samples from the old population, with replacement and self-sampling,
+and changes its opinion only when all samples agree. Panels are
+independent across agents and rounds. Let \(T\) be the first consensus
+round, and put \(\ell=\log n\), \(N=n^{q-1}\). We prove the
+sharp coefficient by one finite comparison and one saddle calculation
+valid for every fixed \(q\ge2\).
+
+\begin{theorem}[All-distinct lower bound]
+\label{lb:theorem}
+For each fixed integer \(q\ge2\), define
+\[
+ J_q=\frac{\pi}{q\sin(\pi/q)},\qquad
+ C_q=(q-1)^{q-1}J_q^q.
+\]
+For every fixed \(0<\varepsilon<C_q\),
+\begin{equation}
+ \PP\!\left\{T\le
+   (C_q-\varepsilon)\left(\frac{n}{\log n}\right)^{q-1}
+       \right\}\longrightarrow0 .
+ \label{lb:conclusion}
+\end{equation}
+In particular, \(C_2=\pi^2/4\).
+\end{theorem}
+
+The scalar power-birth calculation behind this coefficient is classical;
+see, for example, \cite{we}. The issue addressed here is its
+valid use for the actual synchronous population. We need only a
+one-sided comparison for each label, followed by a union bound.
+
+\ifcourse
+A lower bound on the time to consensus comes from an \emph{upper}
+bound on how fast any opinion can grow. We therefore discard losses
+and let the comparison process accelerate within each round.
+If even these faster processes are unlikely to reach a moderately
+large support, actual consensus is unlikely. This direction does not
+require a comparison process to resemble a typical population path.
+\fi
+
+\begin{lemma}[Exact finite-cap comparison]
+\label{lb:comparison}
+Let \(q\ge1\) be an integer, \(2\le L\le n\), and \(H\ge0\) an
+integer. For \(1\le m<L\), write
+\[
+ S_{q,m,L}=\sum_{j=m}^{L-1}\frac{E_j}{j^q},\qquad
+ S_{q,L}=S_{q,1,L},
+\]
+with independent mean-one exponentials. In any initial environment,
+select labels \(i\in\mathcal I\) with initial counts \(1\le m_i<L\),
+and let \(\tau_L^{\mathcal I}\) be their first actual hit of \([L,n]\).
+Then
+\begin{equation}\label{lb:selected-hit}
+ \PP(\tau_L^{\mathcal I}\le H)
+ \le\sum_{i\in\mathcal I}\PP(S_{q,m_i,L}\le H/N).
+\end{equation}
+In particular, from all-distinct data, with all labels selected and
+\(\tau_L=\inf\{t:\max_iN_i(t)\ge L\}\),
+\begin{equation}
+ \PP(T\le H)\le\PP(\tau_L\le H)
+       \le n\,\PP(S_{q,L}\le H/N).
+ \label{lb:finite-hit}
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Fix a selected label, initially of size $m$, and condition on the full
+old population. If it has
+\(j<n\) holders, its incoming adopters have distribution
+\(I_j\sim\operatorname{Bin}(n-j,(j/n)^q)\). Ignoring departures gives
+\(N_i(t+1)\le j+I_j\). For \(0\le p<1\), the positivity indicator of
+a \(\operatorname{Poi}(-\log(1-p))\) variable is Bernoulli\((p)\).
+Using independent such variables proves
+\[
+ \operatorname{Bin}(r,p)
+ \ \stackrel{\mathrm{st}}{\le}\
+ \operatorname{Poi}(-r\log(1-p)).
+\]
+For \(z=j/n<1\), the required mean is bounded by
+\begin{equation}
+ \begin{split}
+ -(n-j)\log(1-z^q)
+ &\le \frac{(n-j)z^q}{1-z^q}\\
+ &=\frac{j^q/N}{1+z+\cdots+z^{q-1}}
+ \le \frac{j^q}{N}.
+ \end{split}
+ \label{lb:poisson}
+\end{equation}
+An extinct label stays extinct; the state \(j=n\) is absorbing and
+is never substituted into the logarithm.
+
+Let \(Y\) be a continuous-time pure-birth chain, started at $m$,
+with rate \(j^q/N\) at \(1\le j<L\), absorbed at \(L\).
+Its time-one transition from \(j<L\) dominates
+\(\min\{L,j+\operatorname{Poi}(j^q/N)\}\).
+Indeed, couple its successive holding times to those of a
+constant-rate \(j^q/N\) Poisson process using the same unit
+exponentials. For every \(r\le L-j\),
+\[
+ \sum_{k=0}^{r-1}\frac{N E_k}{(j+k)^q}
+ \le \sum_{k=0}^{r-1}\frac{N E_k}{j^q}.
+\]
+Thus every one of the first \(L-j\) births occurs no later.
+The time-one kernel of \(Y\) is increasing in its initial state:
+ordered chains can share births at the lower rate, with additional
+births in the upper chain. Once the upper chain reaches \(L\), its
+absorption preserves the order.
+
+Freeze the actual focal count at \(L\) on its first hit of at least
+\(L\). Equations \eqref{lb:poisson} and the increasing birth kernel
+couple this frozen count below \(Y(t)\) at every integer time.
+Before the focal hit, the coupling is conditional on the entire joint
+past: draw ordered capped focal endpoints with their prescribed
+marginals, then draw the full actual row from its original conditional
+law given that capped endpoint. This preserves the population law,
+including any overshoot, and the reference's time-one transition.
+After the hit both compared counts stay at \(L\), while the actual
+population continues with its original law. In particular the entire
+first row jumping across \(L\) is retained.
+
+The reference hitting time is exactly \(N S_{q,m,L}\). A union bound
+over the selected labels proves \eqref{lb:selected-hit}. Selecting all
+labels from an all-distinct start gives \eqref{lb:finite-hit}, since
+consensus requires one of them to hit $L$. The couplings may be constructed
+separately for different labels; no independence between actual labels
+is used. Unselected initial counts are unrestricted.
+\end{proof}
+
+\ifcourse
+The Poisson mean in \eqref{lb:poisson} matters.
+A binomial variable is not generally dominated by a Poisson variable
+of the same mean. The correct indicator coupling first gives
+\(-(n-j)\log(1-p)\), not \((n-j)p\). The factor \(n-j\), together
+with the unanimity probability \(p=(j/n)^q\), then supplies the
+slack needed to bound this larger mean by \(j^q/N\).
+Also, \(Y\) is an exact faster comparison, not a continuous-time
+approximation to the population.
+\fi
+
+\begin{lemma}[A finite Laplace bound]
+\label{lb:laplace}
+For \(q>1\), \(s>0\), and \(u\ge0\),
+\begin{equation}
+ \PP(S_{q,L}\le u)
+ \le (1+s)\exp\!\left\{
+   q+su-qJ_qs^{1/q}+\frac{s}{(q-1)L^{q-1}}
+                 \right\}.
+ \label{lb:laplace-bound}
+\end{equation}
+For \(1\le m<L\), the same right-hand side multiplied by
+\(e^{P_m(s)}\) bounds \(\PP(S_{q,m,L}\le u)\), where for \(m\le M\),
+\begin{equation}\label{lb:prefix}
+ P_m(s):=\sum_{j<m}\log(1+s/j^q)
+ \le qM\left[1+\log(1+s^{1/q}/M)\right].
+\end{equation}
+\end{lemma}
+
+\begin{proof}
+Exponential Markov inequality and the finite sum give
+\[
+ \PP(S_{q,L}\le u)
+ \le e^{su}\E e^{-sS_{q,L}}
+ =e^{su}\prod_{j=1}^{L-1}(1+s/j^q)^{-1}.
+\]
+The decreasing function \(f_s(x)=\log(1+s/x^q)\) satisfies
+\(\sum_{j=1}^{L-1}f_s(j)\ge\int_1^L f_s(x)\,dx\).
+Integration by parts, whose boundary terms vanish for \(q>1\), yields
+\begin{equation}
+ \int_0^\infty f_s(x)\,dx
+ =q s^{1/q}\int_0^\infty\frac{dy}{1+y^q}
+ =qJ_qs^{1/q}.
+ \label{lb:integral}
+\end{equation}
+For the last equality, substitute \(t=y^q\) and use the beta integral
+\(\int_0^\infty t^{a-1}(1+t)^{-1}\,dt
+=\pi/\sin(\pi a)\), with \(a=1/q\).
+Finally,
+\[
+ \int_0^1 f_s(x)\,dx\le\log(1+s)+q,\qquad
+ \int_L^\infty f_s(x)\,dx
+       \le \frac{s}{(q-1)L^{q-1}}.
+\]
+Subtracting these intervals proves \eqref{lb:laplace-bound}.
+Starting at $m$ removes the first $m-1$ factors, giving $e^{P_m(s)}$.
+With $z=s^{1/q}$, use $1+y^q\le(1+y)^q$ and decreasing
+sum--integral comparison to obtain
+\[
+ P_m(s)\le q\int_0^M\log(1+z/x)\,dx
+ =q\bigl[M\log(1+z/M)+z\log(1+M/z)\bigr].
+\]
+Since $\log(1+u)\le u$, this proves \eqref{lb:prefix}, including
+the empty prefix at $m=1$.
+\end{proof}
+
+\ifcourse
+For the first omitted interval, write
+\(f_s(x)=\log(x^q+s)-q\log x\) and integrate over \(0<x<1\).
+For the second, use \(\log(1+v)\le v\).
+Their signs are important: the finite hitting time \(S_{q,L}\) is
+\emph{smaller} than the infinite explosion time
+\(\sum_{j\ge1}E_j/j^q\). Its early-hit probability is therefore
+\emph{larger}. Substituting the infinite explosion CDF directly would
+not prove the desired upper bound. The positive last term in
+\eqref{lb:laplace-bound} pays for exactly this finite truncation.
+\fi
+
+\begin{proof}[Proof of Theorem~\ref{lb:theorem}]
+Take \(L=\lceil\ell^3\rceil\), so \(2\le L\le n\) for all sufficiently
+large \(n\).
+\ifcourse
+We first illustrate the saddle calculation for two choices.
+First let \(q=2\), fix \(0<c<\pi^2/4\), and put
+\(H=\lfloor cn/\ell\rfloor\).
+Here \eqref{lb:integral} is simply
+\(\int_0^\infty\log(1+s/x^2)\,dx=\pi\sqrt{s}\).
+Choose \(\sqrt{s}=\pi\ell/(2c)\). Since \(H/n\le c/\ell\),
+\[
+ \frac{sc}{\ell}-\pi\sqrt{s}
+       =-\frac{\pi^2}{4c}\ell,\qquad
+ \frac{s}{L}=O_c(\ell^{-1}).
+\]
+Combining \eqref{lb:finite-hit} and \eqref{lb:laplace-bound} gives
+\begin{equation}
+ \PP(T\le H)
+ \le \exp\!\left\{
+     \left(1-\frac{\pi^2}{4c}\right)\ell
+                         +O_c(\log\ell)\right\}\longrightarrow0.
+ \label{lb:q2-saddle}
+\end{equation}
+This proves the two-sample assertion.
+\fi
+
+For any fixed \(q\ge2\), write \(b=q-1\), fix \(0<c<C_q\), and set
+\[
+ H=\left\lfloor c\frac{N}{\ell^b}\right\rfloor,\qquad
+ s=\theta\ell^q,\qquad
+ \theta=(J_q/c)^{q/b}.
+\]
+The saddle calculation is
+\begin{equation}
+ \frac{sc}{\ell^b}-qJ_qs^{1/q}
+  =-bJ_q^{q/b}c^{-1/b}\ell
+  =-\left(\frac{C_q}{c}\right)^{1/b}\ell.
+ \label{lb:q-saddle}
+\end{equation}
+The remaining terms in \eqref{lb:laplace-bound} satisfy
+\[
+ q+\log(1+s)=O_{q,c}(\log\ell),\qquad
+ \frac{s}{bL^b}=O_{q,c}(\ell^{3-2q})=o(1).
+\]
+Consequently the finite comparison proves the stronger estimate
+\begin{equation}
+ \PP(\tau_L\le H)
+ \le n^{\,1-(C_q/c)^{1/(q-1)}+o(1)}
+ \longrightarrow0 .
+ \label{lb:early-support}
+\end{equation}
+Its exponent is negative because \(c<C_q\). Set \(c=C_q-\varepsilon\)
+and use \(T\ge\tau_L\) to obtain \eqref{lb:conclusion}.
+All floors were handled by \(H/N\le c/\ell^b\); no rounding
+approximation was needed.
+\end{proof}
+
+\paragraph{Diffuse starts.}
+Fix $q\ge2$ and $0<c<C_q$. Let prescribed integer sequences satisfy
+$M_n\ge1$, $M_n=o(\ell)$, $2\le L_n\le n$ and $L_n/\ell\to\infty$.
+For any selected collection of initial labels with counts at most $M_n$,
+the same saddle gives, uniformly over their initial environments,
+\begin{equation}\label{lb:diffuse-early}
+ \PP\!\left(\tau_{L_n}^{\mathcal I}
+       \le\lfloor cN/\ell^{q-1}\rfloor\right)
+ \le n^{\,1-(C_q/c)^{1/(q-1)}+o(1)}\longrightarrow0.
+\end{equation}
+Indeed, $M_n<L_n$ eventually. Use \eqref{lb:selected-hit} and
+\eqref{lb:prefix} with $s=\theta\ell^q$ from \eqref{lb:q-saddle}.
+The prefix is $o(\ell)$ because
+$(M_n/\ell)[1+\log(1+O(\ell/M_n))]\to0$.
+The terminal correction divided by $\ell$ is
+$\theta(\ell/L_n)^{q-1}/(q-1)\to0$.
+A union bound over at most $n$ selected labels now gives
+\eqref{lb:diffuse-early}. Uniformity is for each prescribed pair
+$(M_n,L_n)$. Only when all initial labels are selected do we infer
+a consensus-time lower bound from $T\ge\tau_{L_n}^{\mathcal I}$.
+
+\begin{remark}[What this comparison does not prove]
+\label{lb:scope}
+These are one-sided early-growth bounds for fixed \(q\). They do not
+assert independent population growth,
+an upper bound on consensus time, a consensus fluctuation law,
+moment convergence, or uniformity as \(q\) grows with \(n\).
+Those statements require their own population and tail arguments.
+\end{remark}
+

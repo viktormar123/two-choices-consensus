@@ -1,0 +1,81 @@
+\section{Uniform completion tails for the supporting results}
+\label{lt:tail-section}
+
+The main-time moment conclusion already follows by restarting the sharp
+uniform probability bound. The stronger tail estimates below retain an
+independent proof for the subsequent diffuse and seed arguments.
+
+\begin{aptheorem}[All-state polynomial confidence and exponential tails]
+\label{lt:tail}
+For every fixed $r>0$, there are constants $C(q,r)<\infty$ and
+$n_{q,r}$ such that
+\begin{equation}
+ \sup_{\boldsymbol c}\PP_{\boldsymbol c}
+     \{T>\lceil C(q,r)a_n\rceil\}\le n^{-r}
+ \quad(n\ge n_{q,r}).
+ \label{lt:polynomial}
+\end{equation}
+There are $\theta_q>0$, $B_q<\infty$, and $n_q$ such that
+\begin{equation}
+ \sup_{n\ge n_q}\sup_{\boldsymbol c}
+     \E_{\boldsymbol c}e^{\theta_qT/a_n}\le B_q.
+ \label{lt:exponential}
+\end{equation}
+Consequently, for each fixed $s>0$,
+$\sup_{\boldsymbol c}\E_{\boldsymbol c}T^s=O_{q,s}(a_n^s)$.
+\end{aptheorem}
+
+\begin{proof}
+Let $\tau_A=\inf\{t:J_t\ge A\}$ and
+$H_S=\lceil K_qa_n\rceil$ from \ref{se:support}. Work at the
+bounded stopping time $\sigma=\tau_A\wedge H_S$.
+The event $E=\{\tau_A\le H_S\}$ is $\mathcal F_\sigma$-measurable,
+and $\PP(E^c)\le e^{-n^{7/8}/4}$ uniformly over all initial profiles.
+On $E$, the actual observed maximum is at least $A$. Apply the
+maximum-only bound \ref{fin:maximum} with confidence exponent $r+1$
+to that actual state. For its deterministic horizon
+$H_F=\lceil B_{q,r+1}a_n\rceil$, integration over the observed
+histories gives
+\[
+ \PP_{\boldsymbol c}(T>H_S+H_F)
+ \le e^{-n^{7/8}/4}+n^{-r-1}\le n^{-r}
+\]
+eventually. This covers $\tau_A=0$ and consensus before either deadline.
+A fixed enlargement of $C(q,r)$ absorbs both ceilings because
+$a_n\to\infty$, proving \eqref{lt:polynomial}.
+
+Take $r=1$ and increase the onset so that, for
+$H=\lceil C(q,1)a_n\rceil$, every actual state has
+$\PP(T>H)\le1/2$. At each deterministic time $kH$, conditional on
+nonconsensus and the full current history, this same bound applies to
+the current profile. Iteration yields
+\begin{equation}
+ \sup_{\boldsymbol c}\PP_{\boldsymbol c}(T>kH)\le2^{-k},
+ \qquad k=0,1,2,\ldots .
+ \label{lt:blocks}
+\end{equation}
+Independence of the blocks is unnecessary. Choose $\overline C(q)$ with
+$H/a_n\le\overline C(q)$ for all $n$ above this onset and set
+$\theta_q=\log2/(2\overline C(q))$. Splitting into the events
+$\{kH<T\le(k+1)H\}$, first with finitely many blocks and then by
+monotone convergence, gives
+\[
+ \E_{\boldsymbol c}e^{\theta_qT/a_n}
+ \le1+\sum_{k\ge0}e^{\theta_q(k+1)H/a_n}
+                    \PP_{\boldsymbol c}(T>kH)
+ \le1+\sqrt2\sum_{k\ge0}2^{-k/2}<\infty.
+\]
+The initial $1$ includes $T=0$, and \eqref{lt:blocks} ensures $T<\infty$
+almost surely. Exponential domination of $x^s$ proves the moment bound.
+The construction uses support entry, the finite maximum finisher, and
+coarse entropy restarts; it invokes neither a sharp leading coefficient
+nor an all-distinct lower bound.
+\end{proof}
+
+\begin{apremark}
+The estimates in this section fix $q\ge3$ before $n$ grows. The
+two-sample case requires its separate proof, and no growing-$q$
+conclusion is asserted. The all-state tail constant is a coarse
+completion constant, independent of any identification of the sharp
+worst-case coefficient.
+\end{apremark}

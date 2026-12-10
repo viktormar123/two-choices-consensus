@@ -1,0 +1,33 @@
+\section{What finite simulations can tell us}
+The existing experiments use the exact synchronous two-choice model.
+For all-distinct starts, the normalized consensus time is
+$Y_n=T\log n/n$. The table compares saved simulation medians with the
+median of the fastest of $n$ independent birth-only growth times.
+There are 128 runs at each size, 512 in total.
+\begin{center}
+\begin{tabular}{lrrrr}
+\toprule
+Population $n$&$2^{14}$&$2^{16}$&$2^{18}$&$2^{20}$\\
+\midrule
+Independent growth prediction&1.97&2.02&2.05&2.08\\
+Simulated median of $Y_n$&2.087&2.116&2.163&2.173\\
+\bottomrule
+\end{tabular}
+\end{center}
+Both rows rise slowly and remain below $\pi^2/4\approx2.467$.
+The prediction is a numerical calculation for the simplified model,
+not a finite-$n$ theorem about consensus. The roughly 4--6\% difference
+is consistent with losses mattering, but does not establish their causal
+contribution. The comparison is retrospective.
+
+A seed pilot at $n=65{,}536$ used 24 runs at each seed size.
+Seeds of sizes $2,4,8,17$ won $0,2,23,24$ times respectively.
+The leading prediction $(4/\pi^2)\log n\approx4.49$ lies between the
+two intermediate sizes. This is coarse evidence for the transition,
+not an estimate of its limiting critical curve. No new runs were needed
+to prepare this exposition.
+
+The primary experimental role is to test the simulator and distinguish
+finite-population predictions. Agreement at several sizes cannot replace
+the proof of a limit, and the asymptotic theorem alone does not specify
+an error bar at a given population size.

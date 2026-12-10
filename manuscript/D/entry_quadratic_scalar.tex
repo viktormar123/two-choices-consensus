@@ -1,0 +1,585 @@
+\section{Quadratic scalar clocks with retained departures}
+\label{div:entry2scalar:section}
+This section fixes $q=2$. Put $\kappa=C_2=\pi^2/4$ and fix an
+integer $M\ge1$. The auxiliary continuous-time chain has birth rate
+$k^2$, death rate $dk$, and absorbing state zero, where $1\le d\le M$.
+It is the minimal chain, stopped at explosion. From an initial
+$1\le j\le M$, let $\zeta$ be its explosion time, with value infinity
+on every path that does not explode, and define the defective quantities
+\[
+ U_{d,j}(s)=\E_j[e^{-s\zeta};\zeta<\infty],\qquad
+ F_{d,j}(u)=\PP_j(\zeta\le u).
+\]
+They are not conditioned on explosion. All complex transforms below
+have $\operatorname{Re}s>0$; no assertion about zero-frequency
+normalization is needed.
+
+For pure birth from one, write $U_0,F_0$. The exact classical
+identities from Lemma~\ref{dc:lem:cdf} are
+\begin{align}
+ U_0(s)&=\prod_{k\ge1}\frac{k^2}{k^2+s}
+       =\frac{\pi\sqrt{s}}{\sinh(\pi\sqrt{s})},
+       \label{div:entry2scalar:pure-transform}\\
+ F_0(u)&=2\sqrt{\pi/u}\sum_{\ell_0\ge0}
+               e^{-(2\ell_0+1)^2\kappa/u}.
+       \label{div:entry2scalar:pure-cdf}
+\end{align}
+The square root is principal. The product converges locally uniformly
+in the positive half-plane, so the transform identity there follows
+from the real identity as well. These are scalar identities, not an
+independence assertion about actual labels.
+
+\subsection{A uniform complex perturbation and bounded starts}
+
+\begin{approposition}[Complex transform estimate]
+\label{div:entry2scalar:complex}
+Uniformly for $d\in[1,M]$, $1\le j\le M$, and
+$\operatorname{Re}s>0$ as $|s|\to\infty$,
+\begin{equation}
+ U_{d,j}(s)=
+ \frac{e^{-d/2}s^{j-1}}{((j-1)!)^2}\,
+ U_0(s)\{1+O_M(|s|^{-1/2})\}.
+ \label{div:entry2scalar:complex-estimate}
+\end{equation}
+\end{approposition}
+\begin{proof}
+Let
+\[
+ r_k(s)=\E_k[e^{-s\tau_{k+1}};\tau_{k+1}<\tau_0],
+ \qquad r_0=0.
+\]
+Before the first $k+1$ hit the state space is finite. First-step
+conditioning, and passage back through $k$ after a downward jump, give
+\begin{equation}
+ r_k(s)=\frac{k^2}{k^2+s+dk(1-r_{k-1}(s))},
+ \qquad |r_k(s)|\le1.
+ \label{div:entry2scalar:passage}
+\end{equation}
+The denominator has real part at least $k^2$, so $r_k$ has no zero.
+For every finite target $J$ the strong Markov property gives
+\[
+ \E_1[e^{-s\tau_J};\tau_J<\tau_0]=\prod_{k=1}^{J-1}r_k(s).
+\]
+Letting $J$ increase proves $U_{d,1}(s)=\prod_{k\ge1}r_k(s)$.
+Indeed, a trajectory with a finite maximum contributes zero eventually.
+On a trajectory hitting all levels, $\tau_J$ increases either to its
+finite explosion time or to infinity; the latter contribution vanishes
+because $\operatorname{Re}s>0$. Bounded convergence applies, without
+an extinction-or-explosion classification at infinite time.
+
+Put $R=|s|\ge\max(1,16M^2)$ and
+$q_k(s)=k^2/(k^2+s)$, with $q_0=0$. For $x\ge0$,
+\begin{equation}
+ |x^2+s|\ge(x^2+R)/\sqrt2.
+ \label{div:entry2scalar:half-plane}
+\end{equation}
+This follows by squaring and using $\operatorname{Re}s\ge0$.
+Define
+\[
+ \alpha_k=\frac{dk(1-r_{k-1})}{k^2+s},\qquad
+ \beta_k=\frac{dks}{(k^2+s)((k-1)^2+s)}.
+\]
+Then $r_k=q_k/(1+\alpha_k)$ and
+\begin{align}
+ |\alpha_k|&\le\frac{2\sqrt2\,dk}{k^2+R},&
+ \sup_k|\alpha_k|&\le\frac{\sqrt2\,d}{\sqrt R}<\frac12,
+       \label{div:entry2scalar:alpha}\\
+ \sum_{k\ge1}|\alpha_k|^2&=O_M(R^{-1/2}),&
+ |r_k-q_k|&\le\frac{4\sqrt2\,dk}{k^2+R}.
+       \label{div:entry2scalar:feedback}
+\end{align}
+For the sum, use
+$k^2/(k^2+R)^2\le1/(k^2+R)$ and
+$\sum_{k\ge1}(k^2+R)^{-1}\le\pi/(2\sqrt R)$.
+Since $1-q_{k-1}=s/((k-1)^2+s)$, these same estimates imply
+\[
+ |\alpha_k-\beta_k|
+ \le\frac{8d^2k(k-1)}
+              {(k^2+R)((k-1)^2+R)},\qquad
+ \sum_{k\ge1}|\alpha_k-\beta_k|=O_M(R^{-1/2}).
+ \tag{*}
+\]
+The sum follows from $2uv\le u^2+v^2$ with
+$u=k/(k^2+R)$ and $v=(k-1)/((k-1)^2+R)$.
+Also $\sum|\beta_k|<\infty$, since its summand is $O_M(R/k^3)$
+in the tail. Thus $\sum|\alpha_k|<\infty$.
+
+The first-order sum has an exact integral. Set
+$f_s(x)=xs/(x^2+s)^2$. Direct subtraction gives
+\[
+ \beta_k/d-f_s(k)
+ =\frac{ks(2k-1)}{(k^2+s)^2((k-1)^2+s)}.
+\]
+Because $k^2+R\le3((k-1)^2+R)$,
+\[
+ \sum_{k\ge1}|\beta_k/d-f_s(k)|
+ \le12\sqrt2\sum_{k\ge1}\frac{Rk^2}{(k^2+R)^3}
+ =O(R^{-1/2}).
+\]
+Furthermore
+\[
+ f_s'(x)=\frac{s(s-3x^2)}{(x^2+s)^3},\qquad
+ \int_0^\infty|f_s'(x)|\,dx
+ \le6\sqrt2 R\int_0^\infty\frac{dx}{(x^2+R)^2}
+ =O(R^{-1/2}).
+\]
+Comparison of each right endpoint with its unit-interval integral
+therefore incurs total error $O(R^{-1/2})$. The antiderivative
+$-s/[2(x^2+s)]$ gives $\int_0^\infty f_s(x)\,dx=1/2$.
+Consequently
+\[
+ \sum_{k\ge1}\beta_k=d/2+O_M(R^{-1/2}),\qquad
+ \sum_{k\ge1}\alpha_k=d/2+O_M(R^{-1/2}).
+\]
+Use the power-series branch of $\log(1+\alpha_k)$.
+For $|\alpha_k|\le1/2$,
+$|\log(1+\alpha_k)-\alpha_k|\le|\alpha_k|^2$.
+The absolutely convergent product comparison now gives
+\[
+ \frac{U_{d,1}(s)}{U_0(s)}
+ =\exp\left\{-\sum_{k\ge1}\log(1+\alpha_k)\right\}
+ =e^{-d/2}\{1+O_M(R^{-1/2})\}.
+\]
+All estimates were uniform on the stated half-plane and compact
+death-parameter interval, including the region $k\asymp\sqrt R$.
+
+Finally the nearest-neighbor strong Markov factorization is
+$U_{d,1}=(\prod_{k<j}r_k)U_{d,j}$. For the finitely many $k<j\le M$,
+the denominator of \eqref{div:entry2scalar:passage} is $s+O_M(1)$.
+Thus
+\[
+ \left(\prod_{k<j}r_k(s)\right)^{-1}
+ =\frac{s^{j-1}}{((j-1)!)^2}\{1+O_M(|s|^{-1})\}.
+\]
+This is a finite-prefix expansion, not a fixed-index expansion
+summed over an infinite product. It proves
+\eqref{div:entry2scalar:complex-estimate}.
+\end{proof}
+
+\begin{aplemma}[Weighted inversion and the defective prefactor]
+\label{div:entry2scalar:inversion}
+Uniformly for $1\le d\le M$ and $1\le j\le M$, as $u\downarrow0$,
+\begin{equation}
+ F_{d,j}(u)=C_{d,j}u^{-2j+3/2}e^{-\kappa/u}\{1+O_M(u)\},
+ \qquad
+ C_{d,j}=\frac{2e^{-d/2}\sqrt\pi\,\kappa^{j-1}}{((j-1)!)^2}.
+ \label{div:entry2scalar:ct-prefactor}
+\end{equation}
+\end{aplemma}
+\begin{proof}
+We give the inversion estimate because a real transform equivalent
+alone would not imply this relative CDF assertion. For an integer
+$0\le h\le M-1$, real $v\ge1$, and $u>0$, put
+\[
+ I_h(v,u)=e^{vu}\int_{\mathbb R}
+     |v+iy|^h\left|\frac{U_0(v+iy)}{v+iy}\right|\,dy.
+\]
+The inequality
+$|\sinh(\pi\sqrt s)|\ge\sinh(\pi\operatorname{Re}\sqrt s)$ implies
+$|U_0(s)/s|\le C|s|^{-1/2}e^{-\pi\operatorname{Re}\sqrt s}$.
+Writing $y=vz$, $\Lambda=\pi\sqrt v$ and
+$g(z)=\sqrt{(\sqrt{1+z^2}+1)/2}$ therefore gives
+\[
+ I_h(v,u)\le C v^{h+1/2}e^{vu-\Lambda}
+ \int_{\mathbb R}(1+z^2)^{h/2-1/4}
+                   e^{-\Lambda(g(z)-1)}\,dz.
+\]
+For $|z|\le1$, the identity
+\[
+ g(z)-1=\frac{z^2}
+ {2(g(z)+1)(\sqrt{1+z^2}+1)}
+\]
+bounds it below by a positive constant times $z^2$. For $|z|\ge1$
+it is bounded below by a positive constant times $\sqrt{|z|}$:
+use continuity on $1\le|z|\le16$ and
+$g(z)\ge\sqrt{|z|/2}$ afterward. The inner integral on $[-1,1]$
+is $O_M(\Lambda^{-1/2})$. On the complement, substitution
+$w=\sqrt{|z|}$ bounds it by a constant times
+$\int_1^\infty w^{2h}e^{-c\Lambda w}\,dw
+ =O_M(e^{-c'\Lambda}/\Lambda)$.
+Hence
+\begin{equation}
+ I_h(v,u)\le C_M v^{h+1/4}e^{vu-\pi\sqrt v},\qquad
+ I_h(\kappa/u^2,u)\le
+ C_M u^{-2h-1/2}e^{-\kappa/u}.
+ \label{div:entry2scalar:weighted-inversion}
+\end{equation}
+
+The positive series \eqref{div:entry2scalar:pure-cdf} is flat to
+every fixed order at zero. Termwise differentiation on compact
+positive intervals, followed by its exponentially convergent tail,
+gives
+\begin{equation}
+ F_0^{(h)}(u)=
+ 2\sqrt\pi\,\kappa^h u^{-2h-1/2}e^{-\kappa/u}
+                 \{1+O_M(u)\}.
+ \label{div:entry2scalar:cdf-derivatives}
+\end{equation}
+Indeed the derivative of a summand is its exponential times a finite
+polynomial in $u^{-1}$, whose leading coefficient is
+$((2\ell_0+1)^2\kappa)^h$. Lower polynomial terms lose a factor $u$.
+The relative sum of the $\ell_0\ge1$ contributions is bounded by
+a fixed polynomial weight times
+$\sum_{\ell_0\ge1}e^{-((2\ell_0+1)^2-1)\kappa/u}
+=O_M(e^{-8\kappa/u})$.
+
+For $v>0$ the Fourier transform of $e^{-vu}F_{d,j}(u)$, extended
+by zero to negative $u$, is $U_{d,j}(v+iy)/(v+iy)$ by Fubini
+for the defective explosion measure. This CDF is continuous at
+positive times: its initial exponential holding time is independent
+of the jump type and remaining path. Proposition
+\ref{div:entry2scalar:complex} and
+\eqref{div:entry2scalar:weighted-inversion} give absolute
+integrability on every sufficiently far right vertical line.
+Fourier inversion is therefore pointwise and absolutely convergent.
+
+The same inversion applies to $F_0^{(h)}$: integration by parts gives
+transform $s^hU_0(s)/s$, with zero initial boundary terms. At infinity
+exponential damping pays the boundary terms. For example, isolating
+the first $h+1$ exponential holding times gives a finite convolution
+with bounded derivatives of the needed orders; convolution with the
+remaining probability law preserves those bounds.
+Subtract $e^{-d/2}/((j-1)!)^2$ times this derivative inversion,
+with $h=j-1$, from the inversion of $F_{d,j}$.
+On the line $v=\kappa/u^2$, the relative transform error in
+\eqref{div:entry2scalar:complex-estimate} is uniformly $O_M(u)$.
+The absolute error is consequently at most
+\[
+ C_M u\,I_{j-1}(\kappa/u^2,u)
+ \le C_M u\,u^{-2j+3/2}e^{-\kappa/u}.
+\]
+Equation \eqref{div:entry2scalar:cdf-derivatives} now proves the
+claim, since its leading coefficients are bounded away from zero
+over the finite start set and the compact $d$ interval.
+\end{proof}
+
+\subsection{A finite cap and an exact synchronous scalar kernel}
+
+Put $B=\lceil\ell^6\rceil$. Let $F_{d,j,B}^{\rm CT}(u)$ be the
+continuous-time probability of reaching $B$ by $u$ before zero.
+For the discrete scalar chain define absorbing endpoints $0,B$ and
+the transient row
+\begin{equation}
+ K_d(k,\cdot)=
+ \mathcal L\left(\min\left\{B,\,
+ \Bin(n-k,k^2/n^2)+\Bin(k,1-d/n+k^2/n^2)\right\}\right),
+ \label{div:entry2scalar:kernel}
+\end{equation}
+where the two binomials are independent. This is an auxiliary
+constant-environment chain. Eventually its probabilities are legal
+uniformly for $d\in[1,M]$, since $B^2<n\le dn$ and $d<n$.
+Write $p_{d,j}^{\rm syn}(H)=\PP_j^{K_d}(\tau_B\le H)$.
+Throughout this subsection $u=H/n$ lies in
+$[u_-/\ell,u_+/\ell]$ for fixed $0<u_-<u_+<\infty$.
+
+\begin{aplemma}[Multiplicative finite-cap comparison]
+\label{div:entry2scalar:cap}
+Uniformly in the stated parameters,
+\begin{equation}
+ F_{d,j,B}^{\rm CT}(u)=F_{d,j}(u)\{1+O_{M,u_-,u_+}(\ell^{-1})\}.
+ \label{div:entry2scalar:cap-cdf}
+\end{equation}
+For $s=\Theta(\ell^2)$, let
+$h_s(k)=\E_k[e^{-s\tau_B};\tau_B<\tau_0]$, with $h_s(0)=0$,
+$h_s(B)=1$. Then
+\begin{equation}
+ h_s(j)=U_{d,j}(s)\{1+O_M(\ell^{-4})\},
+ \qquad 1\le j\le M,
+ \label{div:entry2scalar:cap-transform}
+\end{equation}
+where constants can also depend on fixed positive bounds for
+$s/\ell^2$.
+\end{aplemma}
+\begin{proof}
+Start the continuous-time chain at $B$, set $b_0=\lfloor B/2\rfloor$
+and $\rho=d/b_0<1$. Its generator applied to $\rho^{k-b_0}$,
+for $k>b_0$, is
+$(\rho-1)k(k-b_0)\rho^{k-b_0}\le0$.
+Stop at $b_0$ or a finite upper target $J>B$. Optional stopping
+bounds the lower-exit probability by $\rho^{B-b_0}$.
+The generator applied to $1/k$ is
+$-k/(k+1)+d/(k-1)\le-1/2$ for $k>b_0$ eventually.
+Dynkin's formula, retaining the nonnegative endpoint, bounds the
+mean stopped time by $2/B$. Increasing $J$ gives a lifetime
+$\sigma$ ending at $b_0$ or explosion with $\E\sigma\le2/B$.
+In particular there is no indefinite lifetime in this stopped region.
+With $p_B=(3M/B)^{B/2}$, we obtain
+\begin{align}
+ \PP_B(\text{hit }b_0\text{ before explosion})&\le p_B,\nonumber\\
+ \PP_B(\zeta\le v)&\ge1-p_B-\frac2{Bv},&
+ V_{d,B}(s):=\E_B[e^{-s\zeta};\zeta<\infty]
+     &\ge1-p_B-\frac{2s}{B}.
+ \label{div:entry2scalar:cap-tail}
+\end{align}
+These bounds discard lower-exit paths; they do not presume a finite
+unconditional explosion-time mean.
+
+The strong Markov property gives the exact factorization
+$U_{d,j}(s)=h_s(j)V_{d,B}(s)$. Since $V_{d,B}(s)\le1$,
+\eqref{div:entry2scalar:cap-tail} proves
+\eqref{div:entry2scalar:cap-transform}.
+Explosion requires a preceding cap hit, and continuation from that
+hit also gives
+\[
+ F_{d,j}(u)\le F_{d,j,B}^{\rm CT}(u)
+ \le\frac{F_{d,j}(u+v)}{1-p_B-2/(Bv)}.
+\]
+Take $v=\ell^{-3}$. In \eqref{div:entry2scalar:ct-prefactor},
+the exponential ratio changes by $O(v/u^2)=O(\ell^{-1})$,
+the fixed power by $O_M(v/u)$, and the relative remainders are
+$O_M(\ell^{-1})$. Also $2/(Bv)=O(\ell^{-3})$.
+This proves the multiplicative CDF estimate.
+\end{proof}
+
+\begin{aplemma}[Positive tilt and weighted synchronous rows]
+\label{div:entry2scalar:h}
+For $s=\Theta(\ell^2)$ and $h=h_s$, one has, at $1\le k<B$,
+\begin{equation}
+ 1\le\frac{h(k+1)}{h(k)}\le R_s:=1+M+s,\qquad
+ 0\le\frac{h(k-1)}{h(k)}\le1.
+ \label{div:entry2scalar:h-ratios}
+\end{equation}
+The continuous-time $h$-chain on $\{1,\ldots,B\}$ has $B$
+absorbing and rates
+\[
+ k^2h(k+1)/h(k),\qquad dk\,h(k-1)/h(k).
+\]
+Its total transient rate is $k^2+dk+s$, at most
+$\Lambda_h=B^2+MB+s$.
+For the discrete tilt put
+\[
+ g(k)=\frac{(K_dh)(k)}{h(k)},\qquad
+ Q_s(k,l)=\frac{K_d(k,l)h(l)}{(K_dh)(k)}
+ \quad(k,l\ge1).
+\]
+Uniformly over transient states,
+\begin{equation}
+ g(k)=1+s/n+O_M(\ell^{28}/n^2),\qquad g(B)=1,
+ \label{div:entry2scalar:normalizer}
+\end{equation}
+and the $Q_s$ grid path of length $H=O(n/\ell)$ can be coupled
+to the continuous-time $h$-chain sampled every $1/n$ with error
+$O_M(\ell^{27}/n)$, uniformly in the positive initial state.
+On every successful discrete path with hitting round $\tau\le H$,
+\begin{equation}
+ \prod_{t<\tau}g(X_t)=e^{s\tau/n}\{1+O_M(\ell^{27}/n)\}.
+ \label{div:entry2scalar:stopped-normalizer}
+\end{equation}
+Constants may depend on the fixed time and saddle bounds.
+\end{aplemma}
+\begin{proof}
+First passage gives $h(k-1)\le h(k)$ and $h(k)>0$ for $k\ge1$.
+The finite backward equation is
+\[
+ k^2[h(k+1)-h(k)]+dk[h(k-1)-h(k)]=s h(k).
+\]
+It proves \eqref{div:entry2scalar:h-ratios} and the asserted total
+rate. The transformed death rate at one is zero; division by $h(0)$
+is never used.
+
+Write the exact uncapped discrete row as $k+I-E$, where
+$I\sim\Bin(n-k,k^2/n^2)$ and
+$E\sim\Bin(k,d/n-k^2/n^2)$ are independent.
+The elementary-event count $V=I+E$ has mean
+\[
+ \mu_k=(k^2+dk)/n-2k^3/n^2\le(B^2+MB)/n.
+\]
+For every capped output $l$, $h(l)/h(k)\le R_s^I\le R_s^V$,
+including the zero output, which has weight zero. Independence of
+the Bernoulli trials and their second factorial generating function
+give
+\begin{equation}
+ \E[R_s^V\mathbf1_{\{V\ge2\}}]
+ \le\frac{R_s^2\mu_k^2}{2}e^{(R_s-1)\mu_k}.
+ \label{div:entry2scalar:multiple}
+\end{equation}
+Indeed $\mathbf1_{\{V\ge2\}}\le V(V-1)/2$; summing the ordered
+distinct-trial pairs bounds the remaining generating product by
+the displayed exponential. Here $R_s\mu_k=o(1)$.
+
+Let $E_n=I+\mathcal L_d/n$ be the untransformed continuous-time
+Euler row, with endpoints absorbed. It is legal eventually.
+The exact birth and death means differ from $k^2/n,dk/n$ by
+$k^3/n^2$ each. A sole-event probability differs from its mean by
+at most $\mu_k^2$; the zero-event probability differs from
+$1-\mu_k$ by at most $\mu_k^2/2$.
+Classify zero events, a sole incoming event, a sole departing event,
+and all multiple events with their full capped outputs.
+The upward weight is at most $R_s$, the downward weight at most
+one, and \eqref{div:entry2scalar:multiple} pays all remaining
+outcomes, including cancellations and overshoots. Thus
+\begin{align}
+ \sum_l|K_d(k,l)-E_n(k,l)|\frac{h(l)}{h(k)}
+ &\le C_M\left\{(R_s+1)\frac{k^3}{n^2}
+                                  +R_s^2\mu_k^2\right\}\nonumber\\
+ &\le C_M R_s^2B^4/n^2=:\xi_n
+       =O_M(\ell^{28}/n^2).
+ \label{div:entry2scalar:weighted-row}
+\end{align}
+At $B$ the error is zero. This is weighted row $L^1$ control,
+not a pointwise relative estimate of each multiple-event outcome.
+
+The backward equation makes the transient Euler normalizer exactly
+$1+s/n$. Equation \eqref{div:entry2scalar:weighted-row} therefore
+proves \eqref{div:entry2scalar:normalizer}, and normalizing the two
+nonnegative weighted rows costs $O_M(\xi_n)$ in total variation.
+The normalized Euler row is exactly
+\[
+ I+\mathcal L_d^h/(n+s),
+\]
+also at the absorbing row. Uniformization bounds its discrepancy
+from the continuous-time semigroup at time $1/(n+s)$ by
+$O(\Lambda_h^2/n^2)$. Changing the time to $1/n$ costs
+$O(\Lambda_h s/n^2)$. Hence
+\[
+ \sup_k\operatorname{TV}
+   \bigl(Q_s(k,\cdot),e^{\mathcal L_d^h/n}(k,\cdot)\bigr)
+ \le C_M\{\xi_n+\Lambda_h^2/n^2+\Lambda_hs/n^2\}
+ =O_M(\ell^{28}/n^2).
+\]
+Sequential coupling through $H$ rows proves the grid-path estimate.
+Finally
+$\log g(k)=s/n+O_M(s^2/n^2+\xi_n)$ at transient states.
+Summing through at most $H$ rows proves
+\eqref{div:entry2scalar:stopped-normalizer}. Absorbed rows have
+$g(B)=1$ and contribute nothing. All these bounds hold before
+any selection by success or by a future path event.
+\end{proof}
+
+\begin{aptheorem}[Bounded-start scalar prefactor at the lower target]
+\label{div:entry2scalar:prefactor}
+For fixed $M$ and $0<u_-<u_+<\infty$, uniformly for
+$d\in[1,M]$, $1\le j\le M$, and integers $H$ with
+$u=H/n\in[u_-/\ell,u_+/\ell]$, the exact kernel
+\eqref{div:entry2scalar:kernel}, at $B=\lceil\ell^6\rceil$, satisfies
+\begin{equation}
+ p_{d,j}^{\rm syn}(H)
+ =C_{d,j}u^{-2j+3/2}e^{-\kappa/u}
+       \{1+O_{M,u_-,u_+}(\ell^{-1}+\ell^{29}/n)\}.
+ \label{div:entry2scalar:sync-prefactor}
+\end{equation}
+More precisely,
+\begin{equation}
+ \frac{p_{d,j}^{\rm syn}(H)}{F_{d,j,B}^{\rm CT}(u)}
+ =1+O_{M,u_-,u_+}(\ell^{29}/n).
+ \label{div:entry2scalar:relative-grid}
+\end{equation}
+The constant $C_{d,j}$ is given in
+\eqref{div:entry2scalar:ct-prefactor}. The probabilities are
+defective hitting probabilities, without conditioning on survival.
+\end{aptheorem}
+\begin{proof}
+Take the individual saddle $s=\kappa/u^2$. If $\tau_c$ is the
+hitting time under the continuous-time $h$-chain, the exact
+stopped likelihood identity is
+\begin{equation}
+ F_{d,j,B}^{\rm CT}(u)=h_s(j)e^{su}w_c,\qquad
+ w_c=\E_j^h[e^{-s(u-\tau_c)}\mathbf1_{\{\tau_c\le u\}}].
+ \label{div:entry2scalar:ct-weight}
+\end{equation}
+It follows directly by multiplying the transformed jump likelihoods
+and holding-time densities up to absorption.
+At the positive real saddle,
+\[
+ U_0(s)=2\pi\sqrt{s}\,e^{-\pi\sqrt{s}}
+             \{1+O(e^{-2\pi\sqrt{s}})\}.
+\]
+Substitute \eqref{div:entry2scalar:complex-estimate} and
+\eqref{div:entry2scalar:ct-prefactor}. The $d$ factor, factorial
+and start-dependent power cancel, leaving
+\begin{equation}
+ \frac{F_{d,j}(u)}{U_{d,j}(s)e^{su}}
+ =\frac2{\pi^{3/2}}\sqrt u\,\{1+O_M(u)\}.
+ \label{div:entry2scalar:own-saddle}
+\end{equation}
+The finite-cap comparisons therefore show that
+$w_c=(2/\pi^{3/2})\sqrt u\,\{1+O_M(\ell^{-1})\}$, and in
+particular $w_c\ge c_{M,u_-,u_+}/\sqrt\ell$.
+
+For the discrete $Q_s$ chain, let $\tau_s$ be its hitting round and
+put
+$w_s=\E_j^{Q_s}[e^{-s(u-\tau_s/n)}\mathbf1_{\{\tau_s\le H\}}]$.
+The exact original/tilted likelihood telescopes to
+$h_s(j)\prod_{t<\tau_s}g(X_t)$ on success. Thus
+\eqref{div:entry2scalar:stopped-normalizer} gives
+\[
+ p_{d,j}^{\rm syn}(H)
+ =h_s(j)e^{su}w_s\{1+O_M(\ell^{27}/n)\}.
+\]
+The absorbing continuous-time chain first appears at $B$ on the
+$1/n$ grid at index $\lceil n\tau_c\rceil$. Its hit-by-$H$
+event is exactly $\tau_c\le H/n$. Its grid weight $w_{\rm grid}$
+obeys $w_c\le w_{\rm grid}\le e^{s/n}w_c$.
+Both grid and discrete terminal weights lie in $[0,1]$, so the
+grid-path coupling gives
+$|w_s-w_{\rm grid}|=O_M(\ell^{27}/n)$.
+Dividing by the proved lower bound for $w_c$ yields
+$w_s/w_c=1+O_M(\ell^{55/2}/n)$, safely bounded by the error in
+\eqref{div:entry2scalar:relative-grid}.
+Equations \eqref{div:entry2scalar:cap-cdf} and
+\eqref{div:entry2scalar:ct-prefactor} then prove
+\eqref{div:entry2scalar:sync-prefactor}.
+The additive coupling error has only been converted to a relative
+error after establishing its terminal-weight denominator.
+\end{proof}
+
+\subsection{One saddle for several refined deadlines}
+
+\begin{approposition}[Mixed-deadline denominator]
+\label{div:entry2scalar:mixed-denominator}
+Fix $r$ and the preceding compact time bounds. Let $m_i\le M$,
+$d\in[1,M]$, and $u_i=H_i/n\in[u_-/\ell,u_+/\ell]$, for
+integer $H_i$, satisfy
+$\max_i|u_i-u_*|\le K/\ell^2$, where
+$u_*=\max_i u_i$ and $K<\infty$ is fixed. Use the common
+$s=\kappa/u_*^2$ and $h=h_s$, and put
+$p_i=p_{d,m_i}^{\rm syn}(H_i)$. Then uniformly,
+\begin{align}
+ \frac{p_i}{h(m_i)e^{su_i}}
+ &=\frac2{\pi^{3/2}}\sqrt{u_i}
+       \left(\frac{u_*}{u_i}\right)^{2m_i-1}
+       \exp\left\{-\frac{\kappa(u_i-u_*)^2}{u_i u_*^2}\right\}
+       \{1+O_{M,u_-,u_+,K}(\ell^{-1}+\ell^{29}/n)\}.
+ \label{div:entry2scalar:mixed-ratio}
+\end{align}
+Under the product law $\mathcal R$ of the independent exact $K_d$
+$h$-tilts started at the $m_i$, let $\tau_i$ be their hitting
+rounds and define
+\[
+ W=\prod_{i=1}^r
+       \mathbf1_{\{\tau_i\le H_i\}}e^{-(s/n)(H_i-\tau_i)}.
+\]
+There is a constant $c>0$, depending only on the fixed displayed
+parameters, such that eventually
+\begin{equation}
+ \E_{\mathcal R}W\ge c\,\ell^{-r/2}.
+ \label{div:entry2scalar:denominator}
+\end{equation}
+Independence here belongs only to the scalar reference law.
+\end{approposition}
+\begin{proof}
+Use \eqref{div:entry2scalar:sync-prefactor} in the numerator,
+\eqref{div:entry2scalar:cap-transform} in the denominator, and
+the complex estimate at the common positive real $s$.
+The polynomial factors give
+$\sqrt{u_i}(u_*/u_i)^{2m_i-1}$, and the exponent identity is exactly
+\[
+ -\kappa/u_i-su_i+\pi\sqrt{s}
+ =-\frac{\kappa(u_i-u_*)^2}{u_i u_*^2}.
+\]
+This proves \eqref{div:entry2scalar:mixed-ratio}.
+The exponent is $O(\ell^{-1})$, and
+$u_*/u_i=1+O(\ell^{-1})$. Hence each ratio is asymptotic to
+$(2/\pi^{3/2})\sqrt{u_i}$ and is bounded below by
+$c/\sqrt\ell$ uniformly. The discrete stopped-normalizer identity
+in Lemma~\ref{div:entry2scalar:h} is valid at this common saddle
+as well as at individual saddles. It identifies each ratio with the
+corresponding scalar terminal-weight expectation, up to relative
+$O_M(\ell^{27}/n)$. Multiplication under $\mathcal R$ gives
+\eqref{div:entry2scalar:denominator}.
+\end{proof}
+
+All estimates in this section fix $M$ and the number of deadlines
+before taking $n$ to infinity. The finite kernel keeps departures and
+complete capped updates. Applying these scalar estimates to dependent
+population trackers requires a separate full-history comparison.

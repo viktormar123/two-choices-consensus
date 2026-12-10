@@ -1,0 +1,190 @@
+\section{Almost all initial labels survive to a fixed relative time}
+\label{div:rep:section}
+The argument counts changes of one fixed physical representative of each
+initial label. This avoids a factor depending on the largest initial
+group. The only population inputs are the concentration bound through
+a full support crossing and the two leading clocks already proved in
+the preceding main-time proofs.
+
+An absent label cannot reappear: neither retention nor a unanimous panel
+can create a label absent from the old population. Consequently $K(t)$
+is nonincreasing on every trajectory. Write $b=q-1$ and
+$D_t=n^{-1}\sum_iN_i(t)^q$, so $N=n^b$ and $a=N/\ell^b$.
+
+\begin{aplemma}[Finite stopped representative bound]
+\label{div:rep:finite}
+Fix an integer target $1\le A\le n$, an integer deadline $H\ge1$,
+and a deterministic $d\ge0$. For
+$\tau=\inf\{t:\max_iN_i(t)\ge A\}$,
+\begin{equation}
+ \E\left[1-\frac{K(\tau)}{K_0}\right]
+ \le\frac{Hd}{N}+\PP(\tau>H)
+       +\PP\left(\max_{0\le t\le H}D_{t\wedge\tau}>d\right).
+ \label{div:rep:bound}
+\end{equation}
+The maximum and the counted changes include the complete row entering
+$\tau$ or a concentration exit.
+\end{aplemma}
+\begin{proof}
+This is Lemma~\ref{divp:representatives}, with $N=n^{q-1}$ and
+$\tau=\tau_A$. In particular a fixed representative currently holding
+label $h$ has conditional change probability
+\begin{equation}
+ \sum_{j\ne h}\left(\frac{N_j(t)}n\right)^q
+ =\frac{D_t-N_h(t)^q/n}{N}\le\frac{D_t}{N}.
+ \label{div:rep:row}
+\end{equation}
+The proof there counts changes before the observed stop while retaining
+its entering row, pays the two exceptional events in
+\eqref{div:rep:bound}, and proves that $\tau$ is finite almost surely.
+Its finite-$q$ statement applies under the present fixed-$q\ge2$ setup.
+\end{proof}
+
+\subsection{The precise main-time inputs}
+Fix a prescribed deterministic integer envelope
+$1\le M_n=o(\ell)$, and let $\mathcal C_n(M_n)$ be the initial
+profiles with positive counts summing to $n$ and maximum at most $M_n$.
+For a fixed constant $B>C_q$ set $H=\lceil Ba\rceil$. Use
+\begin{equation}
+ \begin{gathered}
+ (A_n,d_n)=
+ \begin{cases}
+  (\lceil\ell^{10}\rceil,\sqrt{M_n\ell}),&q=2,\\[2pt]
+  (\lceil\ell^4\rceil,\sqrt{\ell^b(M_n^b+1)}),&q\ge3,
+ \end{cases}\\
+ \tau_n=\inf\{t:\max_iN_i(t)\ge A_n\}.
+ \end{gathered}
+ \label{div:rep:thresholds}
+\end{equation}
+Eventually $A_n\le n$. The following are the exact contracts from the
+completed main-time proofs; their proofs are not assumptions about
+independent label paths.
+
+\begin{aplemma}[Imported bulk and first-support clocks]
+\label{div:rep:inputs}
+Uniformly over $\boldsymbol c\in\mathcal C_n(M_n)$,
+\begin{align}
+ \PP_{\boldsymbol c}\left(
+       \max_{0\le t\le H}D_{t\wedge\tau_n}>d_n\right)&\longrightarrow0,
+       \label{div:rep:bulk}\\
+ \PP_{\boldsymbol c}(|\tau_n/a-C_q|>\varepsilon)
+  +\PP_{\boldsymbol c}(|T/a-C_q|>\varepsilon)&\longrightarrow0
+       \qquad(\varepsilon>0).
+       \label{div:rep:clocks}
+\end{align}
+Both concentration bounds retain the actual crossing row, including
+overshoots. Their precise finite bounds and proof sources are as follows.
+\begin{enumerate}
+\item For $q=2$, Lemma~\ref{dc:lem:bulk}, applied
+without an exceptional seed, gives
+\[
+ \E_{\boldsymbol c}D_{H\wedge\tau_n}\le3M_n,
+ \qquad
+ \PP_{\boldsymbol c}\left(
+       \max_{t\le H}D_{t\wedge\tau_n}>d_n\right)
+       \le3\sqrt{M_n/\ell}.
+\]
+Lemma~\ref{dc:lem:prefix} excludes an actual $\lceil\ell^{10}\rceil$ hit
+by $\lfloor ta\rfloor$ for every fixed $0<t<C_2$.
+Proposition~\ref{dc:prop:background} gives the upper bounds for both $\tau_n$
+and $T$ at every $(C_2+\varepsilon)a$. These prove the two clock
+limits; the consensus limit is also stated as Theorem~\ref{thm:diffuse}.
+In the present notation $C_2=\pi^2/4$.
+\item For fixed $q\ge3$, Lemma~\ref{df:bulk},
+equations \eqref{df:bulk-threshold}--\eqref{df:bulk-legality}, gives
+\begin{align}
+ \PP_{\boldsymbol c}\left(
+       \max_{t\le H}D_{t\wedge\tau_n}>d_n\right)
+ &\le\epsilon_{n,B},\nonumber\\
+ \epsilon_{n,B}
+ &:=nH\left(\frac{eA_n^b}{N}\right)^{A_n}
+    +\frac{K_{q,B}M_n^b+(2A_n)^q n^{-\eta_{q,B}}}{d_n}
+       \longrightarrow0,
+ \label{div:rep:bulk-error}
+\end{align}
+where $K_{q,B}<\infty$ and $\eta_{q,B}>0$ depend only on $q,B$.
+Theorem~\ref{df:theorem} explicitly states the same leading probability
+limit for both the first support time and actual consensus time.
+\end{enumerate}
+\end{aplemma}
+
+The uniformities in this lemma hold for each prescribed envelope, not
+with one rate over all unspecified little-o sequences. For $q=2$ the
+lower bound on the first-support time uses Lemma~\ref{dc:lem:prefix}: a consensus lower
+bound alone would not imply it. For $q\ge3$ the first-support assertion
+is part of Theorem~\ref{df:theorem}. No moment conclusion from either
+main-time proof is needed here.
+
+\subsection{The uniform pathwise passage to a random time}
+\begin{proof}[Proof of Theorem~\ref{div:relative}]
+Apply Lemma~\ref{div:rep:finite} using \eqref{div:rep:thresholds}.
+The deterministic scale estimates are
+\[
+ \frac{d_n}{\ell^b}=
+ \begin{cases}
+   \sqrt{M_n/\ell},&q=2,\\
+   \sqrt{(M_n/\ell)^b+\ell^{-b}},&q\ge3,
+ \end{cases}
+ \qquad
+ \frac{Hd_n}{N}\le B\frac{d_n}{\ell^b}+\frac{d_n}{N}
+       \longrightarrow0.
+\]
+Because $B>C_q$, the clock upper bound also gives
+$\sup_{\boldsymbol c}\PP_{\boldsymbol c}(\tau_n>H)\to0$.
+The bulk bound therefore proves
+\begin{equation}
+ L_n:=\sup_{\boldsymbol c\in\mathcal C_n(M_n)}
+    \E_{\boldsymbol c}\left[1-\frac{K(\tau_n)}{K_0}\right]
+       \longrightarrow0.
+ \label{div:rep:loss}
+\end{equation}
+This is an expectation of a bounded missing-label fraction; no
+unbounded runtime moment has been transferred.
+
+Fix $\delta\in(0,1)$ and put $\varepsilon_0=C_q\delta/4$.
+The deterministic inequality
+\[
+ (1-\delta)(C_q+\varepsilon_0)<C_q-\varepsilon_0
+\]
+shows that on
+\[
+ \mathcal E_n=\{\tau_n/a\ge C_q-\varepsilon_0,
+                   \ T/a\le C_q+\varepsilon_0\}
+\]
+one has $\lfloor(1-\delta)T\rfloor\le\tau_n$. Moreover
+\begin{align*}
+ \sup_{\boldsymbol c\in\mathcal C_n(M_n)}
+       \PP_{\boldsymbol c}(\mathcal E_n^c)
+ &\le \sup_{\boldsymbol c}\PP_{\boldsymbol c}
+                  (\tau_n/a<C_q-\varepsilon_0)\\
+ &\quad+\sup_{\boldsymbol c}\PP_{\boldsymbol c}
+                  (T/a>C_q+\varepsilon_0)\longrightarrow0
+\end{align*}
+by \eqref{div:rep:clocks}. For any fixed $\varepsilon>0$,
+monotonicity of $K$ and Markov's inequality in
+\eqref{div:rep:loss} now give
+\begin{align}
+ &\sup_{\boldsymbol c\in\mathcal C_n(M_n)}
+ \PP_{\boldsymbol c}\left(
+    1-\frac{K(\lfloor(1-\delta)T\rfloor)}{K_0}>\varepsilon\right)
+       \nonumber\\
+ &\hspace{12mm}\le
+       \sup_{\boldsymbol c\in\mathcal C_n(M_n)}
+           \PP_{\boldsymbol c}(\mathcal E_n^c)
+           +\frac{L_n}{\varepsilon}\longrightarrow0.
+ \label{div:rep:random-time}
+\end{align}
+The real-time comparison has a strict deterministic margin, so the
+integer floor causes no problem. All comparisons are pathwise on
+actual events. No transition kernel is conditioned on the future
+consensus time $T$.
+\end{proof}
+
+\begin{apremark}
+The assertion concerns the fraction of initial labels, not the number
+of agents or singleton groups. It permits early extinctions and says
+nothing about a bounded terminal window for a growing envelope $M_n$.
+The proof fixes $q$, $\delta$ and the prescribed envelope before taking
+$n\to\infty$; it does not give a uniform onset over all little-o
+envelopes or allow $\delta$ to shrink with $n$.
+\end{apremark}

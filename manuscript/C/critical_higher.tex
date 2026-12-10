@@ -1,0 +1,212 @@
+\section{The normal winner transition for fixed \texorpdfstring{$q\ge3$}{q >= 3}}
+\label{seed:highercritical}
+Fix $q\ge3$ and put $v=a/\sqrt\ell$, $A=\lceil\ell^4\rceil$ and
+$\tau_A=\inf\{t:\max_iN_i(t)\ge A\}$. Throughout this section
+\[
+ m=\kappa\ell+y\sqrt\ell+o(\sqrt\ell),\quad
+ \mu=-y\kappa^{-q},\quad
+ \sigma^2=\frac{\kappa^{1-2q}}{2q-1},\quad
+ H_z=\lfloor Ca+zv\rfloor.
+\]
+The scalar estimates in Section~\ref{seed:scalar} give, for bounded
+fixed $z$,
+\begin{equation}\label{seed:q3:scalarwindow}
+ \log[nF_{1,A}(H_z/N)]
+   =\frac{z\sqrt\ell}{bC}+O_{q,z}(\log\ell+1),\qquad
+ \frac{N\sum_{j=m}^{L-1}E_j/j^q-Ca}{v}
+   \Rightarrow\mathcal N(\mu,\sigma^2),\quad L\in\{A,n\}.
+\end{equation}
+An extra deterministic $o(v)$ change in $H_z$ preserves the Gaussian
+CDF limit. It changes the logarithmic estimate by $o(\sqrt\ell)$,
+not necessarily by $O(\log\ell)$. Fixed nearby $z$ sandwiches will
+suffice. We now establish the actual-population comparisons needed to
+use these scalar statements.
+
+\subsection{Ordinary bulk control with the seed charged separately}
+Write $D_t=n^{-1}\sum_iN_i(t)^q$, take fixed $U>C+1$, and set
+$H_*=\lceil Ua\rceil$ and $d=\ell^{1/4}$. We prove
+\begin{equation}\label{seed:q3:bulk}
+ \PP\left\{\sup_{t\le H_*}D_{t\wedge\tau_A}>d\right\}
+    =O(\ell^{-1/4})+o(1).
+\end{equation}
+Use the exact fixed-$q$ operational envelopes of Lemma~\ref{df:envelope}
+and the ordinary Yule calculation in the proof of Lemma~\ref{df:bulk},
+but sum only over the initial singleton labels. The envelopes are
+valid in arbitrary initial environments. Put $J=\lceil\ell\rceil$.
+Until a singleton reaches $J$, its envelope is bounded by a Yule
+process with per-holder operational rate $J^b/N$. Through the whole
+first-$A$ row the operational horizon is at most $\theta_AH_*$,
+where $\theta_A=1+o(1)$. At that deterministic horizon the Yule count
+$Z_i$ has a geometric upper bound with a fixed positive success
+parameter. Thus, for fixed $K,\eta>0$,
+\[
+ \E[Z_i^q]\le K,\qquad \PP(Z_i\ge J)\le K n^{-\eta}.
+\]
+No independence between these envelopes is needed below.
+
+Before $\tau_A$, each incoming count has mean at most $A^q/N$.
+A union bound over at most $n(H_*+1)$ full entering rows gives
+\begin{equation}\label{seed:q3:overshoot}
+ \PP(\hbox{some incoming count is at least }A)
+ \le n(H_*+1)(eA^b/N)^A=o(1).
+\end{equation}
+This bound is smaller than every fixed inverse power of $n$.
+Outside that event, all actual counts, including the seed, are below
+$2A$ through the stopped horizon. A singleton not yet at $J$ is
+bounded by its $Z_i$. If it has reached $J$, the full-row envelope
+implies $Z_i\ge J$. Therefore throughout that horizon,
+\[
+ D\le \frac1n\sum_{i\ \mathrm{singleton}}Z_i^q
+       +\frac{(2A)^q}{n}\sum_{i\ \mathrm{singleton}}\ind_{\{Z_i\ge J\}}
+       +\frac{(2A)^q}{n}.
+\]
+The expectation of the right side is
+$O(1)+O(A^qn^{-\eta})+O(A^q/n)=O(1)$. Markov's inequality and
+\eqref{seed:q3:overshoot} prove \eqref{seed:q3:bulk}.
+This is a single ordinary failure probability for the whole stopped
+population, not an additive correction to every rare singleton event.
+
+\subsection{A seed witness with a small absolute error}
+Eventually $1\le d<N$ and $A^q\le nd$. The exact finite witness kernel is
+\begin{equation}\label{seed:q3:kernel}
+ K_d(j)=\min\{A,\Bin(n-j,j^q/n^q)
+                +\Bin(j,1-d/N+j^q/n^q)\},
+\end{equation}
+with independent updater sets and absorption at zero and $A$.
+Let $Q_H(m)$ be its time-$H$ hitting probability from $m$.
+The fixed-$q$ witness in Lemma~\ref{se:witness} and its proof applies to any selected
+initial labels. For the seed alone, switching only after the full first
+target or norm-exit row, it gives
+\begin{equation}\label{seed:q3:seedwitness}
+ \PP(\tau_A>H)\le1-Q_H(m)+\epsilon_{\mathrm{bulk}},\qquad H\le H_*,
+\end{equation}
+where $\epsilon_{\mathrm{bulk}}$ is the bound in \eqref{seed:q3:bulk}.
+This is a global target bound. It does not identify the seed as the
+first hitter after another label has reached $A$.
+
+Here the scalar error can be paid absolutely because the seed's
+critical success probability has constant order. Set $\alpha=1-A/n$
+and $c_d=-\log(1-d/N)$. Retain only a reset-or-one-birth path:
+at level $j$ no reset has probability $(1-d/N)^j$, and its incoming
+birth coin has probability $p_j=1-(1-j^q/n^q)^{n-A}$.
+This construction is below \eqref{seed:q3:kernel}: using just $n-A$
+nonholders discards incoming opportunities, while the reset event
+requires all current holders to survive independent lower survival
+coins. Let independent geometric holding times $W_j$ have these
+birth probabilities. With $\lambda_j=-\log(1-p_j)\ge\alpha j^q/N$,
+realize $W_j=\lceil E_j/\lambda_j\rceil$. The probability of the
+retained successful path by $H$ is exactly
+\[
+ \E\left[e^{-c_d\sum_{j=m}^{A-1}jW_j}
+                 \ind_{\{\sum_{j=m}^{A-1}W_j\le H\}}\right].
+\]
+Writing $S=\sum_{j=m}^{A-1}E_j/j^q$ and
+$R=\sum_{j=m}^{A-1}E_j/j^{q-1}$ gives
+\[
+ \sum W_j\le A+(N/\alpha)S,\qquad
+ \sum jW_j\le A^2+(N/\alpha)R.
+\]
+Since $1-e^{-x}\le x$,
+\begin{align}
+ Q_H(m)&\ge F_{m,A}\bigl(\alpha(H-A)/N\bigr)-\eta_{\mathrm{seed}},\label{seed:q3:seedreset}\\
+ \eta_{\mathrm{seed}}
+ &\le c_d A^2+\frac{c_dN}{\alpha}\sum_{j=m}^{A-1}j^{1-q}
+   =O(dA^2/N+d m^{2-q})=o(1).\notag
+\end{align}
+The last step uses $q\ge3$ and $m\sim\kappa\ell$.
+For $H=H_z+o(v)$, the time shift
+$H-\alpha(H-A)=O(HA/n+A)=o(v)$. Combining
+\eqref{seed:q3:scalarwindow}, \eqref{seed:q3:seedwitness} and
+\eqref{seed:q3:seedreset}, then sandwiching by fixed nearby $z$,
+gives
+\begin{equation}\label{seed:q3:seedhit}
+ \liminf\PP(\tau_A\le H_z+o(v))
+       \ge\Phi((z-\mu)/\sigma).
+\end{equation}
+
+\subsection{The background switches within the finer window}
+Apply the same exact categorical witness inequality to all $n-m$
+original singletons. The fixed-$q$ bound in Corollary~\ref{sc:subcritical-loss}, together
+with \eqref{sc:relative-lower}, retains the relative reset estimate, uniformly for $H$ in a fixed
+positive compact multiple of $a$,
+\[
+ Q_H(1)\ge r_HF_{1,A}(H/N),\qquad
+ -\log r_H=O(A^2/n+A^2/H+dA^2/N+d\ell^{-(q-2)})=o(1).
+\]
+The presence of the seed changes the bulk calculation and the number
+of witnesses, but not the scalar kernel or categorical inequality.
+Consequently
+\begin{equation}\label{seed:q3:background}
+ \PP(\tau_A>H)
+ \le\exp[-(n-m)r_HF_{1,A}(H/N)]+\epsilon_{\mathrm{bulk}}.
+\end{equation}
+For fixed $z>0$ its right side at $H_z$ tends to zero by
+\eqref{seed:q3:scalarwindow}. For fixed $z<0$, Lemma~\ref{seed:finite}
+and a union bound instead give
+\begin{equation}\label{seed:q3:earlybackground}
+ \PP(\hbox{some original singleton reaches }A\hbox{ by }H_z)
+ \le(n-m)F_{1,A}(H_z/N)\longrightarrow0.
+\end{equation}
+We used no joint independence of the seed and background.
+
+\subsection{Finishing after an observed target hit}
+The fixed-$q$ finite completion bound in Theorem~\ref{fin:finite},
+specifically \eqref{fin:finitemean}, implies
+\begin{equation}\label{seed:q3:finemean}
+ \sup_{\text{states with maximum }M\ge A}\E[T_{\mathrm{remaining}}]
+       =O_q(a/\ell).
+\end{equation}
+We give the substitution explicitly. Choose
+$h=\lceil48N\ell/(M/2)^b\rceil$ in that finite inequality. Its
+killed-mass error is at most $n^{-2}$ and its gate and escape errors
+are smaller than every fixed inverse power of $n$, since $M\ge\ell^4$.
+The gate, killing and reduced-label entropy costs are respectively
+\[
+ O_q(N/M^b+\ell+1),\qquad
+ O_q(N\ell/M^b+1),\qquad
+ O_q(N\ell/M^{q-2}).
+\]
+Dividing by $a$ bounds these by
+$O_q(\ell^{-3b})+o(\ell^{-1})$,
+$O_q(\ell^{1-3b})+o(\ell^{-1})$ and
+$O_q(\ell^{8-3q})=O_q(\ell^{-1})$.
+The full-profile restart cost is $O_q(N\ell)$ multiplied by
+$n^{-2}$ plus the smaller gate/escape probabilities. Its ratio to
+$a$ is $O_q(\ell^q/n^2)+o(\ell^{-1})$.
+Ceilings are negligible and consensus states have zero remaining time.
+This proves \eqref{seed:q3:finemean}, including failed paths.
+
+Put $h_n=\lceil a/\ell^{3/4}\rceil=o(v)$. Conditional Markov at any
+observed first-$A$ hit gives failure $O_q(\ell^{-1/4})$ for finishing
+within $h_n$. At $\theta=\tau_A\wedge H$, the event $\tau_A\le H$
+is observed, so integration over its actual states gives
+\begin{equation}\label{seed:q3:finish}
+ \PP(T>H+h_n)\le\PP(\tau_A>H)+O_q(\ell^{-1/4}).
+\end{equation}
+There is no union over stopping times and no conditioning on a future
+winning label. A leading $o(a)$ completion bound alone would not
+justify this finer-scale step.
+
+\subsection{The winner sandwich}
+Fix $\delta>0$. By \eqref{seed:q3:seedhit} at $H_{-\delta}-h_n$
+and \eqref{seed:q3:finish},
+\[
+ \liminf\PP(T\le H_{-\delta})
+     \ge\Phi((-\delta-\mu)/\sigma).
+\]
+If consensus occurs by that time, \eqref{seed:q3:earlybackground}
+says that its winner is the seed outside an event of probability
+tending to zero. Thus the same expression bounds
+$\liminf\PP(W=1)$ from below.
+
+For the other direction, \eqref{seed:q3:background} at
+$H_\delta-h_n$ and \eqref{seed:q3:finish} show
+$\PP(T>H_\delta)\to0$. A seed winner by this time must hit $n$.
+Equations \eqref{seed:seedobstruction} and
+\eqref{seed:q3:scalarwindow}, with the finite target $n$, give
+\[
+ \limsup\PP(W=1)\le\Phi((\delta-\mu)/\sigma).
+\]
+Let $\delta\downarrow0$. Since $-\mu/\sigma
+=y\sqrt{(2q-1)/\kappa}$, continuity of the normal CDF proves
+Theorem~\ref{seed:critical} for fixed $q\ge3$.

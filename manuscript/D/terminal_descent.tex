@@ -1,0 +1,173 @@
+\section{The actual final descent from an observed state}
+\label{div:terminal:section}
+The repeated-squaring mechanism is useful only after an appropriate
+observed state has been reached. We prove its complete finite-population
+form here, keeping departures from the leader as well as returns to it.
+
+\begin{aplemma}[Uniform final descent]
+\label{div:terminal:lemma}
+Fix $q\ge2$, $0<c\le d<1$, $C_L>0$ and $p\ge0$. At any observed
+history designate a label $I$ and restart time at zero. Suppose
+\[
+ cn\le m_0:=n-N_I(0)\le dn,
+ \qquad \max_{i\ne I}N_i(0)\le L:=\lceil C_L\ell^p\rceil.
+\]
+There is a fixed $B_*=B_*(q,c,d)$ such that, uniformly over these
+histories, consensus on $I$ occurs after a time $T_*$ satisfying
+\[
+ \PP\bigl(\lvert T_*-\log_2\ell\rvert\le B_*
+            \mid\Fil_0\bigr)\longrightarrow1.
+\]
+Failure to reach $I$ consensus is included in the exceptional event.
+The rate of convergence may also depend on $C_L,p$.
+\end{aplemma}
+\begin{proof}
+At an old state let $m=n-N_I$, $S_q=\sum_{i\ne I}N_i^q$,
+$r_q(m)=1-(1-m/n)^q$, and $g_q(m)=m r_q(m)$. The exact next
+minority mass is
+\begin{equation}
+ M'=\Bin(m,r_q(m))+\Bin(n-m,S_q/n^q),
+ \label{div:terminal:row}
+\end{equation}
+with independent binomials because the updater sets are disjoint.
+The first counts old minority agents that do not copy $I$. The second
+counts old $I$ agents that copy a unanimous rival panel. Thus recruitment
+is included, even at $q=2$. At every state, with no cap or event imposed,
+\begin{equation}
+ \frac{m^2}{n}\le\E[M'\mid\Fil]
+       \le(q+1)\frac{m^2}{n},\qquad
+ \E[(M')^2\mid\Fil]\le\E[M'\mid\Fil]^2+\E[M'\mid\Fil].
+ \label{div:terminal:moments}
+\end{equation}
+Indeed $m/n\le r_q(m)\le qm/n$ and
+$S_q\le m^q\le m^2n^{q-2}$. The variance of a Bernoulli sum is at
+most its mean. These inequalities also cover $I$ absent.
+
+\paragraph{One rival-cap payment.}
+Put
+\[
+ \Lambda=2(L+\lceil\ell^2\rceil),\quad H=\lceil2\ell\rceil,
+ \quad C_s=2(q+1),\quad \epsilon=\min(c/2,1/(4C_s)).
+\]
+Count unanimous proposals for each rival until the first rival reaches
+$\Lambda$ or $H$ rounds have elapsed. The old-state indicators are
+predictable and the complete entering row is counted. At each active
+updater its proposal probability is at most $(\Lambda/n)^q$.
+Multiplying conditional moment-generating-function bounds over rows
+dominates the total by the MGF of $\Bin(nH,(\Lambda/n)^q)$.
+A rival starting below $L$ needs at least $\Lambda/2$ proposals to
+reach $\Lambda$. The exponential Markov bound and a union over at
+most $n$ labels give
+\begin{equation}
+ e_{\rm cap}=n\bigl[2eH(\Lambda/n)^{q-1}\bigr]^{\Lambda/2}
+ \label{div:terminal:cap}
+\end{equation}
+as an upper bound on any cap exit. It is smaller than every inverse
+power of $n$ for the fixed parameters. No label absent at restart
+can return.
+
+\paragraph{A fixed preliminary time.}
+Define $r_d=1-(1-d)^q$, $\rho_0=(1+r_d)/2$,
+$\rho=(1+\rho_0)/2<1$, and
+$h_0=\lceil\log(\epsilon/d)/\log\rho\rceil+1$.
+For $\epsilon n<m\le dn$ before a cap exit, the sharper mean bound is
+\[
+ \E[M'\mid\Fil]
+ \le m\{r_d+(\Lambda/n)^{q-1}\}\le\rho_0m
+\]
+eventually. With $\eta=\rho-\rho_0$, the Bernoulli-sum Bernstein
+bound gives $\PP(M'>\rho m\mid\Fil)\le e^{-\kappa m}$, where
+$\kappa=\eta^2/[2(\rho_0+\eta/3)]>0$.
+Let $\nu$ be the first $m\le\epsilon n$ crossing, capped at $H$.
+On the successful contraction rows it occurs by $h_0$ and there
+is no preceding exit above $dn$. Since $g_q$ is increasing, the
+first binomial in \eqref{div:terminal:row} also gives, on the entire
+row entering the crossing,
+\[
+ \PP\{M'<g_q(\epsilon n)/2\mid\Fil,\ m>\epsilon n\}
+ \le e^{-g_q(\epsilon n)/8}.
+\]
+This is a bound for eligible old states, not conditioning on the
+future crossing. Thus outside probability
+$e_{\rm cap}+h_0e^{-\kappa\epsilon n}
++h_0e^{-g_q(\epsilon n)/8}=o(1)$, the observed state at $\nu$ obeys
+\begin{equation}
+ \nu\le h_0,\qquad c_\epsilon n\le m_\nu\le\epsilon n,
+ \qquad c_\epsilon=\epsilon[1-(1-\epsilon)^q]/2>0.
+ \label{div:terminal:small-entry}
+\end{equation}
+The assertion follows by stopping at the first failed row, cap exit
+or entrance, so all its row laws remain unconditional on future success.
+
+\paragraph{Squaring through the first small-mass crossing.}
+Let $U=\lceil n^{3/5}\rceil$. If $U<m\le\epsilon n$, the exact
+row and \eqref{div:terminal:moments} imply
+\begin{equation}
+ \PP\left\{M'<\frac{m^2}{2n}\ \text{or}\ M'>C_s\frac{m^2}{n}
+               \,\middle|\,\Fil\right\}
+ \le2e^{-m^2/(8n)}.
+ \label{div:terminal:squaring-error}
+\end{equation}
+For the lower bound use the first binomial with mean at least $m^2/n$.
+For the upper bound the full Bernoulli sum has an MGF bounded by that
+of a Poisson variable with mean $(q+1)m^2/n$; its tail at twice that
+mean has exponent $(2\log2-1)(q+1)m^2/n$. This is stronger than
+the displayed error and includes all recruitment.
+
+Let $\tau$ be the first $m\le U$ crossing after $\nu$, capped at $H$.
+The union of \eqref{div:terminal:squaring-error} over at most $H$
+eligible old rows fails with probability at most
+$2H e^{-U^2/(8n)}=o(1)$. On the remaining event,
+\begin{equation}
+ \frac{m_t^2}{2n}\le m_{t+1}\le C_s\frac{m_t^2}{n}
+ \label{div:terminal:squaring}
+\end{equation}
+through and including the $\tau$ row. Since $C_s\epsilon\le1/4$,
+these rows keep the mass decreasing and within the small-fraction band.
+For positive mass write $v_j=\log(n/m_{\nu+j})$ and
+$d_n=\log(n/U)$. Then
+\[
+ 2v_j-\log C_s\le v_{j+1}\le2v_j+\log2.
+\]
+With $A_*=\log(1/(C_s\epsilon))\ge\log4$ and
+$B^*=\log(2/c_\epsilon)$, induction from
+\eqref{div:terminal:small-entry} gives
+\[
+ 2^jA_*+\log C_s\le v_j\le2^jB^*-\log2
+\]
+up to the full crossing. Consequently
+\begin{equation}
+ \log_2(d_n/B^*)\le\tau-\nu
+       \le\lceil\log_2(d_n/A_*)\rceil.
+ \label{div:terminal:time-squeeze}
+\end{equation}
+For the upper bound, absence of a crossing by that integer would
+force $v_j\ge d_n$. This also proves the cap at $H$ is inactive
+eventually. For the lower bound use $v_{\tau-\nu}\ge d_n$ and
+the upper induction bound. Since $d_n=(2/5)\ell+o(1)$,
+$\tau-\log_2\ell$ lies in a fixed bounded interval. Moreover
+\begin{equation}
+ U^2/(2n)\le m_\tau\le U.
+ \label{div:terminal:positive-crossing}
+\end{equation}
+The lower endpoint tends to infinity. The selected label is present
+as well because the minority mass has remained below $dn<n$.
+
+\paragraph{At most two final rounds.}
+Put $K=q+1$. Integrate the full first-row second moment in
+\eqref{div:terminal:moments} and then the second-row mean. At every
+observed state with $m\le U$ this gives
+\begin{equation}
+ \E[m_{t+2}\mid\Fil_t]
+ \le K^3U^4/n^3+K^2U^2/n^2=:e_2(n)=o(1).
+ \label{div:terminal:two-rows}
+\end{equation}
+Markov's inequality makes the probability of positive minority after
+two rounds at most $e_2(n)$. Applied conditionally at the observed
+$\tau$ state, this shows that $I$ consensus occurs by $\tau+2$
+outside this uniform error. It cannot occur at $\tau$ by
+\eqref{div:terminal:positive-crossing}. Thus $\tau+1\le T_*\le\tau+2$
+on the paid event. Combining the cap, preliminary, squaring and
+two-row errors proves the lemma uniformly. No unbounded-time moment
+is transferred through an exceptional event.
+\end{proof}

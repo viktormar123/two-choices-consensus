@@ -1,0 +1,46 @@
+distinct                             2^16  sim 2.119  pred(b-d) 2.105  pred(birth) 2.016
+equal m=2 (0.18 l)                   2^16  sim 1.695  pred(b-d) 1.649  pred(birth) 1.532
+equal m=3 (0.27 l)                   2^16  sim 1.415  pred(b-d) 1.390  pred(birth) 1.260
+equal m=4 (0.36 l)                   2^16  sim 1.243  pred(b-d) 1.217  pred(birth) 1.080
+equal m=6 (0.54 l)                   2^16  sim 1.014  pred(b-d) 0.993  pred(birth) 0.850
+equal m=8 (0.72 l)                   2^16  sim 0.877  pred(b-d) 0.850  pred(birth) 0.706
+equal m=11 (0.99 l)                  2^16  sim 0.729  pred(b-d) 0.710  pred(birth) 0.568
+equal m=17 (1.53 l)                  2^16  sim 0.567  pred(b-d) 0.548  pred(birth) 0.413
+1 seed m=2 (0.50 kappa l)            2^16  sim 2.126  pred(b-d) 2.104  pred(birth) 2.016
+1 seed m=4 (0.80 kappa l)            2^16  sim 2.106  pred(b-d) 2.088  pred(birth) 1.997
+1 seed m=4 (0.95 kappa l)            2^16  sim 2.106  pred(b-d) 2.088  pred(birth) 1.997
+half mass in seeds m=4 (.9 kappa l)  2^16  sim 1.230  pred(b-d) 1.210  pred(birth) 1.122
+half pairs, half singletons          2^16  sim 1.734  pred(b-d) 1.697  pred(birth) 1.603
+10% mass in groups m=11 (l)          2^16  sim 0.669  pred(b-d) 0.651  pred(birth) 0.626
+distinct                             2^18  sim 2.152  pred(b-d) 2.131  pred(birth) 2.051
+equal m=2 (0.16 l)                   2^18  sim 1.725  pred(b-d) 1.689  pred(birth) 1.582
+equal m=3 (0.24 l)                   2^18  sim 1.445  pred(b-d) 1.434  pred(birth) 1.313
+equal m=4 (0.32 l)                   2^18  sim 1.250  pred(b-d) 1.260  pred(birth) 1.132
+equal m=6 (0.48 l)                   2^18  sim 1.058  pred(b-d) 1.034  pred(birth) 0.898
+equal m=8 (0.64 l)                   2^18  sim 0.902  pred(b-d) 0.889  pred(birth) 0.751
+equal m=12 (0.96 l)                  2^18  sim 0.726  pred(b-d) 0.708  pred(birth) 0.572
+equal m=19 (1.52 l)                  2^18  sim 0.546  pred(b-d) 0.538  pred(birth) 0.409
+1 seed m=3 (0.50 kappa l)            2^18  sim 2.132  pred(b-d) 2.130  pred(birth) 2.050
+1 seed m=4 (0.80 kappa l)            2^18  sim 2.121  pred(b-d) 2.124  pred(birth) 2.043
+1 seed m=5 (0.95 kappa l)            2^18  sim 2.147  pred(b-d) 2.100  pred(birth) 2.016
+half mass in seeds m=5 (.9 kappa l)  2^18  sim 1.129  pred(b-d) 1.113  pred(birth) 1.032
+half pairs, half singletons          2^18  sim 1.774  pred(b-d) 1.734  pred(birth) 1.648
+10% mass in groups m=12 (l)          2^18  sim 0.662  pred(b-d) 0.645  pred(birth) 0.622
+distinct                             2^20  sim 2.127  pred(b-d) 2.153  pred(birth) 2.080
+equal m=2 (0.14 l)                   2^20  sim 1.729  pred(b-d) 1.725  pred(birth) 1.625
+equal m=3 (0.22 l)                   2^20  sim 1.466  pred(b-d) 1.473  pred(birth) 1.359
+equal m=4 (0.29 l)                   2^20  sim 1.339  pred(b-d) 1.300  pred(birth) 1.179
+equal m=6 (0.43 l)                   2^20  sim 1.083  pred(b-d) 1.072  pred(birth) 0.942
+equal m=7 (0.50 l)                   2^20  sim 1.009  pred(b-d) 0.991  pred(birth) 0.860
+equal m=8 (0.58 l)                   2^20  sim 0.934  pred(b-d) 0.924  pred(birth) 0.792
+equal m=14 (1.01 l)                  2^20  sim 0.686  pred(b-d) 0.677  pred(birth) 0.545
+equal m=21 (1.51 l)                  2^20  sim 0.540  pred(b-d) 0.531  pred(birth) 0.406
+1 seed m=3 (0.50 kappa l)            2^20  sim 2.154  pred(b-d) 2.153  pred(birth) 2.080
+1 seed m=4 (0.80 kappa l)            2^20  sim 2.172  pred(b-d) 2.151  pred(birth) 2.077
+1 seed m=5 (0.95 kappa l)            2^20  sim 2.131  pred(b-d) 2.139  pred(birth) 2.064
+half mass in seeds m=5 (.9 kappa l)  2^20  sim 1.183  pred(b-d) 1.153  pred(birth) 1.077
+half pairs, half singletons          2^20  sim 1.816  pred(b-d) 1.767  pred(birth) 1.687
+10% mass in groups m=14 (l)          2^20  sim 0.617  pred(b-d) 0.607  pred(birth) 0.587
+staircase 1,2,4,..,~l equal mass     2^16  sim 0.854  pred(b-d) 0.821  pred(birth) 0.752
+staircase 1,2,4,..,~l equal mass     2^18  sim 0.883  pred(b-d) 0.860  pred(birth) 0.795
+staircase 1,2,4,..,~l equal mass     2^20  sim 0.925  pred(b-d) 0.897  pred(birth) 0.834

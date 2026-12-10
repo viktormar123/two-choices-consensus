@@ -1,0 +1,80 @@
+\section{Assembling the observed isolated entry}
+\label{div:entry:section}
+\begin{approposition}[Observed isolated entry for bounded profiles]
+\label{div:entry}
+Fix $q\ge2$ and a fixed initial cap $M$. There is an observed first
+support time $t_0$ and a label $I$ chosen from that state by a fixed
+maximizing tie rule with the following properties, with probability
+tending to one uniformly over the initial profiles. Write $J_0=N_I(t_0)$.
+For $q=2$, take
+\[
+ L=\lceil\ell^{10}\rceil,\quad B=\lceil\ell^6\rceil,
+ \quad d=M+1,\quad Q=\lceil C_{\rm P}n\ell/L\rceil.
+\]
+For fixed $q\ge3$, take
+\[
+ L=\lceil\ell^{16}\rceil,\quad B=\lceil\ell^4\rceil,
+ \quad d=M^{q-1}+1,\quad
+ Q=\lceil C_g n^{q-1}/L^{q-1}+C_f\ell\rceil.
+\]
+Here $C_{\rm P},C_g,C_f$ are finite completion constants, not the
+sharp coefficient $C_q$. Then
+\begin{gather}
+ t_0=\inf\{t:\max_iN_i(t)\ge L\}\le\lceil C_*a\rceil,
+ \quad \max_{t\le t_0}D_t\le d,\quad D_t=n^{-1}\sum_iN_i(t)^q,
+ \label{div:entry:bulk}\\
+ L\le J_0\le(dn)^{1/q},\qquad
+ \max_{i\ne I}N_i(t_0)<B,
+ \label{div:entry:isolation}\\
+ T\le t_0+Q,\qquad I\text{ wins},\qquad
+ \max_{i\ne I,\ t_0\le t\le t_0+Q}N_i(t)<2B.
+ \label{div:entry:finish}
+\end{gather}
+The first-support and norm assertions include the full entering row.
+The future assertions in \eqref{div:entry:finish} are high-probability
+events, not conditions imposed on subsequent transition laws.
+\end{approposition}
+
+\begin{proof}
+We assemble only conclusions observed at the first support hit before
+using any statement about its future. For two choices,
+Theorem~\ref{div:entry2:theorem} gives
+\eqref{div:entry:bulk}--\eqref{div:entry:isolation}, uniformly over
+the fixed-$M$ initial profiles. For fixed $q\ge3$, the same conclusions
+follow from Theorem~\ref{div:entryq:theorem}. In both cases $I$ is the
+unique label at least $L$ at $t_0$ on the stated event, so the fixed
+maximizing rule selects it without looking ahead. The norm bound
+includes the whole entering row and gives $J_0^q\le dn$ there.
+
+To make the subsequent conditional application explicit, set
+$\rho=\min(t_0,\lceil C_*a\rceil)$ and restrict to the
+$\Fil_\rho$-measurable event
+\[
+ \rho=t_0,\qquad N_I(\rho)\ge L,\qquad
+ \max_{i\ne I}N_i(\rho)<B,\qquad D_\rho\le d.
+\]
+This event has probability tending to one by the two entry theorems.
+Its definition includes no eventual winner or future cap condition.
+Apply Lemma~\ref{div:isolated:completion} with $R=3$ at each such
+observed state. Its error is uniform and can therefore be integrated
+over these histories, with the complement of the observed event paid
+once.
+
+For $q=2$ take $(p,\gamma)=(10,6)$ in that lemma. Its deadline is
+\[
+ H_n=\lceil G_2n/L+G_{2,3}\ell\rceil.
+\]
+For any fixed sufficiently large $C_{\rm P}$, eventually
+$H_n\le Q=\lceil C_{\rm P}n\ell/L\rceil$. For fixed $q\ge3$,
+take $(p,\gamma)=(16,4)$ and choose $C_g\ge G_q$ and
+$C_f\ge G_{q,3}$, so again $H_n\le Q$.
+The same lemma gives both designated-label consensus and the rival
+cap through $H_n$, with total conditional failure at most
+$n^{-3}+\varepsilon_{\rm cap}(n)=o(1)$. Once the designated label
+has reached consensus, it remains there and every rival is zero.
+Thus the cap continues to hold through the possibly longer horizon
+$Q$. This proves \eqref{div:entry:finish}, including winner identity.
+The proposition uses no marked winner-class probabilities, centered
+moments, or claim that a leading time limit by itself identifies a
+winner.
+\end{proof}

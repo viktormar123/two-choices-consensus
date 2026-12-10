@@ -1,0 +1,22 @@
+\begin{tikzpicture}
+\begin{axis}[
+  width=\dimexpr\linewidth-12pt\relax, height=3.6cm, clip=false,
+  xmode=log, log basis x=2, xmin=11, xmax=215, ymin=1.8, ymax=2.6,
+  xtick={12,26,40,80,200},
+  xticklabels={$2^{12}$,$2^{26}$,$2^{40}$,$2^{80}$,$2^{200}$},
+  xlabel={population size $n$}, ylabel={median of $T\log n/n$},
+  axis lines=left, axis line style={inkmuted}, tick style={inkmuted},
+  ytick={1.8,2,2.2,2.4674}, yticklabels={$1.8$,$2$,$2.2$,$\pi^2/4$},
+  tick label style={font=\small}, label style={font=\small},
+  legend style={draw=none, fill=none, font=\scriptsize, at={(0.98,0.02)}, anchor=south east},
+  legend cell align=left,
+]
+\addplot[inkmuted, densely dashed, forget plot] coordinates {(11,2.4674) (215,2.4674)};
+\addplot[seriesorange, line width=1.3pt] table[x=log2n, y=bd, skip coords between index={0}{1}] {figures/prediction.dat};
+\addlegendentry{prediction}
+\addplot[seriesblue, only marks, mark=*, mark size=1.5pt,
+  error bars/.cd, y dir=both, y explicit, error bar style={seriesblue, line width=0.6pt}]
+  table[x=log2n, y=median, y error plus=errhi, y error minus=errlo, skip coords between index={0}{1}] {figures/simulation.dat};
+\addlegendentry{simulation}
+\end{axis}
+\end{tikzpicture}

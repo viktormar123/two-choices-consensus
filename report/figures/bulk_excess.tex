@@ -1,0 +1,30 @@
+\begin{figure}[!htb]
+\centering
+\begin{tikzpicture}
+\begin{axis}[
+  width=0.62\textwidth, height=4.2cm, xmin=0, xmax=2.6, ymin=0, ymax=5.4, clip=false,
+  axis lines=left, axis line style={inkmuted}, tick style={inkmuted},
+  xlabel={time $t\log n/n$}, ylabel={holders$/\log n$},
+  xtick={0,1,2,2.6}, xticklabels={$0$,$1$,$2$,$U$},
+  ytick={1,4.5}, yticklabels={$j_0/\log n$,$J/\log n$},
+  tick label style={font=\small}, label style={font=\small},
+]
+\addplot[name path=center, draw=none] table[x=u, y=x] {figures/split.dat};
+\addplot[name path=top, draw=none] table[x=u, y=top] {figures/split.dat};
+\addplot[name path=floor, draw=none] coordinates {(0,0) (1.87,0)};
+\addplot[seriesorange!25] fill between[of=center and floor];
+\addplot[seriesblue!35] fill between[of=top and center];
+\addplot[inkmuted, densely dashed, line width=0.8pt] table[x=u, y=x] {figures/split.dat};
+\addplot[seriesblue, line width=1.5pt] table[x=u, y=top] {figures/split.dat};
+\addplot[inkmuted, densely dashed, line width=0.6pt] coordinates {(0,4.5) (2.6,4.5)};
+\draw[decorate, decoration={brace, amplitude=5pt}, inkmuted] (axis cs:1.91,4.5) -- (axis cs:1.91,1.27)
+  node[midway, right=6pt, font=\small, black] {excess $\mathcal E$};
+\draw[decorate, decoration={brace, amplitude=5pt}, inkmuted] (axis cs:1.91,1.15) -- (axis cs:1.91,0.02)
+  node[midway, right=6pt, font=\small, black] {bulk $\mathcal B$};
+\node[font=\small, inkmuted, anchor=south] (clab) at (axis cs:0.8,2.1) {trajectory $\overline N_{i_0}$};
+\draw[->, inkmuted, line width=0.5pt] (clab.south) -- (axis cs:0.8,1.24);
+\end{axis}
+\end{tikzpicture}
+\caption{Schematic of the bulk and the excess of one group that grows from $j_0$ holders to the target $J$ within the horizon $U\cdot n/\log n$ (notation of Lemma~\ref{lem:tilt}). Its excess (blue) is a pure birth process, and in this illustration its bulk (orange) stays close to the trajectory (dashed). The rates are split as in \eqref{eq:split}.}
+\label{fig:split}
+\end{figure}

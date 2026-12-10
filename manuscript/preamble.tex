@@ -1,0 +1,54 @@
+\documentclass[11pt]{article}
+\usepackage[letterpaper,margin=1in]{geometry}
+\usepackage{microtype,amsmath,amssymb,amsthm,mathtools,booktabs,xcolor,graphicx,pgfplots,tikz,hyperref}
+\usetikzlibrary{arrows.meta,positioning}
+\pgfplotsset{compat=1.18}
+\definecolor{blue}{HTML}{236E9F}
+\definecolor{red}{HTML}{C3392C}
+\hypersetup{colorlinks=true,linkcolor=blue,urlcolor=blue,citecolor=blue}
+\setlength{\emergencystretch}{2em}
+\newtheorem{theorem}{Theorem}
+\newtheorem{lemma}{Lemma}
+\newtheorem{proposition}{Proposition}
+\newtheorem{corollary}{Corollary}
+\theoremstyle{remark}
+\newtheorem{remark}{Remark}
+\newcommand{\E}{\mathbb E}
+\newcommand{\PP}{\mathbb P}
+\title{Unanimous consensus\\Sharp time, winning seeds, and late collapse}
+\author{}
+\date{21 October 2026}
+
+\newcommand{\EE}{\mathbb E}
+\newcommand{\Var}{\operatorname{Var}}
+\newcommand{\Cov}{\operatorname{Cov}}
+\newcommand{\TV}{\operatorname{TV}}
+\newcommand{\Bin}{\operatorname{Bin}}
+\newcommand{\Pois}{\operatorname{Pois}}
+\newcommand{\Geom}{\operatorname{Geom}}
+\newcommand{\Exp}{\operatorname{Exp}}
+\newcommand{\Fil}{\mathcal F}
+\newcommand{\ind}{\mathbf1}
+\newcommand{\pto}{\xrightarrow{\PP}}
+\newcommand{\kk}{\kappa}
+\newcommand{\kap}{\kappa}
+\newcommand{\elln}{\ell}
+\theoremstyle{plain}
+\newtheorem{aptheorem}{Theorem}[section]
+\newtheorem{aplemma}[aptheorem]{Lemma}
+\newtheorem{approposition}[aptheorem]{Proposition}
+\newtheorem{apcorollary}[aptheorem]{Corollary}
+\theoremstyle{definition}
+\newtheorem{apdefinition}[aptheorem]{Definition}
+\theoremstyle{remark}
+\newtheorem{apremark}[aptheorem]{Remark}
+\newcounter{proofpart}
+\renewcommand{\theproofpart}{\Alph{proofpart}}
+\newcommand{\startproofpart}[2]{%
+ \clearpage
+ \refstepcounter{proofpart}\label{#2}%
+ \section*{Appendix \theproofpart. #1}%
+ \setcounter{section}{0}%
+ \renewcommand{\thesection}{\Alph{proofpart}.\arabic{section}}%
+ \renewcommand{\theHsection}{\Alph{proofpart}.\arabic{section}}%
+}

@@ -1,0 +1,182 @@
+\section{Diversity survives until the final part of the run}
+\label{divp:section}
+Here $K(t)=\#\{i:N_i(t)>0\}$ counts labels, not holders, and $K_0=K(0)$.
+An absent label cannot reappear: neither retention nor a unanimous panel
+can produce a label absent from the old population. Thus $K(t)$ is
+nonincreasing. Write $b=q-1$, $\ell=\log n$, $a_n=n^b/\ell^b$, and
+$D_t=n^{-1}\sum_iN_i(t)^q$.
+
+\begin{lemma}[A stopped representative bound]
+\label{divp:representatives}
+Fix a finite integer $q\ge1$, an integer $1\le A\le n$, a deterministic
+integer $H\ge1$, and $d\ge0$. Set
+$\tau_A=\inf\{t:\max_iN_i(t)\ge A\}$. Then
+\begin{equation}
+\label{divp:finite}
+ \E\frac{K_0-K(\tau_A)}{K_0}
+ \le \frac{Hd}{n^b}+\PP(\tau_A>H)
+       +\PP\!\left(\max_{0\le t\le H}D_{t\wedge\tau_A}>d\right).
+\end{equation}
+\end{lemma}
+\begin{proof}
+Choose one physical initial holder $v_i$ of each label, before sampling
+any panels. Whatever its current label $h$, its next-row change
+probability is
+$\sum_{j\ne h}(N_j(t)/n)^q\le D_t/n^b$.
+Put $\zeta=\inf\{t:D_t>d\}$ and count the changes
+\[
+ Z=\sum_{i=1}^{K_0}\sum_{t=0}^{H-1}
+ \mathbf1_{\{t<\tau_A\wedge\zeta\}}
+ \mathbf1_{\{v_i\text{ changes in row }t+1\}}.
+\]
+The first indicator is measurable before the row, so
+$\E Z\le K_0Hd/n^b$. In particular the full row entering either stop
+is counted. If a label disappears, its representative must have changed
+at least once. On the event that $\tau_A\le H$ and the stopped norm
+never exceeds $d$, therefore, $K_0-K(\tau_A)\le Z$.
+On its complement the missing-label fraction is at most one, proving
+\eqref{divp:finite}. No independence among representatives is required.
+Finally $\tau_A$ is finite almost surely: in each row all agents can
+sample one prescribed present agent in all slots, with probability
+$n^{-nq}$, forcing consensus.
+\end{proof}
+
+\ifcourse
+The representative is an agent, not a label trajectory chosen after the
+winner is known. It may change several times, and its initial label may
+survive in other agents. Those possibilities only make $Z$ an overcount.
+The useful implication goes in one direction: extinction forces at least
+one change of the initial representative. The proof also covers a norm
+exit simultaneous with the support crossing; the row is counted, and its
+norm failure is conservatively paid in the last probability.
+\fi
+
+\paragraph{The two population inputs.}
+Fix $q\ge2$ and a prescribed initial-size bound $M_n=o(\ell)$.
+The bulk and growth-time bounds in Lemma~\ref{div:rep:inputs} provide
+a target $A_n$, the coefficient $C_q$, and, for fixed $B>C_q$ and $H=\lceil Ba_n\rceil$,
+a deterministic $d_n$ such that
+\begin{align}
+ &d_n/\ell^b\longrightarrow0,\qquad
+ \PP\!\left(\max_{t\le H}D_{t\wedge\tau_{A_n}}>d_n\right)
+       \longrightarrow0,                                      \label{divp:bulk}\\
+ &\tau_{A_n}/a_n\longrightarrow C_q,\qquad
+ T/a_n\longrightarrow C_q\quad\text{in probability}.            \label{divp:clocks}
+\end{align}
+These estimates follow from the main-time arguments cited in
+Lemma~\ref{div:rep:inputs}, not from the representative lemma.
+Equation~\eqref{divp:finite} now gives
+$\E[1-K(\tau_{A_n})/K_0]\to0$.
+Also $\tau_{A_n}/T\to1$. For fixed $\delta\in(0,1)$,
+$\lfloor(1-\delta)T\rfloor\le\tau_{A_n}$ with probability tending to
+one; monotonicity gives
+\begin{equation}
+\label{divp:relative}
+ \frac{K(\lfloor(1-\delta)T\rfloor)}{K_0}
+       \longrightarrow1\quad\text{in probability}.
+\end{equation}
+This random-time squeeze never conditions a transition on future $T$.
+It says almost all labels survive, not that no label has disappeared.
+
+\ifcourse
+For $q=2$, the separate estimates use
+$A_n=\lceil\ell^{10}\rceil$, $d_n=\sqrt{M_n\ell}$, and $C_2=\pi^2/4$;
+the norm-exit probability is at most $3\sqrt{M_n/\ell}$ eventually.
+For fixed $q\ge3$, they use $A_n=\lceil\ell^4\rceil$ and
+$d_n=\sqrt{\ell^b(M_n^b+1)}$. In either case
+$Hd_n/n^b\le B d_n/\ell^b+d_n/n^b\to0$.
+The two clock limits also pay $\PP(\tau_{A_n}>H)$.
+These bounds are uniform under each prescribed envelope $M_n=o(\ell)$;
+there is no common rate over every unspecified little-o sequence.
+
+For $\sigma_\alpha=\inf\{t:K(t)\le\alpha K_0\}$ with fixed
+$\alpha\in(0,1)$, the same argument gives
+$\tau_{A_n}\le\sigma_\alpha\le T$ with probability tending to one.
+Hence $\sigma_\alpha/T\to1$. This identifies its leading scale but does
+not by itself determine how many rounds remain after that crossing.
+\fi
+
+\paragraph{The terminal window for bounded initial groups.}
+For fixed $q\ge2$, fixed initial cap $M$, and fixed
+$\alpha\in(0,1)$, set $\sigma_\alpha=\inf\{t:K(t)\le\alpha K_0\}$.
+Proposition~\ref{div:entry}, Corollary~\ref{div:hist:absolute} and
+Section~\ref{div:crossing:section} supply an observed label $I$ such
+that, at $\sigma_\alpha$, with probability $1-o(1)$,
+\begin{equation}
+\label{divp:entry}
+ cn\le m:=n-N_I\le dn,\qquad
+ \max_{i\ne I}N_i\le(\log n)^{O(1)},\qquad 0<c\le d<1.
+\end{equation}
+The event used for restart is measurable at the crossing. This extra
+input and Lemma~\ref{div:terminal:lemma}, rather than a mean
+consensus-time estimate, yield
+\begin{equation}
+\label{divp:window}
+ \PP\bigl(|T-\sigma_\alpha-\log_2\log n|\le C\bigr)\longrightarrow1
+ \quad\text{for some fixed }C=C(q,M,\alpha).
+\end{equation}
+To see the mechanism, put $S_q=\sum_{i\ne I}N_i^q$. The exact next
+minority row is the sum of independent binomials
+\begin{equation}
+\label{divp:row}
+ m'=\operatorname{Bin}\bigl(m,1-(1-m/n)^q\bigr)
+       +\operatorname{Bin}\bigl(n-m,S_q/n^q\bigr).
+\end{equation}
+Thus $m^2/n\le\E[m'\mid\mathcal F]\le(q+1)m^2/n$, including
+recruitment into rivals. The cap in~\eqref{divp:entry} first gives a
+fixed number of contraction rounds to a small fixed minority fraction.
+Until the full first crossing of $U=\lceil n^{3/5}\rceil$, Chernoff
+bounds then give
+$m^2/(2n)\le m'\le2(q+1)m^2/n$ outside an $o(1)$ event.
+Consequently $\log(n/m)$ doubles with a bounded additive error, taking
+$\log_2\log n+O(1)$ rounds. The crossing leaves at least $U^2/(2n)>0$
+rivals, while the global row bounds give, from any observed $m\le U$,
+\[
+ \E[m_{t+2}\mid\mathcal F_t]
+ \le (q+1)^3U^4/n^3+(q+1)^2U^2/n^2=o(1).
+\]
+So extinction costs at most two additional rounds with probability
+$1-o(1)$. No limiting rounding-offset law or remaining-time moments are
+asserted.
+
+\ifcourse
+Sections~\ref{div:hist:section}--\ref{div:crossing:section} give the
+full details. First, the
+histogram input is
+$K(t)-1=\sum_i[1-(1-x_t)^{c_i}]+o_{\PP}(n)$ uniformly through the
+observed takeover, where $x_t=m_t/n$; it also supplies an earlier
+observed leader selection, only $o_{\PP}(n)$ preceding changes, a
+polynomial deadline, and a polylogarithmic rival cap.
+Since $K_0\ge n/M$, the diversity crossing is after that selection with
+probability tending to one. At its preceding row,
+$m\ge K-1>\alpha K_0-1$. The first binomial
+in~\eqref{divp:row} therefore prevents a macroscopic downward overshoot
+with exponentially small error. On the other side,
+$\sum_i[1-(1-x)^{c_i}]\ge K_0x$ gives
+$x_{\sigma_\alpha}\le\alpha+o_{\PP}(1)$.
+Together these establish~\eqref{divp:entry}. Future cap and winner events
+are used only to establish the probability of this observed gate, never
+to condition the subsequent row law.
+
+Second, starting with rival cap $L$, put
+$\Lambda=2(L+\lceil\ell^2\rceil)$ and use a horizon
+$H_*=\lceil2\ell\rceil$. Stopped incoming-proposal MGFs and a union bound
+pay any cap failure by
+$n[2eH_*(\Lambda/n)^{q-1}]^{\Lambda/2}=o(1)$, including its entering
+row. While $\epsilon n<m\le dn$, the mean in~\eqref{divp:row} is at most
+$m[1-(1-d)^q+(\Lambda/n)^{q-1}]$, a fixed contraction of $m$. The preliminary crossing also has a
+macroscopic lower bound by the first binomial's Chernoff lower tail.
+At a sufficiently small fixed $\epsilon$, put $v=\log(n/m)$.
+The squaring bounds become
+$2v-\log(2(q+1))\le v'\le2v+\log2$.
+Starting with $v$ in a fixed interval strictly above
+$\log(2(q+1))$, iteration bounds $v$ between positive constant multiples
+of $2^t$ until the crossing. Its threshold is
+$\log(n/U)=(2/5)\ell+o(1)$, proving the fixed-$C$ form of
+\eqref{divp:window}. The Chernoff failure over $H_*$ rows is at most
+$2H_*\exp[-U^2/(8n)]$. The two-row estimate integrates the complete
+first-row tail through
+$\E[(m')^2\mid\mathcal F]\le(\E[m'\mid\mathcal F])^2+\E[m'\mid\mathcal F]$;
+it does not discard rare large outcomes. Thus the argument also covers
+$q=2$, where recruitment must not be silently removed.
+\fi

@@ -1,0 +1,297 @@
+\section{The step back to the real population}
+\label{ub:section}
+This section explains the upper-bound argument and identifies its proof
+inputs. Put $b=q-1$, $N=n^b$, $\ell=\log n$ and $a_n=N/\ell^b$.
+For a current group of size $j$, let $D=n^{-1}\sum_iN_i^q$.
+Conditional on the entire current population, its next size has the exact law
+\begin{equation}\label{ub:row}
+ N_i'=\operatorname{Bin}(n-j,j^q/n^q)
+       +\operatorname{Bin}(j,1-D/N+j^q/n^q).
+\end{equation}
+The binomials use disjoint sets of updating agents and are independent.
+The first counts incoming holders. The second counts old holders who stay,
+including those who sample their own label unanimously. Consequently
+\begin{equation}\label{ub:drift}
+ \E[N_i'-j\mid\mathcal F_t]=(j^q-jD)/N.
+\end{equation}
+The loss term $jD/N$ depends on all the other groups. This is the exact
+reason that the birth-only process cannot prove the upper bound.
+
+\subsection{A slower comparison that pays for departures}
+Choose a target $2\le J\le n$ above the initial maximum, a deterministic
+horizon $H$, and a deterministic concentration envelope $d_0,\ldots,d_H$.
+While $D_t\le d_t$, replacing $D_t$
+in \eqref{ub:row} by $d_t$ gives the slower marginal kernel
+\[
+ K_t(j)=\min\!\left\{J,
+ \operatorname{Bin}(n-j,j^q/n^q)
+ +\operatorname{Bin}(j,1-d_t/N+j^q/n^q)\right\}.
+\]
+Make $0,J$ absorbing. For $t<H$, require $0\le d_t\le N$ and
+$(J-1)^q\le nd_t$, as in \eqref{sw:parameters}; these conditions make
+the probabilities legal and the kernel increasing. It retains departures. We need a lower
+bound on its chance of rapid growth, rather than an approximation to a
+real label's trajectory.
+
+When concentration is small enough, one scalar estimate is a direct
+path count. Retain only exact-kernel paths with no departures and at
+most one birth per round, counted with their original probabilities.
+Lemma~\ref{uc:lem:scalar} combines geometric waiting times with the
+probability cost of avoiding all other transitions.
+The smaller-maximum branch of Lemma~\ref{uc:lem:low} uses this for
+two samples. For \(q\ge3\), Lemma~\ref{sc:leading-loss} supplies
+the leading logarithmic bound used in Proposition~\ref{vh:upper}.
+
+In the compact-profile case with positive holder mass at logarithmic
+sizes, write $j=\ell z$ and
+$d_t=\ell^b d(t/a_n)$. The rescaled drift is $z^q-dz$.
+The common controlled-path theorem supplies a path in a fixed positive
+compact interval, with bounded tilting parameter, strict target crossing
+and probability cost $I<1$ (Theorem~\ref{sc:control}). Exponentially tilting
+the exact binomial increments makes that path typical. The shared
+likelihood estimate, Lemma~\ref{dt:lemma}, gives a scalar success
+probability at least $n^{-\rho}$ for any fixed $I<\rho<1$, for every
+fixed $q\ge2$. Its accumulated finite-row error is
+$O(\ell^2/n+\ell^{q+1}/N)=o(1)$.
+The concentration envelope is a separate population input, supplied by
+Lemma~\ref{uc:lem:energy} for $q=2$ or Theorem~\ref{mc:theorem}
+for $q\ge3$.
+
+There are $k_n\ge c n/\ell$ eligible groups for a fixed $c>0$.
+Their trajectories are dependent. Lemma~\ref{sw:witness} constructs
+slower trials from counts no larger than their actual initial sizes using categorical row counts \cite{dr} and private
+randomized quantile maps. Each trial has exactly the prescribed scalar
+marginal law. If $p_i\ge n^{-\rho}$ is its chance of hitting $J$ by
+horizon $H$, then $\mu=\sum_i p_i\ge k_n n^{-\rho}\to\infty$.
+The following finite argument combines those chances without assuming
+independent trajectories.
+
+\begin{lemma}[Backward failure probabilities]\label{ub:backward}
+Consider $k$ comparison chains $X_i(t)$ on $\{0,\ldots,J\}$, with
+$J$ absorbing and deterministic horizon $H$. Conditional on their
+joint past $\mathcal F_t$, the marginal transition of $X_i$ is the
+prescribed increasing kernel $K_{i,t}$. Assume that for every choice of
+nonnegative nonincreasing functions $f_i$,
+\[
+ \E\!\left[\prod_i f_i(X_i(t+1))\mid\mathcal F_t\right]
+ \le\prod_i\E[f_i(X_i(t+1))\mid\mathcal F_t].
+\]
+If $p_i$ is the marginal probability of reaching $J$ by $H$ from its
+prescribed initial state, then
+\[
+ \PP(\text{no chain reaches }J\text{ by }H)
+ \le\prod_i(1-p_i)\le\exp\left(-\sum_i p_i\right).
+\]
+\end{lemma}
+\begin{proof}
+Let $h_{i,t}(x)$ be the marginal probability, starting from $x$ at
+$t$, of avoiding $J$ through $H$. Then
+$h_{i,H}(x)=\mathbf1_{\{x<J\}}$ and
+$h_{i,t}=K_{i,t}h_{i,t+1}$. The increasing kernels make these functions
+nonnegative and nonincreasing. The assumed product inequality gives
+\[
+ \E\!\left[\prod_i h_{i,t+1}(X_i(t+1))\mid\mathcal F_t\right]
+ \le\prod_i h_{i,t}(X_i(t)).
+\]
+Iterating to $H$ gives the first bound because $J$ is absorbing.
+The second follows from $1-u\le e^{-u}$.
+\end{proof}
+
+To return to the population, define the observed times
+\[
+ \tau_J=\inf\{t:\max_iN_i(t)\ge J\},\qquad
+ \zeta=\inf\{0\le t\le H:D_t>d_t\}.
+\]
+An empty infimum is infinity, and $d_H$ defines only the terminal exit.
+The shared construction couples the trials below their actual labels
+through the full row entering $\tau_J\wedge\zeta$, then continues them
+with the prescribed kernels at their original time indices.
+Consequently \eqref{sw:payment} gives
+\begin{equation}\label{ub:payment}
+ \PP(\tau_J>H)
+ \le e^{-\mu}+\PP(\zeta\le H,\ \zeta<\tau_J).
+\end{equation}
+The second term is paid once, after combining the trials. A simultaneous
+target and concentration exit is target success. On $\{\tau_J\le H\}$,
+apply the completion bound to the actual state at the observed hit.
+If its remaining-time allowance is $r$ with uniform failure probability
+$\epsilon$, then the same right-hand side plus $\epsilon$ bounds
+$\PP(T>H+r)$. The quadratic specialization is
+Lemma~\ref{uc:lem:witness}; the higher-sample specialization, including
+completion, is Lemma~\ref{tr:transfer}.
+
+\ifcourse
+The pairwise version also gives a familiar second-moment argument.
+For the auxiliary success count $Z$, \eqref{sw:secondmoment} gives
+$\E Z=\mu$ and $\E Z^2\le\mu+\mu^2$.
+Cauchy--Schwarz applied to $Z\mathbf1_{\{Z>0\}}$ yields
+$\PP(Z=0)\le1/(1+\mu)$. The product argument above is stronger.
+
+An individual success probability can be $n^{-0.8}$. An approximation
+error of $o(1)$ might be larger, so subtracting it could erase that bound.
+The exact tilt controls the rare probability on its own scale.
+Equation~\eqref{ub:payment} then pays the population error only once.
+After a concentration exit the continued trials are still useful for
+this calculation, but their later successes no longer imply actual
+hits. Completion is restarted only on an observed actual hit, never
+by conditioning on which label will eventually win.
+\fi
+
+\subsection{Why this covers every starting configuration}
+\label{ub:assembly}
+The appendices establish three population estimates, each for every fixed
+integer $q\ge2$, every deterministic sequence of profiles as $n\to\infty$,
+and every fixed $\varepsilon>0$. These actual-population steps do not
+follow from the scalar calculation in Section~\ref{lb:section}.
+\begin{enumerate}
+\item If the largest group $M$ satisfies $M/\ell\to\infty$, then
+      $T/a_n\to0$ in probability. No initial gap is assumed.
+      See Lemma~\ref{uc:lem:finish} and Theorem~\ref{lt:large}.
+\item If $M/\ell\to B<\infty$ and the holder-weighted profile
+      $\nu_n=\sum_i(c_i/n)\delta_{c_i/\ell}$ tends to $\delta_0$,
+      then $\PP(T>(C_q+\varepsilon)a_n)\to0$.
+      See Lemma~\ref{uc:lem:low} and Proposition~\ref{vh:upper}.
+\item If $M/\ell\to B<\infty$ and $\nu_n\Rightarrow\nu$ with
+      $\beta=\sup\operatorname{supp}\nu>0$, the same upper bound holds.
+      See Lemma~\ref{uc:lem:positive} and Theorem~\ref{app:theorem}.
+\end{enumerate}
+The second case includes rare logarithmic seeds whose total mass vanishes.
+In the third case, either the controlled path reaches the target before
+the outlier boundary, or tracking an initially rare larger group gives
+the required hit bound.
+The initial maximum is retained even when its holder mass vanishes.
+Lemma~\ref{uc:lem:finish} and Corollary~\ref{tr:completion} pay the
+remaining time after an observed support hit. At a target $R\ell$,
+the budget is made small by taking fixed $R$ large before taking $n$ large.
+
+\begin{proof}[Conditional assembly of the uniform probability bound]
+If uniformity failed, some fixed $\varepsilon,\delta>0$, integers
+$n_j\to\infty$, and deterministic initial profiles $\mathbf c^{(j)}$
+would satisfy $\PP_{\mathbf c^{(j)}}(T>(C_q+\varepsilon)a_{n_j})\ge\delta$.
+Write $M_j=\max_i c_i^{(j)}$. If $M_j/\log n_j$ is unbounded, extract a
+subsequence tending to infinity and apply the first estimate. Otherwise extract
+$M_j/\log n_j\to B<\infty$. The holder measures are probability
+measures eventually supported in $[0,B+1]$, so a further subsequence
+converges weakly to $\nu$ with $\operatorname{supp}\nu\subseteq[0,B]$.
+If its support edge is zero, $\nu=\delta_0$ and the second estimate
+applies; otherwise the third applies, allowing $B$ above the support edge.
+Each case contradicts $\delta$. Thus
+\[
+ \sup_{\mathbf c}\PP_{\mathbf c}(T>(C_q+\varepsilon)a_n)\longrightarrow0.
+\]
+Only convergence along each extracted subsequence is used; no uniform
+weak-convergence rate, positive mass at the largest label, or common
+center horizon over all profiles is required.
+\end{proof}
+The polynomial confidence in Theorem~\ref{thm:time2} additionally uses
+the uniform neighborhood estimates and finite cover in
+Section~\ref{uc:sec:confidence}.
+
+\subsection{Leading moments and fixed quantiles}
+\label{ub:moments}
+The uniform probability bound just proved, with \(\varepsilon=1\),
+gives \(\sup_{\mathbf c}\PP_{\mathbf c}(T>H_n)\le1/2\) eventually,
+where \(H_n=\lceil(C_q+1)a_n\rceil\). At each deterministic multiple
+of \(H_n\), the same estimate applies conditionally to the full current
+state. The Markov property therefore gives
+\[
+ \sup_{\mathbf c}\PP_{\mathbf c}(T>kH_n)\le2^{-k}
+ \qquad(k=0,1,2,\ldots).
+\]
+Since \(H_n/a_n\le C_q+2\) eventually, this geometric tail makes
+every fixed positive power of \(T/a_n\) uniformly integrable.
+
+Put $X=T/a_n$. For each fixed $p>0$, the preceding tail bound gives
+\[
+ R_p(K):=\sup_{n\ge n_0,\mathbf c}
+ \E_{\mathbf c}[X^p\mathbf1_{\{X>K\}}]\longrightarrow0
+ \qquad(K\to\infty).
+\]
+The deductions that follow use only these uniform tails and the
+probability bounds. For $K>C_q+\varepsilon$, splitting at these two
+levels gives
+\[
+ \sup_{\mathbf c}\E_{\mathbf c}X^p
+ \le(C_q+\varepsilon)^p
+   +K^p\sup_{\mathbf c}\PP_{\mathbf c}(X>C_q+\varepsilon)+R_p(K).
+\]
+The same split bounds $\sup_{\mathbf c}\E_{\mathbf c}(X-C_q)_+^p$
+by $\varepsilon^p$ plus the last two terms. Let $n\to\infty$,
+then $K\to\infty$, then $\varepsilon\downarrow0$.
+
+If $X$ converges in probability to a finite constant $\tau$, uniformly
+over a family of starts, the uniform $2p$ moment bound gives
+\[
+ \E|X-\tau|^p\le\varepsilon^p+
+ (\E|X-\tau|^{2p})^{1/2}
+ \PP(|X-\tau|>\varepsilon)^{1/2}.
+\]
+Thus convergence is also in $L^p$, uniformly over that family.
+For $p\le1$, use $|x^p-y^p|\le|x-y|^p$; for $p>1$, use
+the mean-value bound and H\"older to obtain $\E X^p\to\tau^p$.
+For diffuse starts, \eqref{lb:diffuse-early} and the uniform upper
+bound give this probability limit with $\tau=C_q$, uniformly under
+each prescribed sublogarithmic envelope. In particular all-distinct
+attains $C_q^p$, so $\sup_{\mathbf c}\E_{\mathbf c}X^p\to C_q^p$.
+The case $p=1$ proves the maximum-mean assertion.
+
+For fixed $\alpha\in(0,1)$, define
+$Q_\alpha(X)=\inf\{x:\PP(X\le x)\ge\alpha\}$.
+The uniform upper probability bound gives
+$Q_\alpha(X)\le C_q+\varepsilon$ for every start eventually.
+All-distinct convergence gives $Q_\alpha(X)\ge C_q-\varepsilon$
+for that start eventually. Hence the worst fixed quantile tends to
+$C_q$. These are leading-scale conclusions; they specify neither
+finer centered moments nor a rate as $\alpha$ approaches one.
+
+\ifcourse
+This final step explains why a theorem in probability and a theorem about
+expectation are different. A very rare but extremely long run can have
+negligible probability and still contribute substantially to the mean.
+The uniform restart bound rules out that possibility. It uses the
+already proved probability bound for every starting state, not just
+convergence in probability from a particular start. No mean or moment
+conclusion is used in deriving it.
+
+\subsection{What information does a restart retain?}
+The Markov property says that, given the present configuration, the next
+round has the same law as a fresh process started from that configuration.
+It does not say that the remaining time has the same law as the original
+consensus time. The configuration has changed. In particular, the count
+$K(t)$ of surviving labels is not enough information to restart the model.
+
+For example, consider four agents and two-choice updates. Both profiles
+$(2,2)$ and $(3,1)$ have two surviving opinions. From $(2,2)$ a holder
+keeps its own label with probability $3/4$ and adopts the other with
+probability $1/4$. The probability of consensus in the next round is
+\[
+ 2(3/4)^2(1/4)^2=\frac9{128}\approx0.0703.
+\]
+From $(3,1)$, each holder of the large opinion retains it with probability
+$15/16$, and the singleton adopts it with probability $9/16$.
+The corresponding probability is
+\[
+ (15/16)^3(9/16)+(1/16)^3(7/16)
+ =\frac{15191}{32768}\approx0.4636.
+\]
+Thus the same surviving-label count can conceal very different remaining
+time distributions. The full vector of group sizes is a sufficient state
+on the complete graph, because agents sample uniformly and labels have
+no intrinsic preferences. On a different graph, their positions would
+also matter.
+
+For the upper bound, a restart is legitimate when its entry condition can
+be checked from observations so far. Examples include the first time a
+group reaches a specified size or the first time a population statistic
+crosses a specified value. At such a stopping time, the next samples are
+still fresh, conditional on the observed state. In contrast, selecting a
+time by first looking at the eventual winner can reveal future samples.
+That selection requires its own justification and cannot be inserted
+into an ordinary restart argument.
+
+This distinction explains why the proof tracks more than an expected
+completion time. It needs the state at each intermediate target and a
+bound valid for every state that can be observed there. The elementary
+Markov property is standard. Establishing those entry conditions is the
+model-specific work.
+\fi

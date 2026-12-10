@@ -1,0 +1,100 @@
+\section{The compact-profile step}
+\label{setup:section}
+
+We next treat initial profiles with a nonvanishing fraction of holders in
+groups of logarithmic size. The holder measure is defined in
+\eqref{setup:holdermeasure}. Its support edge need not describe the
+largest actual group, so the proof also tracks rare larger groups.
+
+The exact density drift in \eqref{full:drift} has the nonlinear-voter
+vector field in \cite[Eq.~(29)]{ramirez}. The estimates here additionally
+control a growing number of small groups and rare successful paths.
+
+\begin{aptheorem}[Compact logarithmic profiles]
+\label{app:theorem}
+Suppose
+\[
+ \nu_n\Rightarrow\nu,\qquad
+ \frac{\max_i c_i}{\log n}\longrightarrow B<\infty,
+ \qquad \beta=\sup\operatorname{supp}\nu>0.
+\]
+There is an explicit $t_q(\beta)<C_q$, defined in
+Section~\ref{cc:section}, such that for every fixed $\eta>0$,
+\[
+ \Pr\left(T>(t_q(\beta)+\eta)
+                \frac{n^{q-1}}{(\log n)^{q-1}}\right)\longrightarrow0,
+ \qquad
+ C_q=(q-1)^{q-1}
+       \left(\frac{\pi}{q\sin(\pi/q)}\right)^q.
+\]
+\end{aptheorem}
+
+The scalar coefficient $C_q$ is inherited from the classical
+power-birth explosion calculation, as in \cite{we}.
+The theorem gives a strict upper bound below the diffuse coefficient.
+It does not identify the exact clock of each compact profile. No atom at
+$\beta$ is needed. The largest initial group may lie above the support
+of $\nu$ if its total holder mass vanishes. That possibility is treated
+explicitly in Section~\ref{app:outlier}.
+
+\paragraph{How to read the proof.}
+Section~\ref{cc:section} builds a growth path whose probability cost is
+strictly less than $\log n$. Section~\ref{mc:section} proves that the actual
+population background stays close to deterministic centers until a large
+group appears. Section~\ref{tr:section} turns the controlled path into a
+lower probability bound for each comparison process and uses the
+conditional product inequality across dependent candidates. Finally
+Section~\ref{app:section} verifies these hypotheses for the initial profile.
+
+\subsection{The completion inputs}
+The following interface collects the estimates already proved in
+Proposition~\ref{lt:fixed-radius} and Corollary~\ref{fin:maximum}.
+It states exactly the form needed by the compact-profile argument.
+
+\begin{approposition}[Finite completion inputs]
+\label{setup:completioninputs}
+Let $A=\lceil\ell^4\rceil$ and
+\[
+ \kappa_q=\frac{1}{2\,2^{1/b}},\qquad
+ \psi_q(s)=s^{-(q-3/2)}[1+\log(1+s)]\quad(s\ge1).
+\]
+There is a constant $C'_q$ such that the following two estimates hold,
+uniformly over the actual starting state.
+
+If its largest count $M$ satisfies $\ell/\kappa_q\le M<A$, an observed
+algorithm stops at a bounded stopping time $\rho$ with an
+$\mathcal F_\rho$-measurable success event $G$, and
+\begin{align}
+ \rho/a_n&\le\Delta_n(M),\qquad
+ \Delta_n(M)=C'_q\left\{(\ell/M)^b+
+       \psi_q(\kappa_qM/\ell)+\frac{\ell^3+1}{a_n}\right\},
+       \label{setup:budget}\\
+ \Pr(G^c)&\le4e^{-M/6}+e^{-n^{7/8}/2}.
+       \label{setup:gateerror}
+\end{align}
+On $G$, the actual largest count at $\rho$ is at least $A$. The duration
+bound includes a final unsuccessful phase.
+
+There is also a deterministic $B_{q,1}(n)\to0$ such that
+\begin{equation}
+ \sup_{\max_iN_i\ge A}\mathbb E[T_{\rm rem}/a_n]
+                    \le B_{q,1}(n).
+ \label{setup:endpoint}
+\end{equation}
+Both estimates may be applied after observing any state of the same
+population process.
+\end{approposition}
+
+\begin{proof}
+Equations~\eqref{setup:budget}--\eqref{setup:gateerror} are the bounded
+algorithm in Proposition~\ref{lt:fixed-radius}. Equation~\eqref{setup:endpoint}
+is the case $s=1$, $c=1$ of Corollary~\ref{fin:maximum}. Their constants
+are uniform over actual states, so the same statements hold conditionally
+after observing a stopping-time history.
+\end{proof}
+
+The strict upper bound below will use only these two estimates and the
+proofs supplied in this chapter. In particular it will choose a large
+\emph{fixed} multiple of $\log n$, then let $n$ grow. A completion theorem
+requiring $M/\log n\to\infty$ would not by itself justify that order of
+choices.

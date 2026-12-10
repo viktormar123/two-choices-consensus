@@ -1,0 +1,190 @@
+\section{Exact increments and the quadratic comparison clock}
+
+
+\begin{aplemma}[One-label law and the norm]\label{dc:lem:kernel}
+Conditional on the full configuration, a label of count $j$ has increment
+$I-E$, where the two variables are independent and
+\begin{align}
+ I&\sim\Bin(n-j,j^2/n^2),&
+ E&\sim\Bin(j,D/n-j^2/n^2),\label{dc:eq:IE}\\
+ \E[I-E]&=\frac{j(j-D)}n,&
+ \Var(I-E)&\le\frac{j(j+D)}n.\label{dc:eq:drift}
+\end{align}
+The process $D_t$ is a nonnegative submartingale and $1\le D_t\le n$.
+\end{aplemma}
+\begin{proof}
+Write $x_i=N_i/n$ and $S=\sum_i x_i^2=D/n$ for the old-state shares
+and their squared sum.
+An outside updater adopts the label precisely when both queries are its
+holders, with probability $j^2/n^2$. A holder leaves precisely when both
+queries agree on a different label, with probability $S-j^2/n^2$.
+These are disjoint independent updater sets, which proves
+\eqref{dc:eq:IE}--\eqref{dc:eq:drift}. It does not assert independence between
+different labels.
+
+The mean next share is $F_i=x_i(1+x_i-S)$. Put $T_3=\sum_ix_i^3$.
+Weighted Cauchy--Schwarz gives $T_3\ge S^2$, so
+$\langle x,F-x\rangle=T_3-S^2\ge0$ and $\|F\|_2^2\ge S$.
+Conditional Jensen gives $\E[S'\mid\Fil_t]\ge S$. Finally integer
+counts imply $\sum_iN_i^2\ge n$, whereas $\sum_iN_i^2\le n^2$.
+\end{proof}
+
+\begin{aplemma}[Incoming domination through a finite hit]\label{dc:lem:birthdom}
+Let a label initially have count $m<U\le n$. If $\tau_U^{(i)}$ is its
+first actual count hit of $[U,n]$, then for every integer $t\ge0$,
+\[
+ \PP(\tau_U^{(i)}\le t)
+ \le \PP\!\left(n\sum_{j=m}^{U-1}\frac{E_j}{j^2}\le t\right),
+ \qquad E_j\text{ independent }\Exp(1).
+\]
+Different labels need not use independent couplings.
+\end{aplemma}
+\begin{proof}
+Use the coupling in the proof of Lemma~\ref{lb:comparison}, with $q=2$,
+cap $U$, and the focal comparison started at $m$ rather than one.
+Its old-row Poisson bound \eqref{lb:poisson} and the monotone time-one
+birth kernel hold for every positive old count, independently of the
+initial profile. Thus the same full-row coupling applies from $m$,
+including extinction and the capped crossing overshoot. Its holding
+time sum starts at $j=m$, giving the displayed bound.
+\end{proof}
+
+\begin{aplemma}[Classical quadratic-clock transform and CDF]\label{dc:lem:cdf}
+For independent unit exponentials define $Z=\sum_{j\ge1}E_j/j^2$.
+Then $Z<\infty$ almost surely, and for $s,u>0$,
+\begin{align}
+ \E[e^{-sZ}]&=\frac{\pi\sqrt{s}}{\sinh(\pi\sqrt{s})},\label{dc:eq:LT}\\
+ F(u):=\PP(Z\le u)
+ &=2\sqrt{\frac\pi u}\sum_{r=0}^\infty
+       \exp\!\left(-\frac{{\frac{\pi^2}{4}}(2r+1)^2}{u}\right)
+ \ge2\sqrt{\frac\pi u}e^{-{\frac{\pi^2}{4}}/u}.\label{dc:eq:cdf}
+\end{align}
+\end{aplemma}
+\begin{proof}
+The expectation $\sum j^{-2}$ is finite. Independence and monotone limits
+of the partial sums give the product $\prod_{j\ge1}(1+s/j^2)^{-1}$;
+Euler's product for $\sinh$ gives \eqref{dc:eq:LT}. For completeness the
+CDF inversion here uses only a positive series and an elementary
+integral, not a small-time approximation. For $a,s>0$,
+\[
+ \int_0^\infty u^{-1/2}e^{-su-a^2/(4u)}\,du
+       =\sqrt{\frac\pi s}\,e^{-a\sqrt{s}}.
+\]
+One derivation substitutes $u=v^2/s$. The remaining integral
+$I(b)=\int_0^\infty e^{-v^2-b^2/(4v^2)}\,dv$ satisfies $I'(b)=-I(b)$
+by the substitution $v=b/(2w)$ in its derivative, with
+$I(0)=\sqrt\pi/2$.
+Consequently the Laplace transform of the right side of \eqref{dc:eq:cdf}
+is, by Tonelli,
+\[
+ \frac{2\pi}{\sqrt s}\sum_{r\ge0}e^{-(2r+1)\pi\sqrt s}
+   =\frac{\pi}{\sqrt s\sinh(\pi\sqrt s)}
+   =\frac{\E[e^{-sZ}]}s.
+\]
+This is also the transform of the CDF of $Z$, again by Tonelli.
+Uniqueness of Laplace transforms gives equality almost everywhere;
+both sides are continuous on $(0,\infty)$, giving equality everywhere.
+The CDF is continuous because the first independent exponential summand
+has no atoms; the displayed series converges locally uniformly there.
+All its terms are nonnegative, proving the lower bound.
+\end{proof}
+
+\subsection{An exact path bound with departures}
+Extend the CDF $F$ in Lemma~\ref{dc:lem:cdf} by $F(0)=0$.
+We give the one-birth path calculation for every fixed $q\ge2$ so the
+higher-choice main proof can use the same argument.
+
+\begin{aplemma}[Finite general-death lower bound]\label{uc:lem:scalar}
+Let integers \(q\ge2,a\ge2,n\) and real \(1\le d\le a^{q-1}\)
+satisfy \(n\ge16(a+1)^{q+1}\), and put \(N=n^{q-1}\).
+Consider the scalar chain absorbed at \(0,a\) whose interior row is
+\[
+ K_d(j)=\min(a,j+I-E),\quad
+ I\sim\Bin(n-j,j^q/n^q),\quad
+ E\sim\Bin(j,d/N-j^q/n^q),
+\]
+with independent summands. Define
+\[
+ G_{q,a}(u)=\PP\!\left(\sum_{j=1}^{a-1}E_j/j^q\le u\right),\qquad
+ \Lambda_q(a,d)=\int_0^a\log(1+d/x^{q-1})\,\mathrm dx,
+\]
+where the \(E_j\) are independent unit exponentials.
+For every integer \(H\ge a-1\), the probability \(q_H(1)\) of
+hitting \(a\) from one obeys
+\begin{equation}\label{uc:eq:scalarpower}
+ q_H(1)\ge(1-2a^3/n)e^{-\Lambda_q(a,d)}
+                   G_{q,a}((H-a+1)/N).
+\end{equation}
+In particular, for \(q=2\) under the original hypotheses
+\(1\le d\le a\), \(n\ge16(a+1)^3\),
+\begin{equation}\label{uc:eq:scalarfinite}
+ q_H(1)\ge(1-2a^3/n)
+     e^{-d[1+\log(1+a/d)]}F((H-a+1)/n).
+\end{equation}
+For \(q\ge3\), the cost satisfies
+\(\Lambda_q(a,d)\le(q-1)J_{q-1}d^{1/(q-1)}\), with the classical
+integral constant from~\eqref{lb:integral}.
+\end{aplemma}
+\begin{proof}
+Write \(b=q-1\). All probabilities are legal since \(j^q<nd\)
+and \(d<N\). Count only paths whose rounds have \(I=E=0\) or
+\(I=1,E=0\), discarding a path at every other outcome, including
+\(I=E\ge1\). Every retained path reaching \(a\) by \(H\) is a
+success of the original chain and is counted with its original
+probability. Their total probability therefore lower-bounds \(q_H(1)\).
+At state \(j\), put
+\[
+ r_j=\PP(I=E=0),\quad p_j=\PP(I=1,E=0),\quad g_j=1-r_j,
+ \quad\lambda_0=\frac{j(j^b+d)}N,
+ \quad\lambda=\EE[I+E]=\lambda_0-\frac{2j^{q+1}}{nN}.
+\]
+Union and Bonferroni bounds for the independent Bernoullis give
+\(\lambda-\lambda^2/2\le g_j\le\lambda\le\lambda_0\). Thus
+\[
+ g_j-\frac{j^q}N
+ \ge\frac jN\left[d-\frac{2j^q}n
+                         -\frac{j(j^b+d)^2}{2N}\right]\ge0.
+\]
+Indeed the two subtracted terms sum to at most
+\(2a^q/n+2a^{2q-1}/N\le4(a+1)^{q+1}/n\le1/4\),
+using \(a<n\), while \(d\ge1\).
+Also \(0<g_j<1\) and
+\(\lambda_0\le j(j+a)/n<1\).
+Summing over which incoming Bernoulli is the sole success gives
+\[
+ p_j\ge(\EE[I])(1-\lambda)
+       \ge\frac{j^q}N(1-j/n)(1-\lambda_0),\qquad
+ \frac{p_j}{g_j}\ge\frac{j^b}{j^b+d}(1-j/n-\lambda_0).
+\]
+The bracket errors lie in \([0,1]\) and have sum at most
+\[
+ \sum_{j<a}(j/n+\lambda_0)
+ \le\frac{a^2/2+a^3/3+a^3/2}{n}\le\frac{2a^3}{n}<1.
+\]
+Their product is therefore at least \(1-2a^3/n\).
+Since \(\log(1+d/x^b)\) decreases and is integrable at zero,
+\(\sum_{j<a}\log(1+d/j^b)\le\Lambda_q(a,d)\).
+
+At \(j\), the time to a non-holding round is geometric \(g_j\)
+on \(\{1,2,\ldots\}\), independently of the exit type.
+Conditional on every exit being an allowed birth, these successive
+times \(G_j\) remain independent with the same laws. With independent
+unit exponentials,
+\[
+ G_j=\left\lceil E_j/[-\log(1-g_j)]\right\rceil
+       \le1+NE_j/j^q.
+\]
+Multiplying the directional probabilities by
+\(\PP(\sum_{j<a}G_j\le H)\ge G_{q,a}((H-a+1)/N)\)
+proves~\eqref{uc:eq:scalarpower}, including the zero right side when
+\(H=a-1\). This is an exact restricted-path calculation.
+
+For \(q=2\), \(G_{2,a}\ge F\) and
+\[
+ \Lambda_2(a,d)=a\log(1+d/a)+d\log(1+a/d)
+                 \le d[1+\log(1+a/d)],
+\]
+which proves~\eqref{uc:eq:scalarfinite} without changing its constants.
+For \(q\ge3\), enlarge the cost integral to \((0,\infty)\)
+and apply~\eqref{lb:integral} with exponent \(q-1\) and parameter \(d\).
+\end{proof}

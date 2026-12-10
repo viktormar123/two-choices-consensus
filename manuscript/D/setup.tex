@@ -1,0 +1,51 @@
+\section{What survives until the end}
+Each of $n$ agents samples $q\ge2$ agents independently and uniformly
+with replacement in every synchronous round, allowing itself. It copies
+a unanimous panel and otherwise retains its old label. The integer $q$
+is fixed independently of $n$. Initially the positive counts $c_i$ sum
+to $n$. Write $N_i(t)$ for the actual counts and
+\[
+ K(t)=\#\{i:N_i(t)>0\},\qquad K_0=K(0),\qquad
+ T=\inf\{t:K(t)=1\}.
+\]
+No absent label can return, so $K(t)$ is nonincreasing. It counts
+opinions, not agents. For calculations put $b=q-1$, $\ell=\log n$,
+$N=n^b$, $a=N/\ell^b$, and
+$C_q=b^b[\pi/(q\sin(\pi/q))]^q$.
+
+\begin{aptheorem}[Almost all labels survive a fixed relative time]
+\label{div:relative}
+For every prescribed deterministic envelope $M_n=o(\log n)$ and
+every fixed $\delta\in(0,1)$,
+\[
+ \frac{K(\lfloor(1-\delta)T\rfloor)}{K_0}\pto1
+\]
+uniformly over initial profiles with $\max_i c_i\le M_n$.
+\end{aptheorem}
+This does not say that the first extinction occurs late. A small
+fraction of labels can disappear much earlier.
+
+\begin{aptheorem}[The last fixed fraction of diversity]
+\label{div:window}
+Fix an integer $M\ge1$ and $\alpha\in(0,1)$. For initial counts
+$c_i\le M$, let $\sigma_\alpha=\inf\{t:K(t)\le\alpha K_0\}$.
+There is a finite constant $B=B(q,M,\alpha)$ such that
+\[
+ \PP\bigl(\lvert T-\sigma_\alpha-\log_2\log n\rvert\le B\bigr)
+ \longrightarrow1
+\]
+uniformly over these profiles. Any fixed finite list of fractions can
+use a common enlarged $B$.
+\end{aptheorem}
+In particular, for fixed $0<\alpha<\beta<1$, the two crossings
+$\sigma_\alpha$ and $\sigma_\beta$ differ by a bounded number of
+rounds with probability tending to one. No law for the bounded
+rounding error or its moments is asserted. This narrower window uses
+a fixed initial cap $M$, unlike Theorem~\ref{div:relative}.
+
+The first result uses only a count of changes by designated physical
+agents and the main-time bulk estimates. The second additionally needs
+an observed isolated leader, the diversity curve during its takeover,
+and a finite final-descent argument. These additional inputs are
+kept separate. In particular, a leading consensus-time limit alone
+does not prove a double-logarithmic remaining-time statement.

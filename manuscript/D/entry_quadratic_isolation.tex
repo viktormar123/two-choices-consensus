@@ -1,0 +1,383 @@
+\section{Observed first-arrival isolation for two choices}
+\label{div:entry2:section}
+
+This section uses the retained-loss scalar estimate and the common
+tracker construction of the preceding sections. It proves isolation
+at a state that can actually be observed. No eventual winning label
+is selected in advance. Throughout this section, $q=2$,
+\[
+ \kappa=\pi^2/4,\quad L=\lceil\ell^{10}\rceil,
+ \quad B=\lceil\ell^6\rceil,\quad \delta=\ell^{-1/2},
+ \quad d_0=n^{-1}\sum_i c_i^2\in[1,M].
+\]
+Write $\tau_L=\inf\{t:\max_iN_i(t)\ge L\}$ and
+$\sigma=\tau_L\wedge\inf\{t:|D_t-d_0|>\delta\}$.
+
+\subsection{A two-sided bulk band, including the entering row}
+
+\begin{aplemma}
+\label{div:entry2:bulk}
+For every fixed $C>0$, with $H=\lceil Cn/\ell\rceil$,
+uniformly over initial counts $1\le c_i\le M$,
+\begin{align}
+ \E\sum_{t<H}\ind_{\{t<\tau_L\}}|D_{t+1}-D_t|
+       &=O_{M,C}(\ell^{-1}),\label{div:entry2:variation}\\
+ \PP\left(\max_{t\le H}|D_{t\wedge\tau_L}-d_0|>\delta\right)
+       &=O_{M,C}(\ell^{-1/2}).\label{div:entry2:band}
+\end{align}
+\end{aplemma}
+
+\begin{proof}
+At a fixed old state write $j_i=N_i$, $R_p=n^{-1}\sum_i j_i^p$,
+and $D=R_2$. For each individual label,
+\[
+ N_i'=j_i+I_i-E_i,\quad
+ I_i\sim\Bin(n-j_i,j_i^2/n^2),\quad
+ E_i\sim\Bin(j_i,D/n-j_i^2/n^2),
+\]
+where $I_i,E_i$ are independent, as their updater sets are disjoint.
+No independence between different labels is needed. Put $W_i=I_i+E_i$.
+It is a sum of independent Bernoullis, with
+\[
+ \lambda_i=\E W_i\le(j_i^2+j_iD)/n,
+ \qquad \E W_i^2\le\lambda_i+\lambda_i^2.
+\]
+The pathwise inequality
+$|(j_i+I_i-E_i)^2-j_i^2|\le2j_iW_i+W_i^2$ therefore yields
+\begin{equation}
+ \E[|D'-D|\mid\Fil_t]
+ \le\frac{2R_3+2D+2D^2}{n}
+       +\frac{R_4+2DR_3+D^3}{n^2}.
+ \label{div:entry2:absolute-row}
+\end{equation}
+For the size-biased variable $Y$ with mass $j_i/n$ at $j_i$,
+$\E Y=D$, $\E Y^2=R_3$, and $\E Y^3=R_4$.
+Positive integer counts give $D\le R_3$, and Jensen gives
+$D^2\le R_3$ and $D^3\le R_4$. For independent copies $Y,Z$,
+$\E[(Y-Z)(Y^2-Z^2)]\ge0$ gives $DR_3\le R_4$.
+Before $\tau_L$, $R_4\le LR_3$. Consequently, eventually,
+\begin{equation}
+ \E[|D'-D|\mid\Fil_t]\le7R_3/n
+ \quad\text{on }\{t<\tau_L\}.
+ \label{div:entry2:absolute-row-short}
+\end{equation}
+The next row has not been clipped or required to remain below $L$.
+
+It remains to bound the stopped mean of $R_3$. Fix the integer
+$J=M+35$. For one label initially of size $m\le M$, compare its
+history until its first $J$ hit or the global $L$ hit, including that
+row. At an old count $j<J$, discard departures. The indicator of a
+positive Poisson count with mean $-\log(1-p)$ is Bernoulli$(p)$, so
+\[
+ I_i\preceq\operatorname{Pois}(-(n-j)\log(1-j^2/n^2))
+       \preceq\operatorname{Pois}(2Jj/n)
+\]
+for large $n$. A Yule process with per-capita rate $2J/n$, started
+from $j$, has at least this many births in a unit interval when we
+retain the clocks of its original individuals. Descendants add births.
+Its transition is increasing in its initial count. Iterating this
+conditional comparison gives a one-label Yule envelope $Y_i(t)$
+through the entire stopping row. Completing actual updater outcomes
+conditionally on the compared marginal preserves the true population
+law. Independent envelopes across labels are not asserted here.
+
+Continue the Yule process to $H$ using its own transitions and put
+$u=2JH/n=O_{M,C}(1/\ell)$. Its distribution is
+\[
+ \PP(Y_i(H)=v)=\binom{v-1}{m-1}e^{-mu}(1-e^{-u})^{v-m},
+ \qquad v\ge m.
+\]
+For $u\le1$ its third moment is
+$m(m+1)(m+2)e^{3u}-3m(m+1)e^{2u}+me^u=O_M(1)$.
+For $u\le1/2$, putting $z=1-e^{-u}\le u$ and summing the tail gives
+\[
+ \PP(Y_i(H)\ge J)
+ \le z^{J-m}\sum_{v\ge0}\binom{J+v-1}{m-1}2^{-v}
+ \le C_{M,J}u^{J-M}.
+\]
+For each deterministic $t\le H$, on $\{t<\tau_L\}$ a label
+that has not hit $J$ is bounded by its Yule envelope. A label that
+has hit $J$ has current count below $L$ and its Yule envelope has
+already reached $J$. Hence
+\[
+ \E[\ind_{\{t<\tau_L\}}N_i(t)^3]
+ \le\E Y_i(H)^3+L^3\PP(Y_i(H)\ge J)=O_{M,C}(1),
+\]
+because $L^3\ell^{-(J-M)}=O(\ell^{-5})$. Sum over at most $n$
+labels and divide by $n$ to obtain
+$\E[\ind_{\{t<\tau_L\}}R_3(t)]=O_{M,C}(1)$.
+Summing \eqref{div:entry2:absolute-row-short} now proves
+\eqref{div:entry2:variation}. Finally, pathwise telescoping gives
+\[
+ \max_{t\le H}|D_{t\wedge\tau_L}-d_0|
+ \le\sum_{t<H}\ind_{\{t<\tau_L\}}|D_{t+1}-D_t|.
+\]
+Markov's inequality proves \eqref{div:entry2:band}. In particular
+the row from $\tau_L-1$ to $\tau_L$ is included whenever it occurs
+before the horizon. The argument does not assume $D-d_0$ has one sign.
+\end{proof}
+
+\subsection{Growth after an observed lower-target arrival}
+
+\begin{aplemma}
+\label{div:entry2:growth}
+Put $s_n=1+\lceil\log_2(L/B)\rceil$ and
+$Q_n=\lceil64n/B\rceil+s_n$. At an observed stopping time $\nu<\sigma$,
+select a label measurably with count at least $B$. Uniformly over
+such histories,
+\begin{equation}
+ \PP(\sigma>\nu+Q_n\mid\Fil_\nu)
+       \le s_n e^{-B/2000}.
+ \label{div:entry2:growth-bound}
+\end{equation}
+If the global stop already occurs at $\nu$, there is nothing to prove.
+\end{aplemma}
+
+\begin{proof}
+At focal count $j$ the exact drift and elementary-event mean are
+\[
+ \mu=j(j-D)/n,\qquad
+ v=\E(I+E\mid\Fil_t)
+       =(j^2+jD)/n-2j^3/n^2\le(j^2+jD)/n.
+\]
+For $\xi=I-E-\mu$ and $|\theta|<3$, the independent signed
+Bernoulli generating functions give
+\begin{equation}
+ \log\E[e^{\theta\xi}\mid\Fil_t]
+       \le\frac{v\theta^2}{2(1-|\theta|/3)}.
+ \label{div:entry2:bernstein-mgf}
+\end{equation}
+Indeed each centered summand contributes at most
+$p(e^{\pm\theta}-1\mp\theta)$, and its power series is bounded
+by the displayed quadratic denominator. Synchronous increments
+are not assumed to have absolute value at most one.
+
+For a dyadic threshold $h\ge B$, $h<L$, start a stage from a count
+in $[h,2h)$ and run at most $r_h=\lceil32n/h\rceil$ rows.
+Stop at $\sigma$, a focal count at least $\min(2h,L)$, or a count
+below $h/2$, prioritizing the global stop on a simultaneous crossing.
+Every active old state has $j\in[h/2,2h)$ and $D\le M+1$.
+Eventually $B\ge4(M+1)$, so
+\[
+ \mu\ge h^2/(8n),\qquad v\le5h^2/n.
+\]
+The stopped sum of centered increments has variance proxy at most
+$r_h5h^2/n\le165h\le200h$, since $h<L<n$ eventually.
+Multiplying \eqref{div:entry2:bernstein-mgf} across active rows and
+using the negative exponential supermartingale gives
+\begin{equation}
+ \PP\left(\min_{t\le r_h}\sum_{u<t}\xi_u\le-h/2
+                  \;\middle|\;\text{stage history}\right)
+ \le\exp\left\{-\frac{(h/2)^2}{2(200h+h/6)}\right\}
+ \le e^{-h/2000}.
+ \label{div:entry2:stage-error}
+\end{equation}
+Here the exponent uses the admissible choice
+$\theta=(h/2)/(200h+h/6)$. Inactive increments are zero.
+A lower exit implies this event because all active drifts are
+nonnegative. A timeout with no boundary has final count below $2h$
+and cumulative drift at least $4h$, so it implies the same event.
+Both arguments retain the complete entering increment.
+
+Use thresholds $2^lB<L$ and skip stages already exceeded by an
+overshoot. All successful invoked stages take at most
+\[
+ \sum_{l:2^lB<L}\lceil32n/(2^lB)\rceil
+       \le64n/B+s_n\le Q_n.
+\]
+There are at most $s_n$ stages and their bounds hold conditionally
+at the observed starts. A union bound proves the lemma without
+independence of stages or conditioning on future band survival.
+\end{proof}
+
+\subsection{Separating the first two tracker arrivals}
+
+Let $n_j=\#\{i:c_i=j\}$ and define the deterministic fine center
+\begin{align}
+ \mathcal B_n&=2\sqrt\pi e^{-d_0/2}
+   \sum_{j=1}^M\frac{n_j}{n}
+       \frac{\kappa^{1/2-j}\ell^{2j-2}}{((j-1)!)^2},\notag\\
+ \eta_n&=\ell+\tfrac12\log\ell+\log\mathcal B_n.
+ \label{div:entry2:center}
+\end{align}
+Because $\sum_jn_j/n\in[1/M,1]$ and the finite coefficients are
+positive, $\eta_n=\ell+O_M(\log\ell)$ uniformly. This fine center
+is different from the leading time scale $a=n/\ell$.
+
+Use the one common tracker construction of
+Theorem~\ref{div:entry2track:theorem}: all original labels follow
+their actual counts up to their first $B$ hit, or up to the complete
+row entering $\sigma$, and then use the stated scalar continuations.
+Let $\widehat\tau_i$ be tracker $i$'s first $B$ hit and define
+\[
+ R_i=\kappa n/\widehat\tau_i-\eta_n
+ \quad\text{if }\widehat\tau_i<\infty,
+ \qquad R_i=-\infty\text{ otherwise}.
+\]
+For fixed real $y$, set $H(y)=\lceil\kappa n/(\eta_n+y)\rceil-1$.
+Then the exact lattice identity is
+\begin{equation}
+ \{R_i>y\}=\{\widehat\tau_i\le H(y)\}.
+ \label{div:entry2:lattice}
+\end{equation}
+Let $p_i(y)$ be the corresponding exact scalar hit probability.
+The scalar prefactor of Theorem~\ref{div:entry2scalar:prefactor} gives,
+uniformly for compact $y$ and $c_i\le M$,
+\begin{equation}
+ p_i(y)=(1+o(1))\,
+ \frac{\ell^{2c_i-2}}{\kappa^{c_i-1}((c_i-1)!)^2}
+ \frac{e^{-y}}{\displaystyle\sum_j
+              n_j\ell^{2j-2}/[\kappa^{j-1}((j-1)!)^2]}.
+ \label{div:entry2:intensities}
+\end{equation}
+To check the center, substitute
+\[
+ u=H(y)/n=\kappa/(\eta_n+y)+O(1/n)
+\]
+into $C_{d_0,c_i}u^{-2c_i+3/2}e^{-\kappa/u}$, using the constant
+from \eqref{div:entry2scalar:ct-prefactor}.
+The common exponential factor is $e^{-\eta_n-y}$, and replacing
+$(\eta_n+y)/\ell$ by one costs $1+o(1)$ for fixed $M$.
+Thus
+\begin{equation}
+ \sum_i p_i(y)\longrightarrow e^{-y},\qquad
+ \max_i p_i(y)\le C_M\ell^{2M-2}/n=o(1).
+ \label{div:entry2:intensity-limits}
+\end{equation}
+The tracker theorem supplies, for every fixed number of distinct
+labels and possibly different compact thresholds,
+\begin{equation}
+ \PP(R_i>y_i\text{ for all selected }i)
+       =(1+o(1))\prod_i p_i(y_i),
+ \label{div:entry2:mixed}
+\end{equation}
+with one uniform relative error. Actual opinion paths are not
+declared independent in this application.
+
+\begin{aplemma}
+\label{div:entry2:spacing}
+Let $R_{(1)}\ge R_{(2)}$ be the two largest tracker scores. Then
+\begin{gather}
+ \PP(R_{(1)}\le x)\longrightarrow \exp(-e^{-x}),
+ \label{div:entry2:top}\\
+ \lim_{\epsilon\downarrow0}\limsup_{n\to\infty}
+ \sup_{(c_i)}\PP(R_{(1)}-R_{(2)}\le\epsilon)=0.
+ \label{div:entry2:gap}
+\end{gather}
+If no tracker arrives, assign gap zero. That event has vanishing
+probability. Same-round ties are included in \eqref{div:entry2:gap}.
+\end{aplemma}
+
+\begin{proof}
+For a fixed finite family of disjoint intervals $(u,v]$, allowing
+$v=+\infty$, let $Z_{u,v}$ count scores in the interval. Its mean
+limit is $e^{-u}-e^{-v}$, with $e^{-\infty}=0$. Expand any fixed
+mixed factorial moment as a sum over distinct labels and use
+$\ind_{\{R\in(u,v]\}}=\ind_{\{R>u\}}-\ind_{\{R>v\}}$.
+Every term is covered by \eqref{div:entry2:mixed}. The total absolute
+error is $o(1)$ because the reference sums are bounded by products
+of finite total intensities at the lowest endpoint. Repeated-index
+terms cost at most a constant times $\max_i p_i(u_{\min})$ and
+bounded products of total intensities, hence vanish. Recombining
+the terms proves convergence of all fixed mixed factorial moments
+to those of independent Poisson counts with the stated means.
+
+For completeness, no infinite factorial expansion is interchanged
+with a limit. Independently retain points in interval $l$ with fixed
+probability $z_l\in[0,1]$. The retained total has each fixed
+factorial moment converging to $(\sum_lz_l\lambda_l)^r$.
+Successive finite Bonferroni bounds for its void probability give,
+first taking $n$ to infinity and then the order of the bounds to
+infinity, $\exp(-\sum_lz_l\lambda_l)$. These are the limiting
+joint probability-generating functions of the original counts at
+$(1-z_l)_l$. First moments give tightness on the finite lattice.
+Every subsequential limit has the same generating function, so it
+is the asserted independent Poisson vector. The same void argument
+for all scores above $x$ proves \eqref{div:entry2:top}.
+
+Fix $A_0>1$ and a fixed mesh $\epsilon\in(0,1)$.
+Cover $[-A_0,A_0]$ by $O(A_0/\epsilon)$ overlapping intervals of
+width at most $3\epsilon$, so two scores in
+$[-A_0+1,A_0-1]$ at distance at most $\epsilon$ lie together in
+one interval. The second factorial-moment calculation bounds the
+limsup probability that a specified interval contains two scores
+by half the square of its limiting intensity, at most
+$C_{A_0}\epsilon^2$. The union bound is $O_{A_0}(\epsilon)$.
+If the top score lies in the inner interval and the top gap is at
+most $\epsilon$, both top scores are covered. The chance the top
+score is outside that interval is controlled by
+\eqref{div:entry2:top}. Let $n$ grow first, then shrink
+$\epsilon$, then increase $A_0$. This proves
+\eqref{div:entry2:gap}. All estimates were uniform over profiles,
+so the same conclusions hold for their supremum.
+\end{proof}
+
+\subsection{Isolation at the actual first large-group row}
+
+\begin{aptheorem}[Two-choice observed entry]
+\label{div:entry2:theorem}
+Fix $M$ and choose $C_*>\kappa+1$. Uniformly over initial
+counts at most $M$, with probability tending to one,
+\begin{gather}
+ \tau_L\le\lceil C_*n/\ell\rceil,
+ \qquad\max_{t\le\tau_L}D_t\le M+1,\notag\\
+ L\le N_I(\tau_L)\le\sqrt{(M+1)n},\qquad
+ \max_{i\ne I}N_i(\tau_L)<B,
+ \label{div:entry2:state}
+\end{gather}
+where $I$ is selected by a fixed maximizing tie rule from the
+observed row at $\tau_L$. On this event the target entrant is unique.
+\end{aptheorem}
+
+\begin{proof}
+Put $H_0=\lceil C_*n/\ell\rceil$. The two-choice diffuse
+Theorem~\ref{thm:diffuse} applies uniformly
+under the fixed cap $M$. Since $\tau_L\le T$ and
+$Q_n=o(n/\ell)$, it gives
+\begin{equation}
+ \PP(\tau_L\le H_0-Q_n)\longrightarrow1.
+ \label{div:entry2:coarse-horizon}
+\end{equation}
+Lemma~\ref{div:entry2:bulk} pays the single additional event
+$\max_{t\le H_0}|D_{t\wedge\tau_L}-d_0|>\delta$ by $o(1)$.
+On the intersection of these good events, let $\nu$ be the actual
+first $B$ hit. It occurs no later than $\tau_L$ and equals the
+first tracker $B$ hit: all active trackers copy their actual labels
+through the full global stopping row, and no artificial continuation
+has started earlier. At $\nu$ select its first arriving label with
+a fixed tie rule. This is an observed choice.
+
+If $\nu=\tau_L$, growth is immediate. Otherwise apply
+Lemma~\ref{div:entry2:growth} conditionally at $\nu$.
+Its uniform error is $s_ne^{-B/2000}=o(1)$. Integrate this bound
+over the eligible histories, then pay the band event separately.
+It follows that $\tau_L\le\nu+Q_n$ with probability tending to
+one. In this calculation the growth law was never conditioned on
+future band safety.
+
+On the same high-probability event, $R_{(1)}=\kappa n/\nu-\eta_n$.
+Equation~\eqref{div:entry2:top} makes this score tight and gives
+$\nu=\Theta_{\PP}(n/\ell)$. If any other tracker hits $B$ at a
+time in $[\nu,\nu+Q_n]$, including either endpoint, the two top
+scores satisfy
+\[
+ R_{(1)}-R_{(2)}
+ \le\frac{\kappa n Q_n}{\nu(\nu+Q_n)}
+       =O_{A_0}(\ell^2Q_n/n)=O_{A_0}(\ell^{-4})
+\]
+whenever the top score lies in a fixed bounded window. Tightness
+and \eqref{div:entry2:gap} make this event $o(1)$.
+In particular the first $B$ arrival is unique. Every actual rival
+$B$ hit through $\tau_L$, including its full entering row, is also
+a tracker hit in that interval. Thus all actual rivals remain below
+$B$ throughout $[\nu,\tau_L]$ with probability tending to one.
+The first $L$ entrant is consequently that observed first-$B$ label,
+and all its rivals are below $B$ in the same row.
+
+On the paid band event, $D_{\tau_L}\le d_0+\delta\le M+1$.
+Since the square of each count is at most $nD_{\tau_L}$, its full
+overshoot is at most $\sqrt{(M+1)n}$. This proves
+\eqref{div:entry2:state}. The proof ends at an observed isolated
+state. The common completion lemma, applied afterward, identifies
+its eventual winner and supplies the post-entry deadline.
+\end{proof}

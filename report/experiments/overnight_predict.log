@@ -1,0 +1,32 @@
+4194304|distinct 2.173
+4194304|equal m=2 (0.13 l) 1.757
+4194304|equal m=3 (0.20 l) 1.509
+4194304|equal m=4 (0.26 l) 1.337
+4194304|equal m=6 (0.39 l) 1.108
+4194304|equal m=8 (0.52 l) 0.958
+4194304|equal m=15 (0.98 l) 0.677
+4194304|equal m=23 (1.51 l) 0.524
+4194304|1 seed m=3 (0.50 kappa l) 2.173
+4194304|1 seed m=5 (0.80 kappa l) 2.166
+4194304|1 seed m=6 (0.95 kappa l) 2.147
+4194304|half mass in seeds m=6 (.9 kappa l) 1.081
+4194304|half pairs, half singletons 1.797
+4194304|10% mass in groups m=15 (l) 0.606
+4194304|staircase 1,2,4,..,~l equal mass 0.931
+16777216|distinct 2.19
+16777216|equal m=2 (0.12 l) 1.786
+16777216|equal m=3 (0.18 l) 1.542
+16777216|equal m=4 (0.24 l) 1.371
+16777216|equal m=6 (0.36 l) 1.141
+16777216|equal m=8 (0.48 l) 0.99
+16777216|equal m=17 (1.02 l) 0.654
+16777216|equal m=25 (1.50 l) 0.519
+16777216|1 seed m=3 (0.50 kappa l) 2.19
+16777216|1 seed m=5 (0.80 kappa l) 2.187
+16777216|1 seed m=6 (0.95 kappa l) 2.177
+16777216|half mass in seeds m=6 (.9 kappa l) 1.115
+16777216|half pairs, half singletons 1.823
+16777216|10% mass in groups m=17 (l) 0.579
+16777216|staircase 1,2,4,..,~l equal mass 0.621
+67108864|distinct 2.204
+268435456|distinct 2.218

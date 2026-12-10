@@ -1,0 +1,232 @@
+\section{Exact scalar paths and the low-norm neighborhood}\label{uc:app:low}
+\noindent\emph{Purpose. Proves the low-norm neighborhood estimate needed for Theorem~\ref{thm:sharp}.}\par
+
+The next construction is also used in the positive-mass proof.
+We state and prove its time-dependent form, so its hypotheses and
+entering-update convention are explicit.
+\begin{aplemma}[Exact witnesses with a common observed switch]
+\label{uc:lem:witness}
+Fix an integer target \(a\), horizon \(H\), and deterministic death
+parameters \(d_t\) for \(0\le t<H\) satisfying
+\[
+ 0\le d_t<n,\qquad (a-1)^2\le nd_t.
+\]
+Let \(K_t\) use the scalar row in Lemma~\ref{uc:lem:scalar}
+for two samples, with \(d=d_t\) and the parameter range stated here, absorbed at
+\(0,a\). Suppose a deterministic set of \(k\) initial labels all have
+counts at least \(j_0\), where \(1\le j_0<a\), and initially
+\(M_0<a\). Write \(q=\PP_{j_0}(K_t\text{ hits }a\text{ by }H)\).
+For the actual process define
+\[
+ \tau_a=\inf\{t:M_t\ge a\},\qquad
+ \sigma=\inf\{t:M_t\ge a\text{ or }D_t>d_t\},
+\]
+where \(d_H\) may be any chosen terminal value when discussing
+the exit at \(H\). Then
+\begin{equation}\label{uc:eq:witnessbound}
+ \PP(\tau_a>H)\le\frac1{1+kq}
+                     +\PP(\sigma\le H,\ \sigma<\tau_a).
+\end{equation}
+The construction includes the full update entering \(\sigma\).
+\end{aplemma}
+\begin{proof}
+If \(H=0\) or \(k=0\), the bound is at least one and is immediate.
+Otherwise \((a-1)^2\le nd_t<n^2\) and integrality
+give \(a\le n\), while \(1\le j_0<a\) gives \(a\ge2\).
+Apply Lemma~\ref{sw:witness} with panel size 2, \(A_0=U=a\),
+the given absolute-time schedule, and all starts equal to \(j_0\).
+Its local concentration \(\mathcal D_t\) is the present \(D_t\),
+and its exact kernel is the stated \(K_t\). Its success
+probabilities are all the number denoted by \(q\) here, so
+\(\mu=kq\).
+
+Write \(\zeta=\inf\{0\le t\le H:D_t>d_t\}\). The stop in this
+statement agrees through \(H\) with \(\tau_a\wedge\zeta\), and
+\[
+ \{\zeta\le H,\ \zeta<\tau_a\}
+   =\{\sigma\le H,\ \sigma<\tau_a\}.
+\]
+Equation~\eqref{sw:payment}, using its rational bound, proves
+\eqref{uc:eq:witnessbound}. It permits any real terminal \(d_H\),
+retains the full entering row, and pays this observed norm exit
+once after combining the witnesses.
+\end{proof}
+
+\begin{aplemma}[A fixed low-norm neighborhood]\label{uc:lem:low}
+For every fixed \(B_0,\varepsilon>0\), there are fixed
+\(\eta,c>0,N\) such that, uniformly for \(n\ge N\),
+\[
+ D_0\le\eta\ell,\quad M_0\le B_0\ell
+ \quad\Longrightarrow\quad
+ \PP(T>(\kap+\varepsilon)n/\ell)\le n^{-c}.
+\]
+\end{aplemma}
+\begin{proof}
+\textbf{Choose constants first.}
+It suffices to take \(0<\varepsilon\le1\). Set
+\[
+ \lambda_0=\frac1{\kap+\varepsilon/4},\quad C_-=\kap+\varepsilon/8,\quad
+ C_0=\kap+\varepsilon/32,\quad
+ \chi=1-\kap/C_0,\quad a_*=\frac{1-\lambda_0C_-}{2}>0.
+\]
+Choose fixed \(K_a>\max(2B_0+2,4,16384/\varepsilon)\), then fixed \(\gamma>0\)
+with
+\begin{equation}\label{uc:eq:lowconstants}
+ \gamma\le\min(1,K_a/8),\qquad
+ \gamma[1+\log(1+2K_a/\gamma)]\le\chi/4.
+\end{equation}
+Let
+\[
+ a=\left\lceil K_a\ell\right\rceil,\quad d=\gamma\ell,\quad A=\left\lceil \ell^{10}\right\rceil,
+ \quad H_0=\left\lfloor C_0 n/\ell\right\rfloor,\quad H_-=\left\lceil C_-n/\ell\right\rceil.
+\]
+For the other branch, take \(V=V_{\varepsilon/4}\) from
+Lemma~\ref{uc:lem:finish}, fix \(K_b>\max(B_0,4V,2)\), and put
+\[
+ C_{\rm det}=\frac{e^{2K_b/\lambda_0}}{\lambda_0}
+                 \left(\frac{4K_b^3}{\lambda_0^2}+2K_b^3\right).
+\]
+Choose once and for all
+\begin{equation}\label{uc:eq:etachoice}
+ 0<\eta\le\min(1,\gamma a_*^2/4,K_b/(8C_{\rm det})).
+\end{equation}
+All subsequent sufficiently-large-\(n\) conditions depend on this
+fixed list, never on the particular profile.
+
+\textbf{The smaller-maximum branch.}
+Suppose \(M_0/\ell\le\lambda_0\).
+Joint induction gives positivity, conservation of mass, and
+\begin{equation}\label{uc:eq:reciprocalcenter}
+ \beta_i(t)\le\frac{m_i}{1-m_it/n}\quad(M_0t/n<1).
+\end{equation}
+Indeed \(v/(1-v/n)\ge v+v^2/n\), and its reciprocal decreases by
+exactly \(1/n\). While this upper bound is below \(n\),
+\(\overline D\le\max\beta<n\) makes every Euler factor positive.
+Through \(H_-+1\), the denominator in \eqref{uc:eq:reciprocalcenter}
+is at least \(a_*\) for large \(n\), whence
+\[
+ \max_i\beta_i\le B_0\ell/a_*,\qquad
+ \overline D_t\le D_0/a_*^2\le\gamma\ell/4.
+\]
+Lemma~\ref{uc:lem:energy}, with fixed
+\(K\ge\max(1,B_0/a_*)\) and \(C_H>C_-\), supplies an event
+\(\mathcal G\), with \(\PP(\mathcal G^c)\le Cn^{-b}\) for fixed
+\(C,b>0\), on which
+\begin{equation}\label{uc:eq:lowgood}
+ D_{t\wedge\tau_A}\le d/2<d,\qquad t\le H_-.
+\end{equation}
+It includes the complete global entering update.
+
+All initial counts are below \(a\). There are at least
+\(k_0=n/(B_0\ell)\) nonempty labels, each with count at least one.
+For large \(n\), the finite hypotheses of Lemma~\ref{uc:lem:scalar}
+with \(q=2\) hold. Apply Lemma~\ref{uc:lem:witness} with each auxiliary starting at
+one, constant death \(d\), and target \(a\). Its norm-first exception
+is impossible on \(\mathcal G\), since \(a<A\), \(H_0<H_-\).
+Writing \(v=(H_0-a+1)/n\), the scalar bound and
+\eqref{uc:eq:lowconstants} give
+\[
+ \log q\ge\log(1-2a^3/n)+\log(2\sqrt{\pi/v})
+                         -\chi\ell/4-\kap/v .
+\]
+Uniformly in the profile,
+\[
+ a\le2K_a\ell,\quad
+ v=C_0/\ell+O_{K_a}(\ell/n),\quad
+ \kap/v=(\kap/C_0)\ell+O_{K_a}(\ell^3/n).
+\]
+Thus, eventually,
+\begin{equation}\label{uc:eq:lowrare}
+ q\ge n^{-1+\chi/2},\qquad k_0q\ge n^{\chi/3},
+ \qquad \PP(\tau_a>H_0)\le n^{-\chi/3}+Cn^{-b}.
+\end{equation}
+
+At the bounded stop \(\theta_a=\tau_a\wedge H_0\), use only its
+measurable hit event. If the full entering maximum is already at least
+\(A\), skip growth. Otherwise call it \(b_0\ge a\).
+On \(\mathcal G\) its norm is below \(b_0/2\). Apply
+Lemma~\ref{uc:lem:growth} conditionally on the observed state, without
+conditioning on future \(\mathcal G\). Its budget is at most
+\(\left\lceil 130n/a\right\rceil\), and its failure is at most \(4e^{-a/30}\).
+On \(\mathcal G\), a norm exit at \(b_0/2\) before or at the target
+is impossible by \eqref{uc:eq:lowgood}. Consequently an actual \(A\)-hit
+occurs, outside the already bounded joint bad events, by
+\[
+ H_g=H_0+\left\lceil 130n/a\right\rceil
+ \le[\kap+\varepsilon/32+\varepsilon/64+o(1)]n/\ell<H_-.
+\]
+The strict inequality uses \(130/K_a<\varepsilon/64\).
+Restart Proposition~\ref{prop:publictime} at \(\tau_A\wedge H_g\) only on its actual
+hit event. The additional budget
+\(Q_A=\left\lceil C_Pn\ell/A\right\rceil<\varepsilon n/(64\ell)\) eventually, with error
+\(n^{-2}\). Therefore this branch has failure at most
+\begin{equation}\label{uc:eq:lowbrancherror}
+ n^{-\chi/3}+Cn^{-b}+4e^{-a/30}+n^{-2}
+\end{equation}
+at the claimed deadline. Intersections with \(\mathcal G\) are taken
+after the unconditional or past-conditional estimates. Its error is
+paid once.
+
+\textbf{The larger-maximum branch.}
+Now \(\lambda=M_0/\ell\in(\lambda_0,B_0]\).
+Choose a deterministic initial maximizer \(i_*\), write \(c=M_0\),
+and set
+\[
+ H_c=\left\lfloor n/c-n/(K_b\ell)\right\rfloor,\qquad \Delta=\ell/n .
+\]
+This is nonnegative for large \(n\).
+Through \(H_c+1\), \eqref{uc:eq:reciprocalcenter} bounds all centers
+by \(2K_b\ell\) when \(K_b\Delta\le1/2\), and
+\[
+ \overline D_t/\ell\le\eta(2K_b/\lambda_0)^2.
+\]
+For \(t\le H_c\), define
+\[
+ b_t=\beta_{i_*}(t)/\ell,\quad
+ v_t=\frac{\lambda}{1-\lambda t\Delta},\quad e_t=v_t-b_t\ge0.
+\]
+Both \(b_t,v_t\) lie in \([0,K_b]\).
+The exact Euler recursion and the scalar remainder
+\(2K_b^3\Delta^2\) yield
+\[
+ e_{t+1}\le(1+2K_b\Delta)e_t
+       +4K_b^3\eta\Delta/\lambda_0^2+2K_b^3\Delta^2,
+ \qquad e_0=0,\quad H_c\Delta\le1/\lambda_0.
+\]
+Gronwall gives \(e_t\le C_{\rm det}(\eta+\Delta)\).
+Also
+\[
+ v_{H_c}\ge\frac{K_b}{1+K_b\Delta}\ge K_b-K_b^2\Delta.
+\]
+Using \eqref{uc:eq:etachoice} and, eventually,
+\((K_b^2+C_{\rm det})\Delta\le K_b/8\), we obtain
+\(\beta_{i_*}(H_c)\ge3K_b\ell/4\).
+
+Apply the fixed-accuracy part of Lemma~\ref{uc:lem:energy} with
+\(K=2K_b\), \(C_H>1/\lambda_0\), and \(h=K_b/8\).
+Except with probability \(C'n^{-b'}\), either \(\tau_A\le H_c\) or
+\[
+ N_{i_*}(H_c)\ge5K_b\ell/8>V\ell .
+\]
+Both imply the genuine hit
+\(\tau_V=\inf\{t:M_t\ge V\ell\}\le H_c\).
+At \(\theta_V=\tau_V\wedge H_c\), restart
+Lemma~\ref{uc:lem:finish} only on \(\{\tau_V\le H_c\}\in\Fil_{\theta_V}\).
+The total time is at most
+\[
+ H_c+\frac{\varepsilon n}{4\ell}
+ \le\left[\frac1{\lambda_0}-\frac1{K_b}+\frac\varepsilon4\right]\frac n\ell
+ <(\kap+\varepsilon/2)\frac n\ell,
+\]
+and failure is at most \(C'n^{-b'}+n^{-1/3}\).
+No claim about the winning label is used.
+
+The two branches cover every profile, including the boundary.
+All floor, ceiling, positivity, scalar-legality, and public-threshold
+conditions have one common sufficient \(N\). Reduce a positive
+exponent below
+\(\min(\chi/3,b,K_a/30,2,b',1/3)\), omitting an absent branch.
+It absorbs the finite constants and proves the lemma.
+\end{proof}
+
+

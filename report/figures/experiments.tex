@@ -1,0 +1,17 @@
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\parbox[c][3.7cm][c]{\linewidth}{\centering
+\input{figures/candidates/convergence_plot.tex}}
+\caption{All-distinct medians against $n$.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\parbox[c][3.7cm][c]{\linewidth}{\centering
+\input{figures/candidates/seed_plot.tex}}
+\caption{One seed of $\lambda\log n$ holders at $n=2^{18}$.}
+\end{subfigure}
+\caption{Simulated medians of $T\log n/n$ with $95\%$ bootstrap confidence intervals, and the finite-$n$ prediction of Section~\ref{sec:experiments}. Panel (a) shows all-distinct starts from $n=2^{12}$ to $n=2^{26}$, with 100 runs per value of $n$, in a batch separate from Table~\ref{tab:sweep}. Its horizontal axis is logarithmic in $\log n$. The prediction is evaluated up to $n=2^{200}$. Panel (b) shows one seed of $M$ holders, all other opinions distinct, 80 runs per seed size, with the limit $\min\{\pi^2/4,1/\lambda\}$ of Corollary~\ref{cor:seed} (black) and its threshold $\lambda=4/\pi^2$ (dashed).}
+\label{fig:experiments}
+\end{figure}

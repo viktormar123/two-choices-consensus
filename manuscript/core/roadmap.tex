@@ -1,0 +1,22 @@
+\begin{figure}[ht]
+\centering
+\begin{tikzpicture}[node distance=5mm and 6mm,
+ box/.style={draw=blue!65,rounded corners,fill=blue!4,align=center,
+ text width=.42\linewidth,inner sep=5pt,font=\small},
+ arr/.style={-{Latex[length=2mm]},thick,blue!65}]
+\node[box](lower){Faster birth-only process\\Laplace bound and union bound};
+\node[box,right=of lower](upper){Slower process with departures\\Controlled rare growth and many candidates};
+\node[box,below=of lower](early){No label reaches a target too early\\Lower bound on consensus time};
+\node[box,below=of upper](hit){An actual large group is observed\\Restart a uniform completion estimate};
+\draw[arr](lower)--(early);
+\draw[arr](upper)--(hit);
+\node[box,below=9mm of early,xshift=.23\linewidth,text width=.69\linewidth](join){The lower witness and all-profile upper give the sharp worst case.\\Restarting the all-profile upper bound controls expectations and moments.};
+\draw[arr](early.south)--(join.north west);
+\draw[arr](hit.south)--(join.north east);
+\end{tikzpicture}
+\caption{The two comparison directions. The lower bound does not require
+independent real opinions. The upper bound needs both an ordinary population
+estimate and a rare-event argument. The expectation statement has a separate
+tail-control step.}
+\label{fig:roadmap}
+\end{figure}

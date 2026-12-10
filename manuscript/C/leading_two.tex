@@ -1,0 +1,346 @@
+\section{The leading seed transition for two choices}
+\label{seed:leading2:section}
+
+Throughout this section \(q=2\), \(b=1\), \(N=n\), \(a=n/\ell\),
+\(C=\pi^2/4\), and \(\kappa=1/C\). The seed has
+\(m/\ell\to\lambda\in(0,\infty)\), and every other label starts with
+one holder. We prove the two-choice part of Theorem~\ref{seed:leading}.
+
+\subsection{The precise two-choice population inputs}
+
+We use the following earlier two-choice main-time results. Each applies to the actual synchronous process with replacement
+and self-sampling, and none is imported from a theorem for \(q\ge3\).
+\begin{enumerate}
+\item Theorem~\ref{uc:thm:main} gives, for each fixed \(\epsilon>0\),
+\[
+ \sup_{\boldsymbol c}\PP_{\boldsymbol c}
+       \{T>(C+\epsilon)a\}\longrightarrow0.
+\]
+In fact that theorem supplies a positive polynomial failure exponent.
+\item Lemma~\ref{uc:lem:growth} is a finite growth estimate. From any observed
+state with maximum at least \(h\ge30\), \(h<L\le3n/4\), and \(D<h/2\),
+within \(\lceil130n/h\rceil\) rounds the actual maximum reaches \(L\)
+or the actual norm reaches \(h/2\), except with probability
+\(4e^{-h/30}\). Here \(D=n^{-1}\sum_iN_i^2\). The full entering row
+is included, and the bound is uniform over the other counts.
+\item Proposition~\ref{prop:publictime}, which states the count form of
+D'Archivio's Theorem~5.1~\cite{da}, gives a universal \(C_P\):
+from every observed state with maximum \(j\ge C_P\ell^2\), completion
+takes at most \(\lceil C_Pn\ell/j\rceil\) further rounds except with
+conditional probability \(n^{-2}\). No gap or designated winner is
+required.
+\item Equation~\eqref{ua:eq:blocks} and Section~\ref{sec:moments}
+give an all-state block tail. There are fixed \(C_0,n_0\)
+such that, for \(L_n=\lceil C_0a\rceil\),
+\begin{equation}
+ \sup_{\boldsymbol c}\PP_{\boldsymbol c}(T>rL_n)\le n^{-r/2},
+ \qquad r=0,1,2,\ldots,\quad n\ge n_0.
+ \label{seed:leading2:blocks}
+\end{equation}
+This estimate follows by restarting the uniform sharp probability bound.
+\end{enumerate}
+The observed-state versions follow by conditioning on the complete
+current state and using fresh future panels. Later intersections with
+bulk-control events will not change those conditional transition laws.
+
+\subsection{Finite scalar clocks and early rival exclusion}
+
+The marginal comparison and winner inequalities are
+Lemma~\ref{seed:finite} and Corollary~\ref{seed:deadlines}. We need the
+following estimates for their finite clocks. For \(B\ge2\), \(s,u>0\),
+exponential Markov inequality, Euler's product, and
+\(\sum_{j\ge B}j^{-2}\le1/(B-1)\) give
+\begin{equation}
+ F_{1,B}(u)\le
+ \frac{2\pi\sqrt s}{1-e^{-2\pi\sqrt s}}\,
+       \exp\{su-\pi\sqrt s+s/(B-1)\}.
+ \label{seed:leading2:finite-tail}
+\end{equation}
+Indeed the infinite Laplace product is
+\(\pi\sqrt s/\sinh(\pi\sqrt s)\); restoring the omitted factors costs
+at most \(e^{s/(B-1)}\). The correction has a positive sign because
+the target is finite.
+
+For a fixed \(v<C\), take \(H=\lfloor va\rfloor\) and
+\(\sqrt s=\pi\ell/(2v)\). At \(B=n\), this gives
+\begin{equation}
+ (n-m)F_{1,n}(H/n)\longrightarrow0.
+ \label{seed:leading2:singleton-n}
+\end{equation}
+At \(B=A_K=\lceil K\ell\rceil\), the same calculation and
+Lemma~\ref{seed:finite} give
+\begin{equation}
+ \log\PP\{\text{some original singleton reaches }A_K
+                         \text{ by }H\}
+ \le\left[1-\frac Cv+\frac{C}{v^2K}+o(1)\right]\ell
+       +O(\log\ell).
+ \label{seed:leading2:rival-cap}
+\end{equation}
+Consequently this probability tends to zero whenever
+\(K>2C/[v(C-v)]\). These bounds impose no condition on the seed's
+future path.
+
+For the seed's finite hit-\(n\) reference, put
+\(Z_n=\ell\sum_{j=m}^{n-1}E_j/j^2\). Integral comparison yields
+\begin{equation}
+ \E Z_n=\frac{\ell}{m}+O(\ell/m^2+\ell/n)\longrightarrow\lambda^{-1},
+ \qquad
+ \Var Z_n=O(\ell^2/m^3)=O(\ell^{-1}).
+ \label{seed:leading2:seed-clock}
+\end{equation}
+Thus, for every fixed \(v<\lambda^{-1}\),
+\(F_{m,n}(\lfloor va\rfloor/n)\to0\). Together with
+\eqref{seed:leading2:singleton-n} and \eqref{seed:early}, this proves
+\begin{equation}
+ \PP(T\le va)\longrightarrow0
+ \quad\text{for }0<v<\min(C,\lambda^{-1}).
+ \label{seed:leading2:lower}
+\end{equation}
+
+\subsection{A bulk estimate with the exceptional seed retained}
+
+\begin{aplemma}
+\label{seed:leading2:bulk}
+Fix \(c_H>0\), set \(L=\lceil\ell^{10}\rceil\),
+\(H=\lceil c_Ha\rceil\), and
+\(\tau_L=\inf\{t:\max_iN_i(t)\ge L\}\). Then
+\[
+ \PP\left\{\max_{t\le H}D_{t\wedge\tau_L}
+                           >1+\ell^{-1/2}\right\}
+       =O_{c_H}(\ell^{-1/2}).
+\]
+The full update entering \(\tau_L\) is included.
+\end{aplemma}
+\begin{proof}
+Let \(R=H\wedge\tau_L\), and let \(\mathcal O\) be the event that some
+label receives at least \(L\) incoming adopters in an old-state-active
+row before \(H\wedge\tau_L\). Its incoming mean is at most \(L^2/n\).
+Conditional binomial Chernoff bounds and a union bound give
+\[
+ \PP(\mathcal O)\le nH(eL/n)^L.
+\]
+Outside \(\mathcal O\), all actual counts at \(R\) are below \(2L\).
+On \(\mathcal O\) use the true bound \(D_R\le n\).
+
+For an original singleton, stop its local comparison at its first
+count at least \(J=24\). At an old count \(j<J\), ignoring departures
+and using Poisson indicators bounds its incoming count by
+\(\Pois(j^2/n)\), hence by \(\Pois(Jj/n)\). The time-one kernel of
+the Yule chain with rate \(Jy/n\) dominates this full update and is
+increasing in the starting count. Conditional coupling therefore
+dominates the focal count through its local entering row. Continue
+the Yule reference after that row without claiming later domination.
+The actual population law is preserved by drawing all other outputs
+conditionally on the focal output.
+
+Writing \(u=JH/n\), the reference at \(H\) satisfies
+\[
+ \E Y_H^2=2e^{2u}-e^u,\qquad
+ \PP(Y_H\ge J)=(1-e^{-u})^{J-1}\le u^{23}.
+\]
+A rival that has not locally crossed by \(R\) is bounded by \(Y_H\);
+one that has crossed has square at most \(4L^2\) off \(\mathcal O\).
+The seed is treated separately and contributes at most \(4L^2/n\).
+Summing these marginal expectations gives
+\[
+ \E D_R\le\frac{n-m}{n}
+       \{2e^{2u}-e^u+4L^2u^{23}\}
+       +\frac{4L^2}{n}+n^2H(eL/n)^L.
+\]
+Since \(u=O_{c_H}(\ell^{-1})\), this implies
+\(\E(D_R-1)=O_{c_H}(\ell^{-1})\). In particular the possible large
+overshoot has been paid in expectation, not by multiplying an
+unquantified exceptional probability by \(n\).
+
+To apply Doob, write \(x_i=N_i/n\) and \(S=\sum_i x_i^2\).
+The conditional mean share is
+\(f_i=x_i(1+x_i-S)\), and
+\[
+ \langle x,f-x\rangle=\sum_i x_i^3-S^2\ge0.
+\]
+Thus \(\|f\|_2^2\ge S\), and conditional Jensen shows that \(D=nS\)
+is a bounded submartingale. Since integer counts give \(D\ge1\),
+\(D_{t\wedge\tau_L}-1\) is nonnegative. Its nonzero initial value,
+\((m^2-m)/n\), is already covered by the preceding expectation bound.
+Doob's inequality at threshold \(\ell^{-1/2}\) proves the claim.
+\end{proof}
+
+\subsection{The stopped reciprocal seed phase}
+
+Fix \(K>2\lambda+2\), put \(A_K=\lceil K\ell\rceil\), and fix
+\(v_0>\lambda^{-1}\). Set \(H_0=\lceil v_0a\rceil\). Let \(J_t\)
+be the seed count and stop at the first of \(H_0\), \(J_t<m/2\),
+\(J_t\ge A_K\), a rival count at least \(A_K\), or \(D_t>2\).
+Call this observed time \(\sigma\), retaining its entering row.
+
+At a safe old state \(j=J_t\), the exact increment \(\Delta=I-E\)
+has independent summands
+\[
+ I\sim\Bin(n-j,j^2/n^2),\qquad
+ E\sim\Bin(j,D_t/n-j^2/n^2).
+\]
+For large \(n\), since \(m/2\le j<A_K\) and \(D_t\le2\),
+\begin{equation}
+ 0\le\mu=\frac{j(j-D_t)}n\le\frac{j^2}n,\qquad
+ v=\Var(\Delta\mid\Fil_t)\le\frac{2j^2}n,\qquad
+ \E(I+E\mid\Fil_t)\le w_n:=\frac{2A_K^2}n.
+ \label{seed:leading2:local-row}
+\end{equation}
+The tiny incoming-and-departing mean yields
+\begin{equation}
+ \PP(|\Delta|>j/2\mid\Fil_t)
+ \le\eta_n:=\left(\frac{8eA_K^2}{nm}\right)^{m/4}
+ \le e^{-\lambda\ell^2/16}.
+ \label{seed:leading2:large-jump}
+\end{equation}
+Define \(g(y)=1/\max(y,m/4)\). On \(|\Delta|\le j/2\),
+\[
+ g(j+\Delta)-g(j)
+       =-\frac{\Delta}{j^2}
+                +\frac{\Delta^2}{j^2(j+\Delta)}.
+\]
+The remainder is at most \(2\Delta^2/j^3\). On the complementary
+event the error from the linear term is at most \(10n/m^2\).
+Consequently
+\begin{equation}
+ \left|\E[g(J_{t+1})-g(j)\mid\Fil_t]+\frac1n\right|
+ \le\frac{\rho_n}{n},\qquad
+ \rho_n=\frac{12}{m}+\frac{2A_K}{n}
+                   +\frac{10n^2\eta_n}{m^2}\longrightarrow0.
+ \label{seed:leading2:reciprocal-drift}
+\end{equation}
+Here the term \(D_t/(nj)\) is included. For the variance, use two
+conditionally independent copies of \(\Delta\). On their good events
+\(g\) is \(4/j^2\)-Lipschitz; on their complement its range has width
+at most \(4/m\). The independent-copy variance identity gives
+\begin{equation}
+ \Var(g(J_{t+1})\mid\Fil_t)
+ \le\frac{16v}{j^4}+\frac{16\eta_n}{m^2}
+ \le\frac{128}{nm^2}+\frac{16\eta_n}{m^2}.
+ \label{seed:leading2:reciprocal-variance}
+\end{equation}
+
+Sum the centered increments with the predictable factors
+\(\ind_{\{t<\sigma\}}\). The resulting martingale \(M_t\) obeys
+\[
+ \E M_{H_0}^2=O(\ell^{-3}),\qquad
+ g(J_{t\wedge\sigma})
+   =\frac1m-\frac{t\wedge\sigma}{n}+M_t+R_t,\qquad
+ \max_{t\le H_0}|R_t|\le H_0\rho_n/n=o(\ell^{-1}).
+\]
+Doob's \(L^2\) inequality therefore proves the full stopped estimate
+\begin{equation}
+ g(J_{t\wedge\sigma})
+   =\frac1m-\frac{t\wedge\sigma}{n}+o_{\PP}(\ell^{-1})
+       \quad\text{uniformly for }t\le H_0.
+ \label{seed:leading2:reciprocal}
+\end{equation}
+This includes exits and is not a law conditioned on future survival.
+If rival and bulk exits before the seed's upper exit have probability
+\(o(1)\), a lower seed exit would force \(g>2/m\), contradicting
+\eqref{seed:leading2:reciprocal}; a timeout without an upper exit
+would make its right side negative because \(v_0>\lambda^{-1}\).
+Thus the seed reaches \(A_K\) by \(H_0\) with probability tending to one.
+
+For completeness, the same stopped calculation gives the precise
+leading crossing clock. A conditional Chernoff bound and union over
+the safe rows give
+\[
+ \PP\{\exists t<\sigma:I_t+E_t\ge3\}
+       \le H_0(ew_n/3)^3=O(\ell^5/n^2).
+\]
+At a successful seed crossing its count is consequently in
+\([A_K,A_K+1]\), with probability tending to one. Substitution into
+\eqref{seed:leading2:reciprocal} gives
+\[
+ \tau^{\rm seed}_{A_K}=\frac nm-\frac n{A_K}+o_{\PP}(a),
+\]
+under the same explicitly stated rival/bulk-exit exclusions.
+
+\subsection{Completion, the winner, and leading moments}
+
+\begin{proof}[Proof of Theorem~\ref{seed:leading} for \(q=2\)]
+The imported sharp upper bound gives
+\(\PP(T>(C+\epsilon)a)\to0\) for every fixed \(\epsilon>0\).
+Together with \eqref{seed:leading2:lower}, this proves the time limit
+when \(\lambda\le\kappa\), including equality.
+
+Suppose \(\lambda>\kappa\), and fix a deadline
+\(\lambda^{-1}<v<C\). Put \(d=v-\lambda^{-1}>0\). Choose fixed \(K\)
+so that
+\[
+ K>2\lambda+2,\qquad
+ K>\frac{2C}{v(C-v)},\qquad K\ge30,\qquad \frac{130}{K}<\frac d4.
+\]
+Use \(A_K=\lceil K\ell\rceil\),
+\(H_0=\lceil(\lambda^{-1}+d/3)a\rceil\), and
+\(H=\lceil va\rceil\). Lemma~\ref{seed:leading2:bulk} supplies good
+bulk through the global \(L=\lceil\ell^{10}\rceil\) stop on this
+horizon. Equation~\eqref{seed:leading2:rival-cap} excludes every rival
+\(A_K\)-hit through \(H\), with probability tending to one; replacing
+the floor by this ceiling changes the exponent by \(o(1)\).
+Before the seed's \(A_K\)-hit these events exclude all abnormal
+exits in the reciprocal construction. Hence that hit occurs by \(H_0\)
+with probability tending to one.
+
+At the bounded observed seed-hit time use only its measurable success
+event. If the actual maximum is already at least \(L\), no growth
+step is needed. Otherwise, on good bulk, the current norm is below
+\(A_K/2\). On the measurable part of the hit event where that norm
+inequality holds, apply the imported finite growth estimate with
+\(h=A_K\) and target \(L\), conditionally on the observed state. Its error is
+\(4e^{-A_K/30}\), and its budget is \(\lceil130n/A_K\rceil\).
+Intersect with the good-bulk event only after this conditional bound:
+on that event a norm exit at \(A_K/2\), before or simultaneously with
+the target, is impossible. Therefore a genuine global \(L\)-hit
+occurs by
+\[
+ H_g=H_0+\lceil130n/A_K\rceil
+       \le(\lambda^{-1}+7d/12+o(1))a<va
+\]
+outside probability \(o(1)\). The bulk horizon covers every such row.
+At \(\tau_L\wedge H_g\), on its actual hit event, public completion
+costs at most \(\lceil C_Pn\ell/L\rceil=o(a)\), with conditional
+failure \(n^{-2}\). The remaining fixed time margin absorbs it.
+Thus \(\PP(T>va)\to0\). Taking \(v\downarrow\lambda^{-1}\) and using
+\eqref{seed:leading2:lower} proves the supercritical time limit.
+This argument requires only a global support hit; it does not infer
+that its first hitter is the winner.
+
+If \(\lambda<\kappa\), choose \(C<v<\lambda^{-1}\).
+The background upper bound and \eqref{seed:leading2:seed-clock},
+inserted into \eqref{seed:seedobstruction}, give \(\PP(W=1)\to0\).
+If \(\lambda>\kappa\), choose \(\lambda^{-1}<v<C\).
+The seed-time upper bound just proved and
+\eqref{seed:leading2:singleton-n}, inserted into
+\eqref{seed:bgobstruction}, give \(\PP(W=0)\to0\).
+All scalar obstructions concern finite hit-\(n\) times. At equality
+there is no separating deadline and no winner limit is asserted.
+
+Finally, \eqref{seed:leading2:blocks} supplies the necessary moment
+control independently of the probability limit. Put \(K_0=C_0+1\).
+For large \(n\ge4\), \(L_n/a\le K_0\), so
+\[
+ \PP(T/a>rK_0)\le2^{-r},\qquad r=0,1,2,\ldots.
+\]
+For \(\theta=(\log2)/(2K_0)\), \(z=e^{\theta K_0}=\sqrt2\), the
+tail integral and Tonelli give
+\[
+ \sup_{\boldsymbol c}\E_{\boldsymbol c}e^{\theta T/a}
+ \le1+\sum_{r\ge0}(z^{r+1}-z^r)2^{-r}
+ =1+\frac{z-1}{1-z/2}<\infty.
+\]
+Let \(c_\lambda=\min(C,\lambda^{-1})\). For every fixed \(p>0\),
+the \(2p\)-th moment of \(|T/a-c_\lambda|\) is uniformly bounded.
+For each \(\epsilon>0\), Cauchy--Schwarz gives
+\[
+ \E|T/a-c_\lambda|^p
+ \le\epsilon^p+
+ \{\E|T/a-c_\lambda|^{2p}\}^{1/2}
+ \PP(|T/a-c_\lambda|>\epsilon)^{1/2}.
+\]
+First let \(n\to\infty\), then \(\epsilon\downarrow0\).
+This proves \(L^p\) convergence, and the elementary power inequality
+for \(p\le1\), or the mean-value inequality and H\"older for \(p>1\),
+gives \(\E(T/a)^p\to c_\lambda^p\). These are leading-scale moments.
+\end{proof}

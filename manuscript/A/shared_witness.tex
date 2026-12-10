@@ -1,0 +1,203 @@
+\section{A shared finite witness construction}
+\label{sw:section}
+
+This section applies to any finite integer panel size \(q\ge2\).
+To distinguish it from the surrounding quadratic notation, write locally
+\[
+ \mathcal N=n^{q-1},\qquad
+ \mathcal D_t=\frac1n\sum_iN_i(t)^q,\qquad M_t=\max_iN_i(t).
+\]
+The update rule remains synchronous uniform sampling with replacement
+and self-sampling, unanimous adoption, and retention on disagreement.
+We prove only a finite amplification step: scalar success probabilities
+and actual concentration-exit probabilities are separate inputs.
+
+Fix integers \(2\le A_0\le U\le n\) and \(H\ge0\).
+For \(0\le t<H\), choose deterministic parameters satisfying
+\begin{equation}
+ 0\le d_t\le\mathcal N,\qquad (U-1)^q\le nd_t.
+ \label{sw:parameters}
+\end{equation}
+Let \(K_t\) be the kernel on \(\{0,\ldots,U\}\), absorbing at
+\(0,U\), whose interior row is
+\begin{equation}
+ K_t(j)=\min\left\{U,
+ \Bin(n-j,j^q/n^q)+\Bin(j,1-d_t/\mathcal N+j^q/n^q)\right\},
+ \label{sw:kernel}
+\end{equation}
+with independent binomials. Conditions~\eqref{sw:parameters} make
+all probabilities legal. A separately chosen real \(d_H\) defines
+a terminal exit but is not used in a transition.
+
+\begin{aplemma}[Finite witnesses and one observed safety payment]
+\label{sw:witness}
+Suppose \(M_0<A_0\). Select \(k\ge1\) distinct present labels and
+integer starts \(0\le z_i\le N_i(0)\). Let \(p_i\) be the probability
+that the scalar schedule \(K_0,\ldots,K_{H-1}\), started at \(z_i\),
+hits \(U\) by \(H\), and put \(\mu=\sum_i p_i\). Define
+\begin{equation}
+ \tau=\inf\{t:M_t\ge A_0\},\qquad
+ \zeta=\inf\{0\le t\le H:\mathcal D_t>d_t\},\qquad
+ \sigma=\tau\wedge\zeta,
+ \label{sw:stops}
+\end{equation}
+with an empty infimum equal to infinity. Then, for
+\begin{equation}
+ B=\prod_{i=1}^k(1-p_i)\le e^{-\mu}\le\frac1{1+\mu},
+ \label{sw:failurebound}
+\end{equation}
+we have
+\begin{align}
+ \PP(\sigma>H)&\le B,\label{sw:safe}\\
+ \PP(\tau>H)&\le B+\PP(\zeta\le H,\ \zeta<\tau).
+ \label{sw:payment}
+\end{align}
+If \(p_i\ge p\) for all selected labels, the product bound is at
+most \((1-p)^k\le e^{-kp}\).
+
+The parameters, selected labels and starts may be fixed conditional
+on an observed entry history, and the same conclusions then hold
+conditionally. The complete row entering \(\sigma\) is retained.
+A simultaneous target and safety exit is target success.
+\end{aplemma}
+
+\begin{proof}
+We construct exact scalar marginals before combining their successes.
+
+\paragraph{The conditional categorical inequality.}
+Given the complete old state, the updater outputs are independent
+categorical variables, with probabilities that may differ between
+updaters. If \(Y_i\) are their selected category counts and the
+\(f_i\) are nonnegative decreasing functions, then for every fixed
+subset \(I\),
+\begin{equation}
+ \E\left[\prod_{i\in I}f_i(Y_i)\mid\text{old history}\right]
+ \le\prod_{i\in I}\E[f_i(Y_i)\mid\text{old history}].
+ \label{sw:categorical}
+\end{equation}
+For each fixed old history, the general occupancy theorem of
+Dubhashi and Ranjan \cite[BRICS preprint, Theorem~13]{dr} makes these
+counts negatively associated \cite{jdp83}, allowing unequal updater probabilities
+and deterministic outputs. Definition~1 of the same source includes
+nonincreasing functions on disjoint coordinate sets. Products of
+nonnegative decreasing functions remain decreasing, so induction over
+\(I\) proves~\eqref{sw:categorical}. The theorem is applied separately
+to each fresh conditional row law.
+
+\paragraph{Ordered scalar rows.}
+An actual label with \(a\) old holders has next count distributed as
+\begin{equation}
+ \Bin(n-a,a^q/n^q)
+ +\Bin(a,1-\mathcal D_t/\mathcal N+a^q/n^q),
+ \label{sw:actualrow}
+\end{equation}
+with independent summands. At an old time \(t<\sigma\), a witness
+state \(j\le a\) is dominated by this row. To see this, order the
+Bernoulli slots with holders first. On the first \(j\) slots use
+\(\mathcal D_t\le d_t\) and \(j\le a\). On the next \(a-j\)
+slots, actual retention dominates witness incoming probability
+because \(1-\mathcal D_t/\mathcal N\ge0\). The remaining incoming
+probabilities are ordered as well. Common uniforms give domination.
+The same slot comparison between adjacent scalar starting states
+proves monotonicity of \(K_t\): the newly designated holder gains
+at least \(1-d_t/\mathcal N\ge0\). Capping and the two absorbing
+endpoints preserve order. These arguments include \(U=n\) and
+\(d_t=\mathcal N\).
+
+\paragraph{A causal coupling and the full switching row.}
+Given the complete actual and auxiliary old history, write \(F_i\)
+for the actual next-count CDF and \(G_{t,j}\) for the CDF of
+\(K_t(j,\cdot)\). Draw the actual row and fresh private independent
+\(V_i\sim\mathrm{Unif}(0,1)\), independent of its panels, and set
+\begin{equation}
+ \begin{split}
+ U_i&=F_i(Y_i-1)+V_i[F_i(Y_i)-F_i(Y_i-1)],\\
+ Z_i(t+1)&=G_{t,Z_i(t)}^{-1}(U_i).
+ \end{split}
+ \label{sw:quantile}
+\end{equation}
+The disjoint CDF intervals show that each \(U_i\) is conditionally
+uniform. Thus every auxiliary conditional marginal is exactly
+\(K_t(Z_i(t),\cdot)\), and domination gives
+\(Z_i(t+1)\le\min\{U,Y_i\}\). Null quantile endpoints do not matter.
+For fixed \(V_i\), this map is nondecreasing in \(Y_i\) on its
+support. Averaging a decreasing witness function over its private
+uniform leaves a decreasing function of \(Y_i\). Independence of
+the private uniforms and~\eqref{sw:categorical} therefore preserve
+the product inequality for the auxiliary outputs.
+
+Initialize \(Z_i(0)=z_i\). Use this coupling whenever the old
+time satisfies \(t<\sigma\), including the complete row that first
+enters \(\sigma\). Only for subsequent rows use mutually independent
+\(K_t\) transitions, at their original absolute indices \(t\).
+If \(\sigma=0\), use independent transitions immediately. Absorbed
+coordinates stay absorbed. Before the switch, a witness reaching
+\(U\) forces an actual target hit because \(A_0\le U\).
+After switching, actual domination is no longer asserted.
+
+The switch is observed before the next row, and all auxiliary
+randomness is causal and private: the augmented old history exposes
+no future actual panels. Exact conditional marginals and the product
+inequality therefore hold in either mode, under the full constructed
+filtration. The auxiliary paths are not claimed to be independent.
+
+\paragraph{Joint failure.}
+Let \(Z=\sum_i\mathbf1_{\{Z_i(H)=U\}}\).
+Under the full constructed filtration, Lemma~\ref{ub:backward}
+applies to all selected chains: their kernels are increasing and
+absorbing at \(U\), and the conditional product inequality holds
+before and after switching. Hence
+\begin{equation}
+ \PP(Z=0)\le\prod_i(1-p_i)=B.
+ \label{sw:void}
+\end{equation}
+The two weakenings in~\eqref{sw:failurebound} follow from
+\(1-p_i\le e^{-p_i}\) and \(1+\mu\le e^\mu\).
+
+\ifcourse
+\paragraph{A second-moment alternative.}
+Write \(S_i=\mathbf1_{\{Z_i(H)=U\}}\), so \(Z=\sum_i S_i\).
+Exact scalar marginals give \(\E S_i=p_i\). Applying
+Lemma~\ref{ub:backward} to each pair gives
+\[
+ \E(S_iS_j)
+ =p_i+p_j-1+\PP(S_i=S_j=0)\le p_ip_j.
+\]
+Consequently
+\begin{equation}
+ \E Z=\mu,\qquad
+ \E Z^2\le\mu^2+\sum_i p_i(1-p_i)\le\mu^2+\mu,
+ \qquad \Var Z\le\mu.
+ \label{sw:secondmoment}
+\end{equation}
+For \(\mu>0\), Cauchy--Schwarz applied to
+\(Z\mathbf1_{\{Z>0\}}\) gives
+\(\PP(Z=0)\le1/(1+\mu)\); for \(\mu=0\) this is trivial.
+Only pairwise inequalities were needed for this weaker bound;
+they alone would not justify~\eqref{sw:void}.
+\fi
+
+\paragraph{One safety payment.}
+On \(\{\sigma>H\}\), every witness remains below its actual label,
+whose count is below \(A_0\le U\); hence \(Z=0\). This proves
+\eqref{sw:safe}. Also
+\[
+ \{\tau>H\}\subseteq\{\sigma>H\}
+       \cup\{\zeta\le H,\ \zeta<\tau\},
+\]
+which proves~\eqref{sw:payment}. A simultaneous safety and target
+exit is already target success. Conditional on an observed entry
+history, the same construction applies with the chosen labels,
+starts and deterministic schedule fixed. No actual row has been
+conditioned on future safety.
+\end{proof}
+
+\begin{apremark}[What the amplification does not supply]
+The scalar hit probabilities must be proved for the exact kernels
+\eqref{sw:kernel}, with any approximation error paid on their required
+scale. The ordinary safety-exit probability in~\eqref{sw:payment}
+is paid once after combining the witnesses, not subtracted from each
+rare marginal. A later completion theorem may be restarted only on
+a genuine observed target-hit event. Neither whole-path negative
+association nor independence of actual labels is used here.
+\end{apremark}

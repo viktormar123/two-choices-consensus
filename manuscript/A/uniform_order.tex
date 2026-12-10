@@ -1,0 +1,161 @@
+\section{Growth or progress in the collision statistic}\label{sec:uniform}
+\noindent\emph{Purpose. Supplies the high-norm progress step used in large-group completion.}\par
+
+
+Set once and for all
+\begin{equation}\label{ua:eq:parameters}
+ c_0=10^{-3},\qquad C_A=\max\{1,C_P\},\qquad
+ A=\lceil C_A\ell^2\rceil.
+\end{equation}
+We seek an actual count at least $A$ or an observed increase of the
+collision statistic. Section~\ref{gs:sec:large-moving} sums these
+progress steps and completes from the observed large count.
+Throughout, ``eventually uniformly'' permits a threshold for $n$ depending
+on these fixed constants but not on the current population profile.
+
+
+For a target integer $U<n$ and a real $d\in[1,n]$ with
+$(U-1)^2\le nd$, define a Markov kernel $K_d^{[U]}$ on $\{0,\ldots,U\}$.
+States zero and $U$ are absorbing. For $0<j<U$, its next state is the
+following sum, capped at $U$:
+\begin{equation}\label{ua:eq:K}
+ \operatorname{Bin}(n-j,j^2/n^2)
+ +\operatorname{Bin}(j,1-d/n+j^2/n^2),
+\end{equation}
+with independent summands. These parameter restrictions make every
+Bernoulli probability legal. This is a mathematical comparison chain, not
+an alteration of the protocol. Write $q_h(j)$ for its probability of hitting
+$U$ within $h$ steps.
+
+\begin{aplemma}[Exact dependent witnesses]\label{ua:lem:witness}
+Suppose initially $\max_i N_i<U$ and $D_0\le d$. Select distinct existing
+labels and integers $z_i\le N_i(0)$. For a deterministic integer $H\ge0$, put
+$\mu=\sum_iq_H(z_i)$. If
+\[
+ \sigma=\inf\{t:\max_iN_i(t)\ge U\ \text{or}\ D_t>d\},
+\]
+then
+\begin{equation}\label{ua:eq:witness}
+ \PP(\sigma>H)\le\frac1{1+\mu}.
+\end{equation}
+The bound is uniform in the actual configuration. In particular it can be
+used conditionally at a bounded observed population stopping time.
+\end{aplemma}
+
+\begin{proof}
+For an empty selected cohort, the bound is one and is immediate.
+Otherwise apply Lemma~\ref{sw:witness} with panel size 2, actual target
+\(A_0=U\), constant schedule \(d_t=d\) including the terminal
+value, and the stated heterogeneous starts \(z_i\).
+The scalar kernel \eqref{sw:kernel} is exactly \eqref{ua:eq:K},
+so its marginal success probabilities are \(q_H(z_i)\).
+The present assumptions imply \eqref{sw:parameters}. Up to time
+\(H\), the common lemma's \(\sigma\) is the stop in this statement.
+Its rational bound \eqref{sw:safe} is therefore
+\eqref{ua:eq:witness}. The construction includes the full entering
+row, and its conditional-entry version gives the asserted
+stopping-time application. Here either a target hit or a norm exit
+counts as progress, so no separate exit payment is needed.
+\end{proof}
+
+\paragraph{Why norm exit is useful.}
+In our applications both an actual large count and an increase of $D$ are
+acceptable outcomes. We therefore use \eqref{ua:eq:witness} directly. We do
+not need to subtract a separately estimated probability of norm exit, and
+do not condition the population on avoiding that exit.
+
+
+\subsection{A full birth--death escape estimate}
+
+When $D$ is logarithmic or larger, a no-departure path can be too costly.
+The following argument keeps departures and supplies the scalar estimate
+needed in the heterogeneous regime. Its continuous-time chain is only a
+finite-state comparison tool; the actual protocol remains synchronous.
+
+Fix $c_0,C_A$ as above and define
+\begin{equation}\label{ua:eq:highconstants}
+ e=\frac{\min\{1,\sqrt{c_0/2}\}}{16},\qquad
+ C_*=4+\log(1+4/e).
+\end{equation}
+
+\begin{aplemma}[Scalar escape with a small excess]\label{ua:lem:escape}
+Suppose $m$ is an integer,
+\[
+ (c_0/2)\ell\le m<A,\quad d=m+\delta,\quad
+ 0\le\delta\le(e/20)\sqrt{m\ell}.
+\]
+For all sufficiently large $n$, uniformly over these parameters, the
+chain $K_d^{[A]}$ started at $m$ hits $A$ by
+\begin{equation}\label{ua:eq:escapeH}
+ H=\left\lceil\frac nm\left[C_*+\frac12\log(1+m/\ell)\right]\right\rceil
+\end{equation}
+with probability at least $n^{-1/4}$.
+\end{aplemma}
+
+\noindent The complete proof is given in Section~\ref{app:escape}.
+
+\subsection{Heterogeneous profiles: growth or norm progress}
+
+The preceding scalar lemma is useful even when the actual initial counts
+are different. A narrow cohort just below the size-biased mean $D_0$
+contains enough labels, and only their auxiliary starting counts are equal.
+
+\begin{approposition}[A uniform progress step]\label{ua:prop:high}
+Set $a=e/100$, with $e,C_*$ as in \eqref{ua:eq:highconstants}. Suppose an
+observed configuration has maximum below $A$ and
+$c_0\ell\le D_0<A$. Define
+\begin{equation}\label{ua:eq:highpar}
+ w=a\sqrt{D_0\ell},\qquad m=\lfloor D_0-w\rfloor,
+ \qquad d=D_0+w,
+\end{equation}
+and use the horizon $H$ from \eqref{ua:eq:escapeH}.
+Except with probability at most
+\begin{equation}\label{ua:eq:highfail}
+ \frac1{1+n^{3/4}w/A^2}\le\frac{A^2}{n^{3/4}w}
+ =O(\ell^3n^{-3/4}),
+\end{equation}
+an actual count reaches $A$ or an observed state has $D>D_0+w$ by time $H$.
+All bounds are uniform over the eligible configuration. In particular,
+\begin{equation}\label{ua:eq:highH}
+ H\le\frac{2n}{D_0}\left[C_*+\tfrac12\log(1+D_0/\ell)\right]+1.
+\end{equation}
+\end{approposition}
+
+\begin{proof}
+Choose the cohort $\mathcal C=\{i:N_i(0)\ge m\}$ before drawing future
+queries, and let $k=|\mathcal C|$. If $p$ is its fraction of the population,
+then, because all counts are below $A$,
+\[
+ D_0\le m(1-p)+Ap\le m+Ap,\qquad p\le kA/n.
+\]
+Since $D_0-m\ge w$, it follows that
+\begin{equation}\label{ua:eq:cohort}
+ k\ge nw/A^2.
+\end{equation}
+The cohort need not contain most agents, and its actual counts need not be
+equal. We start every selected auxiliary chain at the same $m$.
+
+We check the scalar hypotheses explicitly. The chosen constants give
+$w/D_0\le a/\sqrt{c_0}<10^{-3}$. Uniformly eventually,
+\[
+ D_0/2\le m<D_0<A,\qquad m\ge(c_0/2)\ell,
+ \qquad \delta=d-m\in[2w,2w+1]\subset[0,3w].
+\]
+In particular,
+\[
+ \delta\le3\sqrt2a\sqrt{m\ell}<(e/20)\sqrt{m\ell}.
+\]
+Also $1\le d<n$, $(A-1)^2\le nd$ and $D_0\le d$ eventually.
+Thus Lemma~\ref{ua:lem:escape} gives $q_H(m)\ge n^{-1/4}$, and the exact
+comparison in Lemma~\ref{ua:lem:witness} is legal. With the observed first
+exit from maximum below $A$ and norm at most $d$, that lemma and
+\eqref{ua:eq:cohort} give
+\[
+ \PP(\sigma>H)\le\frac1{1+kq_H(m)}
+ \le\frac1{1+n^{3/4}w/A^2}.
+\]
+The complete entering update is retained, including overshoots and
+simultaneous exits. A norm-first exit is desired progress, not an error
+term discarded from the rare success estimate.
+Finally $m\ge D_0/2$ and $m\le D_0$ imply \eqref{ua:eq:highH}.
+\end{proof}

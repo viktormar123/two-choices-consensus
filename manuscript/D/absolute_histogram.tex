@@ -1,0 +1,332 @@
+\section{An absolute diversity curve during takeover}
+\label{div:hist:section}
+
+The useful coordinate is the observed fraction of agents outside a
+selected label. It need not be a deterministic function of time.
+We first prove a finite comparison which keeps all changes of rival
+labels and all returns to the minority. The selected-entry input is
+used only afterward, to bound their number.
+
+Fix initial counts \(1\le c_i\le M\), with \(\sum_i c_i=n\), and put
+\begin{equation}
+ F_r(x)=\sum_i\PP\{\Bin(c_i,x)\ge r\},\qquad
+ F_1(x)=\sum_i[1-(1-x)^{c_i}],\qquad 0\le x\le1.
+ \label{div:hist:curve}
+\end{equation}
+These sums include every initial label, including whichever label is
+later selected. The reference groups have sizes at most \(M\);
+actual groups need not satisfy that bound.
+
+\begin{aplemma}[Finite adapted diversity comparison]
+\label{div:hist:finite}
+Let \(n\ge2\), let \(t_0\) be an almost surely finite observed stopping
+time, and choose an \(\Fil_{t_0}\)-measurable label \(I\) present at
+that time. Write
+\[
+ J_0=N_I(t_0),\qquad m_t=n-N_I(t),\qquad x_t=m_t/n
+ \quad(t\ge t_0).
+\]
+Let \(V_{\rm pre}\) be the total number of nontrivial physical-agent
+label changes in the rows ending at times \(1,\ldots,t_0\).
+For \(t\ge t_0\), let \(V_{\rm post}(t)\) count changes in the rows
+ending at \(t_0+1,\ldots,t\) whose new label is a rival of \(I\).
+Thus it counts both arrivals from \(I\) and changes between two
+different rival labels. Set
+\[
+ b_n=4\sqrt{n\log n}+1.
+\]
+There is an extension of the probability space preserving the actual
+population law and an event \(\mathcal C\) with
+\[
+ \PP(\mathcal C^c\mid\Fil_{t_0})\le4M n^{-30}
+\]
+such that, simultaneously at every \(t\ge t_0\) for which \(I\) is
+present,
+\begin{equation}
+ \left|K(t)-1-F_1(x_t)\right|
+ \le 2V_{\rm pre}+3V_{\rm post}(t)+2J_0+2M b_n.
+ \label{div:hist:finite-bound}
+\end{equation}
+In particular, for any deterministic integer \(H\ge0\), on
+\(\mathcal C\) and the event that \(I\) is present throughout
+\([t_0,t_0+H]\),
+\[
+ \sup_{t_0\le t\le t_0+H}|K(t)-1-F_1(x_t)|
+ \le2V_{\rm pre}+3V_{\rm post}(t_0+H)+2J_0+2M b_n.
+\]
+The conditional error is independent of \(H\). Neither the event that
+\(I\) remains present nor a future value of \(x_t\) is imposed on any
+transition law in the construction.
+\end{aplemma}
+
+\begin{proof}
+\emph{Physical holders and hidden marks.}
+Condition on the entire observed history through \(t_0\), including
+the labels of the individual agents. Let \(S_0\) be the physical
+agents outside \(I\) then, so \(|S_0|=m_0=n-J_0\). Group those agents
+by their original, time-zero labels, rather than by their labels at
+\(t_0\). The resulting sizes \(d_i\) satisfy
+\begin{equation}
+ 0\le d_i\le c_i\le M,\qquad
+ \sum_i d_i=m_0,\qquad \sum_i(c_i-d_i)=J_0.
+ \label{div:hist:initial-subset}
+\end{equation}
+Give each \(v\in S_0\) an independent hidden
+\(\operatorname{Uniform}(0,1)\) mark \(U_v\), independent of the
+observed past. Put \(z_{t_0}=1\) and recursively set
+\begin{equation}
+ z_{t+1}=z_t r_q(m_t),\qquad
+ r_q(m)=1-(1-m/n)^q.
+ \label{div:hist:threshold}
+\end{equation}
+Call \(v\) active at time \(t\) when \(U_v\le z_t\).
+
+A current minority holder remains outside \(I\) in the next row
+exactly when its panel is not unanimously \(I\). Its probability is
+\(r_q(m_t)\), independently across updaters conditional on the old
+state. For each active holder generate this membership bit by the
+test \(U_v\le z_{t+1}\). Conditional on retaining minority membership,
+draw its new rival label from the true conditional updater law, using
+fresh randomness. If membership is lost, its new label is \(I\).
+Every nonactive updater uses its true row law with fresh randomness.
+Conditional laws on events of probability zero are simply unused.
+
+Here the active set is itself observable from the physical-agent
+history: it consists precisely of the agents in \(S_0\) that have
+never joined \(I\) since \(t_0\). Given that history, its active
+marks are independent uniforms on \([0,z_t]\). This assertion holds
+initially. In the next row the threshold is determined by the old
+state, so the tests are independent Bernoulli bits with the required
+parameter. The subsequent conditional label draws reveal no further
+location of an active mark within its retained interval. After the
+entire new row is observed, the retained marks are consequently
+independent uniforms on \([0,z_{t+1}]\), proving the induction.
+The same reasoning permits retention of the full sampling history:
+conditional on the chosen output, the corresponding panel can be
+drawn with its true conditional law and fresh randomness.
+
+This constructs the exact actual population, with its independent
+updaters in each conditional row. A deleted mark is never used again,
+even if that physical agent later acquires a rival label. Such a
+returning agent is nonactive. At \(z_t=0\) there are no active marks
+almost surely and fresh actual rows suffice. The cases \(m_t=0\)
+and \(m_t=n\) give membership probabilities zero and one,
+respectively, without any division by zero. The original marks are
+independent, but an adapted future threshold need not be independent
+of them.
+
+\emph{A deterministic discrepancy budget.}
+For \(0\le z\le1\), define
+\[
+ G_i(z)=\#\{v\in S_0:\text{original label of }v\text{ is }i,\
+                                      U_v\le z\},\qquad
+ G_r^{\rm tail}(z)=\sum_i\ind_{\{G_i(z)\ge r\}}.
+\]
+At actual time \(t\), the active set has group vector \(G_i(z_t)\).
+It is a subset of the actual minority. Every nonactive minority
+holder has acquired a rival label after \(t_0\). Every active holder
+whose current label differs from its original label was either
+already changed at \(t_0\), or acquired a different rival label
+afterward. These current discrepancies can be charged to distinct
+physical holders and hence to at most
+\(V_{\rm pre}+V_{\rm post}(t)\) changes. Comparing count vectors,
+with the actual rival count set to zero in coordinate \(I\), gives
+\begin{align}
+ \sum_i\left|N_i(t)\ind_{\{i\ne I\}}-G_i(z_t)\right|
+       &\le2\{V_{\rm pre}+V_{\rm post}(t)\},\notag\\
+ 0\le m_t-\sum_iG_i(z_t)&\le V_{\rm post}(t).
+ \label{div:hist:discrepancy}
+\end{align}
+A wrong label costs at most two count units; an extra minority
+holder costs one. Original holders of \(I\) which lie outside \(I\)
+at \(t_0\) are already included in the pre-entry discrepancy, so
+there is no omitted selected-label coordinate.
+
+For any two nonnegative integer vectors \(a_i,b_i\),
+\begin{equation}
+ \sum_{r\ge1}\left|
+       \sum_i\ind_{\{a_i\ge r\}}-\sum_i\ind_{\{b_i\ge r\}}
+                    \right|
+ \le\sum_i|a_i-b_i|.
+ \label{div:hist:tails}
+\end{equation}
+Indeed each coordinate's two tail-indicator sequences disagree at
+exactly \(|a_i-b_i|\) levels. Thus the first line of
+\eqref{div:hist:discrepancy} controls all actual tail counts,
+including actual groups larger than \(M\).
+
+\emph{Concentration before choosing the random threshold.}
+For a deterministic \(z\), the indicators
+\(\ind_{\{G_i(z)\ge r\}}\) are independent over original groups,
+conditionally on \(\Fil_{t_0}\), and their mean sum is
+\[
+ F_r^d(z)=\sum_i\PP\{\Bin(d_i,z)\ge r\}.
+\]
+These curves are increasing and \(n\)-Lipschitz. For \(1\le r\le d_i\),
+the derivative of the individual tail is
+\[
+ d_i\PP\{\Bin(d_i-1,z)=r-1\}\le d_i;
+\]
+the other terms have derivative zero. Use the grid
+\(\{l/n^2:0\le l\le n^2\}\). Hoeffding's inequality with deviation
+\(4\sqrt{n\log n}\) has error at most \(2n^{-32}\) for each
+\(r\le M\) and each grid point. There are at most \(2n^2\) grid
+points. Monotonicity brackets any intermediate \(z\) between its
+neighbors, whose means differ by at most \(1/n\). Therefore,
+conditionally on the observed past, with failure at most \(4Mn^{-30}\),
+\begin{equation}
+ \max_{1\le r\le M}\sup_{0\le z\le1}
+        |G_r^{\rm tail}(z)-F_r^d(z)|\le b_n.
+ \label{div:hist:uniform}
+\end{equation}
+For \(r>M\) both quantities are identically zero. Call this event
+\(\mathcal C\). In particular, on \(\mathcal C\), simultaneously
+for all \(z\),
+\begin{equation}
+ \sum_{r\ge1}|G_r^{\rm tail}(z)-F_r^d(z)|\le M b_n,
+ \qquad
+ \left|\sum_iG_i(z)-m_0z\right|\le M b_n.
+ \label{div:hist:mass-concentration}
+\end{equation}
+The second inequality follows by summing the tail counts and their
+means. This single event is uniform in the threshold and so can be
+evaluated at every adapted \(z_t\), with no union over time and no
+conditioning on a future threshold.
+
+\emph{Returning to the actual minority fraction.}
+Because \(d_i\le c_i\), the reference tail differences are all
+nonnegative. Summing them gives their expected mass difference:
+\begin{equation}
+ \sum_{r\ge1}|F_r^d(z)-F_r(z)|=J_0z\le J_0.
+ \label{div:hist:removed}
+\end{equation}
+Likewise monotonicity in the parameter implies
+\begin{equation}
+ \sum_{r\ge1}|F_r(z)-F_r(x)|=n|z-x|.
+ \label{div:hist:parameter}
+\end{equation}
+The mass part of \eqref{div:hist:discrepancy} and
+\eqref{div:hist:mass-concentration}, with \(m_0=n-J_0\), give
+\[
+ n|z_t-x_t|\le J_0+M b_n+V_{\rm post}(t).
+\]
+Write \(A_r(t)=\sum_{i\ne I}\ind_{\{N_i(t)\ge r\}}\).
+Combining the four comparisons
+\(A_r(t)\), \(G_r^{\rm tail}(z_t)\), \(F_r^d(z_t)\),
+\(F_r(z_t)\), and \(F_r(x_t)\) yields
+\[
+ \sum_{r\ge1}|A_r(t)-F_r(x_t)|
+ \le2V_{\rm pre}+3V_{\rm post}(t)+2J_0+2M b_n.
+\]
+If \(I\) is present, \(A_1(t)=K(t)-1\), which proves
+\eqref{div:hist:finite-bound}. Taking a supremum uses only the
+monotonicity of the acquisition count \(V_{\rm post}\).
+\end{proof}
+
+\subsection{The acquisition budgets supplied by observed entry}
+
+\begin{apcorollary}[Absolute diversity approximation]
+\label{div:hist:absolute}
+Assume the selected-entry contract of Proposition~\ref{div:entry}.
+For every fixed \(q\ge2\) and fixed initial cap \(M\), uniformly over
+the admissible initial profiles,
+\begin{equation}
+ \sup_{t_0\le t\le T}
+ \left|K(t)-1-\sum_i[1-(1-x_t)^{c_i}]\right|
+       =O_{\PP}(n/\ell^{q-1}),\qquad
+ x_t=\frac{n-N_I(t)}n.
+ \label{div:hist:absolute-bound}
+\end{equation}
+This is an absolute error estimate in the actual remaining-mass
+coordinate. It is not a relative estimate near extinction.
+\end{apcorollary}
+
+\begin{proof}
+Use \(L,B,d,Q\) from Proposition~\ref{div:entry}, and put
+\(H_{\rm pre}=\lceil C_*a\rceil\).
+At any old state the conditional expected number of physical changes
+in the next full row is exactly
+\begin{equation}
+ \sum_i(n-N_i)(N_i/n)^q
+       \le\frac{nD}{N},\qquad D=\frac1n\sum_iN_i^q.
+ \label{div:hist:pre-rate}
+\end{equation}
+Stop the pre-entry count at the first of \(t_0\), \(H_{\rm pre}\)
+and a strict norm exit \(D>d\). Every active old state satisfies
+\(D\le d\); the entire exit row is counted. Conditional expectation
+therefore bounds this stopped count by \(ndH_{\rm pre}/N\).
+On the high-probability entry event it equals \(V_{\rm pre}\).
+Markov's inequality, followed by payment of the entry exception,
+gives
+\begin{equation}
+ V_{\rm pre}=O_{\PP}(n/\ell^b),\qquad b=q-1.
+ \label{div:hist:pre-budget}
+\end{equation}
+
+After \(t_0\), stop the rival-acquisition count at the earlier of
+\(Q\) further rows and the first rival-cap exit at
+\(\Lambda=2B\), including that full entering row. If the cap is
+already violated at entry, the stopped count is zero. Otherwise
+every active old state has all rivals below \(\Lambda\), so
+\begin{align}
+ \E[\text{next rival acquisitions}\mid\Fil_t]
+   &=\sum_{i\ne I}(n-N_i)(N_i/n)^q\notag\\
+   &\le\frac1N\sum_{i\ne I}N_i^q
+    \le\frac{\Lambda^b m_t}{N}
+    \le\frac{n\Lambda^b}{N}.
+ \label{div:hist:post-rate}
+\end{align}
+Its stopped expectation, conditionally on the observed entry history,
+is at most \(n\Lambda^bQ/N\). No future cap or winning event is used
+in this conditional calculation.
+
+For \(q=2\), the particular values in Proposition~\ref{div:entry}
+give
+\[
+ \frac{n\Lambda^bQ}{N}=2B Q
+       =O(n/\ell^3).
+\]
+For fixed \(q\ge3\), those different threshold and horizon values give
+\[
+ \frac{n\Lambda^bQ}{N}
+  =O\!\left(n(B/L)^b+
+              \frac{nB^b(\ell+1)}{N}\right)
+  =O(n/\ell^{12b}).
+\]
+The ceiling term and the second summand are smaller than the first
+for large \(n\). On the paid entry/cap/completion event this stopped
+count bounds every acquisition through \(T\), and hence
+\begin{equation}
+ \sup_{t_0\le t\le T}V_{\rm post}(t)=
+ \begin{cases}
+ O_{\PP}(n/\ell^3),&q=2,\\
+ O_{\PP}(n/\ell^{12b}),&q\ge3.
+ \end{cases}
+ \label{div:hist:post-budget}
+\end{equation}
+These bounds use the actual \(q\)-dependent acquisition probability
+and completion horizon.
+
+The same entry contract gives \(J_0\le(dn)^{1/q}\), and makes \(I\)
+the winner with probability tending to one. Since absent labels
+cannot return, \(I\) is present throughout \([t_0,T]\) on that
+event. For fixed \(q,M\),
+\[
+ (dn)^{1/q}+\sqrt{n\log n}=o(n/\ell^b).
+\]
+Apply Lemma~\ref{div:hist:finite} on this interval, integrate its
+conditional concentration error, and use
+\eqref{div:hist:pre-budget}--\eqref{div:hist:post-budget}.
+All excluded entry, cap and completion events have probability
+tending to zero uniformly by the assumed contract. This proves
+\eqref{div:hist:absolute-bound}.
+\end{proof}
+
+The finite mark argument has not made the actual opinion counts
+independent binomials. Its independent variables label physical
+holders in a reference construction, and every incorrect label or
+new minority holder is explicitly charged. The approximation alone
+does not give a terminal law or an estimate after division by a
+vanishing minority mass. Its use in the remaining-time argument
+will be at an observed crossing with minority mass bounded below
+by a positive fraction of \(n\).

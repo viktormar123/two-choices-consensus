@@ -1,0 +1,16 @@
+# Lean
+lean/.lake/
+# LaTeX / tectonic intermediates
+*.aux
+*.bbl
+*.blg
+*.log
+!report/experiments/*.log
+!research/results/*.log
+*.out
+*.toc
+_minted*/
+# Python
+__pycache__/
+*.pyc
+.DS_Store

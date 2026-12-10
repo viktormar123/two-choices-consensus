@@ -1,0 +1,53 @@
+\section{Leading moments and worst-case quantiles}\label{sec:moments}
+
+\subsection{Restarts after the uniform sharp bound}
+The all-state probability bound of Theorem~\ref{thm:sharp} already
+controls exceptionally long runs. Apply it with \(\varepsilon=1\),
+write \(\gamma=\gamma_1>0\), and set
+\[
+ a_n=n/\ell,\qquad H_n=\lceil(\kappa+1)a_n\rceil,\qquad
+ k_0=\lceil1/(2\gamma)\rceil,\qquad C_0=k_0(\kappa+2).
+\]
+At each deterministic multiple of \(H_n\), conditional on the full
+current state and nonabsorption, the same theorem applies to the
+remaining time. Thus \(\sup_c\PP_c(T>k_0H_n)\le n^{-k_0\gamma}
+\le n^{-1/2}\). Since \(a_n\ge1\) eventually, the larger integer
+block length gives
+\begin{equation}\label{ua:eq:block}
+ L_n=\lceil C_0n/\ell\rceil\ge k_0H_n,\qquad
+ \sup_{c\in\mathcal C_n}\PP_c(T>L_n)\le n^{-1/2}.
+\end{equation}
+Restarting at multiples of \(L_n\) now yields, for every integer \(k\ge0\),
+\begin{equation}\label{ua:eq:blocks}
+ \sup_{c\in\mathcal C_n}\PP_c(T>kL_n)\le n^{-k/2}.
+\end{equation}
+These conditional iterations use fresh future queries, not independence
+of the block outcomes. Given fixed \(r>0\), choose \(k\ge2r\) and
+absorb the ceiling in \(C_r\). This proves Proposition~\ref{thm:uniform}.
+Summing the block tails also gives
+\[
+ \sup_c\E_c[T]\le\frac{L_n}{1-n^{-1/2}}=O(n/\ell).
+\]
+Only the uniform probability assertion of the already proved sharp
+theorem is used here. Its proof uses the progress step
+\ref{ua:prop:high} and finite completion, not these restart tails.
+
+\subsection{Diffuse attainment and moment convergence}
+
+First, Theorem~\ref{thm:diffuse} follows in probability by combining
+the uniform sharp upper bound of Theorem~\ref{thm:sharp} with
+\eqref{lb:diffuse-early} at $q=2$ and $L_n=\lceil\ell^3\rceil$.
+For each prescribed $M_n=o(\ell)$ and $0<\varepsilon<\kappa$, it bounds the chance that
+any label reaches $L_n$ before $(\kappa-\varepsilon)n/\ell$.
+Consensus requires such a hit, so both bounds are uniform over the
+stated envelope. Section~\ref{ub:moments} supplies the moment deduction.
+
+Apply the leading-scale deductions of Section~\ref{ub:moments} with
+$q=2$, $a_n=n/\ell$ and $C_2=\kappa$.
+Theorem~\ref{thm:sharp} supplies the uniform upper bound, and the
+preceding paragraph supplies uniform convergence over each prescribed
+diffuse envelope. Estimate~\eqref{ua:eq:blocks} supplies the uniform
+tails required there, since $L_n/a_n\le C_0+1$ eventually.
+Thus the diffuse positive moments, the uniform positive-part moments
+and Corollary~\ref{thm:expectation} follow, including fixed quantiles.
+These are leading-scale moments; no finer centered moment law follows.

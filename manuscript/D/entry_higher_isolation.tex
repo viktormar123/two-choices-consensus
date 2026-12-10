@@ -1,0 +1,641 @@
+\section{An isolated first large opinion for fixed \texorpdfstring{$q\ge3$}{q>=3}}
+\label{div:entryq:section}
+A leading first-support time does not identify the opinion that reaches
+that support. Here we obtain the additional separation needed by the
+histogram argument. The proof compares the actual first crossing with
+independent reference arrivals on the same operational clock. It then
+shows that no other reference can yet support a large actual rival.
+All population comparisons include the complete crossing row.
+
+Throughout this section $q\ge3$ and the initial cap $M\ge1$ are fixed.
+There are $k$ initial labels, with $1\le c_i\le M$ and $\sum_i c_i=n$.
+Set
+\begin{equation}
+ B=\lceil\ell^4\rceil,\quad L=\lceil\ell^{16}\rceil,\quad
+ d_0=\frac1n\sum_i c_i^q,\quad d=M^b+1,\quad
+ \tau=\inf\{t:\max_iN_i(t)\ge L\}.
+ \label{div:entryq:parameters}
+\end{equation}
+Thus $d_0\le M^b$, and eventually $M<B<L<n$.
+We retain all original label indices after extinction.
+
+\begin{aptheorem}[Observed isolated entry]
+\label{div:entryq:theorem}
+For every fixed $C_*>C_q$, uniformly over the displayed initial
+profiles, the following event has probability tending to one.
+With $H=\lceil C_*a\rceil$, the actual first crossing satisfies
+\begin{gather}
+ \tau\le H,\qquad \max_{0\le t\le\tau}D_t\le d,
+ \label{div:entryq:entrybulk}\\
+ \text{exactly one label }I\text{ has }N_I(\tau)\ge L,
+ \qquad \max_{i\ne I}N_i(\tau)<B,\qquad
+ L\le N_I(\tau)\le(dn)^{1/q}.
+ \label{div:entryq:entryisolated}
+\end{gather}
+The selected label is the observed maximizer at $\tau$, with any fixed
+deterministic tie rule. This theorem makes no post-entry completion
+assertion; that assertion is proved separately from the observed state.
+\end{aptheorem}
+
+\subsection{The exact main-time inputs}
+For integers $1\le j<R$ let
+\[
+ S_{j,R}=\sum_{v=j}^{R-1}\frac{E_v}{v^q},\qquad
+ F_{j,R}(u)=\PP(S_{j,R}\le u),
+\]
+where the $E_v$ are independent unit exponentials. These are finite
+hitting sums. We use the following previously proved results.
+
+\paragraph{Operational envelope.}
+Lemma~\ref{df:envelope} constructs independent autonomous birth paths $Y_i$
+with rates $j^q/N$, initial values $c_i$, and absorption at any prescribed
+finite cap, here $L$. On the same probability space it constructs the
+actual population and a common operational clock $U_t$ such that
+\begin{equation}
+ \min\{L,N_i(t)\}\le Y_i(U_t),\qquad
+ t\le U_t\le\theta_Lt\quad(0\le t\le\tau),
+ \label{div:entryq:envelope}
+\end{equation}
+where
+\[
+ \theta_L=\chi(((L-1)/n)^b),\qquad
+ \chi(z)=\frac{-\log(1-z)}z,\quad\chi(0)=1.
+\]
+For the lower bound on $U_t$, the same construction gives the row increment
+\eqref{df:clockstep},
+\[
+ \chi\left(\sum_i(N_i(t)/n)^q\right)\ge1.
+\]
+The clock is adapted to the joint Poisson-measure filtration and the
+entire row entering $\tau$ is included. Independence concerns the
+whole autonomous paths, not their values at the random $U_t$.
+The construction accepts actual label-$i$ proposals at height
+$N_i(t)^q/N$ on an old-state operational interval. We also use that
+explicit construction below for a local Yule bound.
+
+\paragraph{Finite categorical witnesses.}
+Lemma~\ref{se:witness} and its proof apply to the monotone scalar kernel
+\begin{equation}
+ K_{d,L}(j)=\min\left\{L,
+   \Bin(n-j,j^q/n^q)+\Bin(j,1-d/N+j^q/n^q)\right\},
+ \qquad 1\le j<L,
+ \label{div:entryq:kernel}
+\end{equation}
+with independent binomials and absorbing endpoints 0 and $L$.
+Its probabilities are legal for large $n$, because $d<N$ and
+$(L-1)^q\le nd$.
+For clarity, the heterogeneous conclusion of that proof is
+\begin{equation}
+ \PP(\tau>H)\le
+       \prod_{i=1}^k(1-p_H(c_i))+\beta_H,
+ \qquad
+ \beta_H=\PP\left(\max_{t\le H}D_{t\wedge\tau}>d\right),
+ \label{div:entryq:witness}
+\end{equation}
+where $p_H(j)$ is the $K_{d,L}$ probability of hitting $L$ by row $H$.
+Indeed its exact backward-product initial value is
+$\prod_i(1-p_H(c_i))$, before the common-lower-bound simplification in
+the displayed statement of that lemma. The construction couples
+conditionally uniform CDF jitters to each actual row, uses the
+conditional decreasing categorical-product inequality, and switches
+to independent scalar continuations only \emph{after} the complete
+first support or concentration exit row. It does not assert that
+actual label paths are independent. A simultaneous support and
+concentration exit is already a support success.
+
+\paragraph{Leading finite scalar tail.}
+Lemma~\ref{sc:log-tail}, specifically \eqref{sc:log-tail-uniform}, gives, uniformly for $1\le j\le M$ and $c$ in
+compact positive intervals,
+\begin{equation}
+ \frac1\ell\log F_{j,B}(c/\ell^b)
+ \longrightarrow g(c):=-\left(\frac{C_q}{c}\right)^{1/b}.
+ \label{div:entryq:leadinginput}
+\end{equation}
+We use its stated target $B=\lceil\ell^4\rceil$; the transfer to $L$
+and the derivative precision are proved below. Neither this leading
+estimate nor the unadjusted scalar total-variation estimate in the
+main-time argument is used as a fine population approximation.
+
+\subsection{A constant concentration bound through the full first crossing}
+\begin{aplemma}[Bounded-profile bulk]
+\label{div:entryq:bulk}
+For every fixed $C_*>0$ and $H=\lceil C_*a\rceil$, there is a
+constant $C_{\mathrm b}$ depending only on $q,M,C_*$ such that, for
+every fixed $R>0$ and all sufficiently large $n$,
+\begin{equation}
+ \PP\left\{\max_{t\le H}(D_{t\wedge\tau}-d_0)
+                     >C_{\mathrm b}\ell^{-b}\right\}\le n^{-R}.
+ \label{div:entryq:bulkrate}
+\end{equation}
+In particular $\beta_H\le n^{-R}$ eventually. All assertions are
+uniform over the initial profiles.
+\end{aplemma}
+\begin{proof}
+Choose a fixed integer
+\[
+ J>M+1+\frac{16q}{b}.
+\]
+On label $i$'s Poisson measure from the operational-envelope construction,
+construct a Yule process $Z_i$, started at $c_i$, with per-capita
+operational rate $J^b/N$. Before that actual label first reaches $J$,
+its proposal rate is at most $J^b Z_i/N$ whenever its count is below
+$Z_i$. Every actual proposal is then accepted by this increasing Yule
+process until the relevant boundary; departures only reduce actual
+counts. Induction gives domination through the full first-$J$ row,
+including when it coincides with the global first-$L$ row. The $Z_i$
+are autonomous functions of their distinct Poisson measures and hence
+independent as paths. This does not condition them on bulk survival.
+
+Evaluate them at the deterministic time $\theta_LH$, and put
+\[
+ \eta=J^b\theta_LH/N=\Theta(\ell^{-b}),\qquad
+ Z_+=\sum_i\ind_{\{Z_i(\theta_LH)>c_i\}},\qquad
+ Z_J=\sum_i\ind_{\{Z_i(\theta_LH)\ge J\}}.
+\]
+A Yule process started at $c$ at this time is the sum of $c$
+independent geometric variables of success probability $e^{-\eta}$,
+on $\{1,2,\ldots\}$. In particular
+\begin{equation}
+ \E Z_+\le n\eta,\qquad
+ \E Z_J\le C_{M,J}n\eta^{J-M}.
+ \label{div:entryq:yulemeans}
+\end{equation}
+For the second inequality, its mass at $v\ge c$ is
+$\binom{v-1}{c-1}e^{-c\eta}(1-e^{-\eta})^{v-c}$.
+For $\eta\le1/2$, summing from $v=J$ and bounding the remaining
+polynomially weighted geometric series gives
+$C_{M,J}\eta^{J-c}\le C_{M,J}\eta^{J-M}$.
+
+In an old row before $\tau$, the incoming count of each label is
+bounded by $\Bin(n,(L/n)^q)$. A union bound over labels and the first
+$H$ old rows gives
+\begin{equation}
+ \PP\{\text{some such incoming count is at least }L\}
+ \le nH\left(\frac{eL^b}{N}\right)^L.
+ \label{div:entryq:overshoot}
+\end{equation}
+Off this event every count through $t\wedge\tau$, $t\le H$, is
+less than $2L$. A label that has never reached $J$ has a positive
+contribution to $N_i^q-c_i^q$ only if $Z_i(\theta_LH)>c_i$, and
+its positive contribution is at most $J^q$. A label that has reached
+$J$ has $Z_i(\theta_LH)\ge J$ and contributes at most $(2L)^q$.
+Discarding negative contributions yields the simultaneous pathwise bound
+\begin{equation}
+ \max_{t\le H}(D_{t\wedge\tau}-d_0)
+       \le\frac{J^qZ_++(2L)^qZ_J}{n}.
+ \label{div:entryq:bulkpath}
+\end{equation}
+
+Each of $Z_+,Z_J$ is a sum of independent Bernoulli variables; these
+two sums need not be independent of one another. The exponential
+Bernoulli bound gives
+$\PP(Z_+\ge2n\eta)\le\exp(-(2\log2-1)n\eta)$.
+Set $v_n=n\eta/(2L)^q$. The choice of $J$ implies
+$(2L)^q\eta^{J-M-1}\to0$, so eventually
+$\E Z_J\le e^{-2}v_n$. Therefore
+\[
+ \PP(Z_J\ge v_n)\le(e\E Z_J/v_n)^{v_n}\le e^{-v_n}.
+\]
+Both $n\eta$ and $v_n$ are $n$ divided by fixed powers of $\ell$.
+The error in \eqref{div:entryq:overshoot} is also smaller than every
+fixed inverse power of $n$. On the complementary event,
+\eqref{div:entryq:bulkpath} is at most $(2J^q+1)\eta$.
+This proves \eqref{div:entryq:bulkrate}. Since $d-d_0\ge1$ and
+$\ell^{-b}\to0$, it also proves the assertion about $\beta_H$.
+\end{proof}
+
+\subsection{A scalar comparison precise enough to sum over all labels}
+\begin{aplemma}[Adjusted scalar comparison]
+\label{div:entryq:scalar}
+Let $H\ge1$ be an integer, $u=H/N$, and $\alpha=1-L/n$.
+Uniformly for $1\le j\le M$,
+\begin{equation}
+ p_H(j)\ge r_L(u)F_{j,L}(u)-\epsilon_H,
+ \label{div:entryq:scalarlower}
+\end{equation}
+where one can take
+\begin{gather}
+ \epsilon_H=C_d H L^{2q}/N^2,\qquad
+ r_L(u)=\alpha^{L-1}
+       \exp\{-dR_q(\alpha u)/\alpha\},\notag\\
+ R_q(t)=\frac{b}{q-2}t^{(q-2)/b}+t.
+ \label{div:entryq:scalarerrors}
+\end{gather}
+For $u$ in a fixed compact positive multiple of $\ell^{-b}$,
+$r_L(u)\to1$ and $k\epsilon_H\to0$.
+\end{aplemma}
+\begin{proof}
+At state $j<L$, write the uncapped row as $j+I-E$, with independent
+incoming and departing binomials. Their exact means are
+\begin{equation}
+ \lambda_j=(1-j/n)j^q/N,\qquad
+ \mu_j=j(d/N-j^q/n^q).
+ \label{div:entryq:adjustedrates}
+\end{equation}
+Compare the scalar row to the finite continuous-time birth--death chain
+with these rates, absorbed at 0 and $L$.
+The total rate is at most $\Lambda=(1+d)L^q/N=o(1)$.
+The Bernoulli elementary-event count $V=I+E$ satisfies
+$\PP(V\ge2)\le\E[V(V-1)]/2\le\Lambda^2/2$.
+Moreover the zero-event probability differs from $1-\E V$ by at
+most $\Lambda^2/2$, and the probability of exactly one elementary
+event of a specified type differs from that type's mean by at most
+$\Lambda^2$.
+Thus comparison with the exact one-event Euler row costs
+$O_d(L^{2q}/N^2)$ in total variation. For the continuous-time generator $\mathcal L$, put
+$Q=I+\mathcal L/\Lambda$. Uniformization gives the time-one kernel
+$e^{-\Lambda}\sum_{r\ge0}\Lambda^rQ^r/r!$, whereas its Euler row
+is $(1-\Lambda)I+\Lambda Q$. The differences of the zero and one
+Poisson weights and the mass of $r\ge2$ are $O(\Lambda^2)$, proving
+the same row bound. Capping is a pushforward, so full overshoots
+cannot increase the error. Sequential coupling through $H$ rows gives
+error at most $\epsilon_H$. Because $L$ is absorbing, a continuous
+hit between integer observations is visible at row $H$.
+
+It matters that \eqref{div:entryq:adjustedrates} are the exact
+Bernoulli means. Comparison instead with the unadjusted rates
+$j^q/N,dj/N$ introduces a term $j^{q+1}/n^q$; its $H$-row error
+cannot be summed over $n$ labels at the precision used below.
+
+The adjusted chain dominates the finite nearest-neighbor chain with
+birth rates $\alpha j^q/N$ and death rates $dj/N$.
+Indeed at equal states use nested birth clocks and nested death clocks;
+at unequal ordered states unit jumps cannot cross. Absorption at the
+endpoints preserves order. No monotonicity of a kill-on-first-death
+kernel is being assumed.
+
+Retain only paths of this lower chain whose next event at every level
+$j,\ldots,L-1$ is a birth. With independent unit exponentials their
+hit-by-$H$ probability is exactly
+\begin{equation}
+ \E\left[e^{-(d/\alpha)A_{j,L}}
+                 \ind_{\{S_{j,L}\le\alpha u\}}\right],
+ \qquad A_{j,L}=\sum_{v=j}^{L-1}\frac{E_v}{v^b}.
+ \label{div:entryq:nodeath}
+\end{equation}
+This follows by taking the holding times of the pure-birth chain of
+rates $\alpha v^q/N$ and paying its independent death hazard at
+each level. It includes their full finite holding times, not just a
+prescribed mean path.
+
+For every integer $m\ge1$ and $t>0$,
+\begin{equation}
+ \E[A_{j,L}\mid S_{j,L}\le t]
+       \le mt+\sum_{v>m}v^{1-q}.
+ \label{div:entryq:conditionaloccupation}
+\end{equation}
+The contribution of levels $v\le m$ is at most $mS_{j,L}$.
+For a remaining exponential $E_v$, the conditional probability of
+$S_{j,L}\le t$ given $E_v=x$ is decreasing in $x$.
+Its covariance with $x$ is therefore nonpositive: for independent
+copies $X,X'$, the product $(X-X')(f(X)-f(X'))$ is nonpositive.
+Consequently $\E[E_v\mid S_{j,L}\le t]\le\E E_v=1$.
+Summing gives \eqref{div:entryq:conditionaloccupation}, also if part
+of the level range is empty. Taking $m=\lceil t^{-1/b}\rceil$ and
+using $\sum_{v>m}v^{1-q}\le m^{2-q}/(q-2)$ bounds its right side
+by $R_q(t)$. Conditional Jensen in \eqref{div:entryq:nodeath} then
+gives at least
+$F_{j,L}(\alpha u)\exp\{-dR_q(\alpha u)/\alpha\}$.
+
+Finally, scaling all $L-j$ nonnegative holding-time coordinates by
+$\alpha\le1$ shows
+\begin{equation}
+ F_{j,L}(\alpha u)\ge\alpha^{L-j}F_{j,L}(u)
+                      \ge\alpha^{L-1}F_{j,L}(u).
+ \label{div:entryq:simplex}
+\end{equation}
+The Jacobian gives the power and each exponential density increases
+under this scaling. This proves \eqref{div:entryq:scalarlower}.
+For $u\asymp\ell^{-b}$, $R_q(\alpha u)=O(\ell^{-(q-2)})=o(1)$
+and $-(L-1)\log\alpha=O(L^2/n)=o(1)$. Also $k\le n$ and
+\begin{equation}
+ k\epsilon_H\le C_d nHL^{2q}/N^2
+      =O\!\left(\frac{\ell^{32q-b}}{n^{q-2}}\right)=o(1).
+ \label{div:entryq:summederror}
+\end{equation}
+This proves both limits. No population path total-variation claim is made.
+\end{proof}
+
+Define the aggregate scalar intensity
+\begin{equation}
+ \Psi_n(u)=\sum_{i=1}^k F_{c_i,L}(u).
+ \label{div:entryq:intensity}
+\end{equation}
+For integer $H$ with $H/N\asymp\ell^{-b}$ and bounded above by a
+fixed multiple of $a$, the witness bound and the scalar lemma give
+\begin{equation}
+ \PP(\tau>H)\le
+       \exp\{-r_L(H/N)\Psi_n(H/N)+k\epsilon_H\}+\beta_H.
+ \label{div:entryq:voidupper}
+\end{equation}
+Here $\prod_i(1-p_H(c_i))\le\exp(-\sum_i p_H(c_i))$ and
+\eqref{div:entryq:scalarlower} is summed, even if an individual lower
+bound is negative. The bulk error is paid once, outside the product.
+In the other direction, the exact envelope yields
+\begin{equation}
+ \PP(\tau>H)\ge
+        \prod_{i=1}^k\bigl(1-F_{c_i,L}(\theta_LH/N)\bigr).
+ \label{div:entryq:voidlower}
+\end{equation}
+If every reference is below $L$ at deterministic time $\theta_LH$,
+an actual hit by $H$ is impossible. This is a pathwise implication of
+\eqref{div:entryq:envelope}, with no bulk condition.
+
+\subsection{Finite targets and the derivative on the fine clock}
+\begin{aplemma}[Cap comparison and fine intensity]
+\label{div:entryq:derivative}
+There is a unique $t_n>0$ such that $\Psi_n(t_n/N)=1$, for all
+sufficiently large $n$. Set
+\begin{equation}
+ \lambda_q=\frac1{bC_q},\qquad s_n=\frac{N}{\lambda_q\ell^q}.
+ \label{div:entryq:finescale}
+\end{equation}
+Uniformly over bounded profiles, $t_n/a\to C_q$ and, for $x$ in
+any fixed compact interval, with $u_x=(t_n+s_nx)/N$,
+\begin{gather}
+ \Psi_n(u_x)\longrightarrow e^x,\qquad
+ \max_iF_{c_i,L}(u_x)\longrightarrow0,
+ \label{div:entryq:fineintensity}\\
+ \frac{s_n}{N}F'_{j,L}(u_x)=(1+o(1))F_{j,L}(u_x)
+                \quad(1\le j\le M).
+ \label{div:entryq:individualderivative}
+\end{gather}
+\end{aplemma}
+\begin{proof}
+First transfer the leading estimate at $B$ to $L$. Couple the finite
+sums by the same prefix. The independent remaining tail has mean
+\[
+ m_{B,L}=\sum_{v=B}^{L-1}v^{-q}\le\frac1{b(B-1)^b}.
+\]
+For $u\asymp\ell^{-b}$ put
+$\delta_u=\sqrt{m_{B,L}u/B}$; eventually $0<\delta_u<u$.
+Markov's inequality for the tail and the simplex scaling for the
+$B-j$ prefix variables imply
+\begin{align}
+ F_{j,L}(u)
+ &\ge F_{j,B}(u-\delta_u)(1-m_{B,L}/\delta_u)\notag\\
+ &\ge F_{j,B}(u)(1-B\delta_u/u)(1-m_{B,L}/\delta_u).
+ \label{div:entryq:capcomparisonproof}
+\end{align}
+Both factors are positive eventually. Since $F_{j,L}\le F_{j,B}$,
+\begin{equation}
+ 0\le1-\frac{F_{j,L}(u)}{F_{j,B}(u)}
+    \le2\sqrt{Bm_{B,L}/u}
+    =O\bigl(\ell^{(7-3q)/2}\bigr)=o(1),
+ \label{div:entryq:capcomparison}
+\end{equation}
+uniformly for $j\le M$ and such $u$. Thus
+\begin{equation}
+ g_{n,j}(c):=\ell^{-1}\log F_{j,L}(c/\ell^b)
+       \longrightarrow g(c)
+ \label{div:entryq:leadingL}
+\end{equation}
+uniformly on compact positive intervals, simultaneously for $j\le M$.
+Since $n/M\le k\le n$ and $F_{1,L}\le F_{j,L}\le F_{M,L}$,
+\begin{equation}
+ \ell^{-1}\log\Psi_n(c/\ell^b)\longrightarrow1+g(c).
+ \label{div:entryq:aggregateleading}
+\end{equation}
+Each $F_{j,L}$ is continuous and strictly increasing from 0 to 1.
+Consequently $\Psi_n$ increases from 0 to $k>1$, proving existence
+and uniqueness of $t_n$. Since $1+g(c)$ changes sign at $C_q$,
+\eqref{div:entryq:aggregateleading} proves $t_n/a\to C_q$.
+
+We now justify derivatives without differentiating an error term.
+The finite vector of exponential holding times has density
+$\prod_{v=j}^{L-1}v^qe^{-v^qx_v}\ind_{\{x_v\ge0\}}$.
+Multiplying it by $\ind_{\{\sum x_v\le t\}}$ gives a jointly
+log-concave function of $(t,x)$. Pr\'ekopa's marginalization theorem
+\cite[Theorem 6, \S4, p.~342]{Prekopa1973} implies that $F_{j,L}(t)$
+is log-concave. One may first restrict $t$ to a bounded interval,
+apply that theorem, and then enlarge the interval; this avoids any
+whole-space integrability issue. Finite convolution shows that these
+CDFs are positive and continuously differentiable for $t>0$.
+The dimension may grow with $n$; the closure is applied separately
+to each finite vector.
+
+For a differentiable concave $f_n$ on an interval,
+\[
+ \frac{f_n(c+h)-f_n(c)}h\le f_n'(c)
+       \le\frac{f_n(c)-f_n(c-h)}h.
+\]
+If $f_n\to f$ compact-uniformly and $f$ is continuously
+differentiable, these bounds give
+$\sup|f_n'-f'|\le\omega_{f'}(h)+2\sup|f_n-f|/h$ on a smaller
+compact interval. First let $n\to\infty$, then $h\downarrow0$.
+Apply this to \eqref{div:entryq:leadingL}; the finite family of starts
+gives compact-uniform $g_{n,j}'\to g'$ for every $j\le M$.
+
+Write $n_j=\#\{i:c_i=j\}$ and
+$G_n(c)=\ell^{-1}\log\Psi_n(c/\ell^b)$. Exact differentiation gives
+\begin{equation}
+ G_n'(c)=\sum_{j=1}^M
+       \frac{n_jF_{j,L}(c/\ell^b)}{\Psi_n(c/\ell^b)}
+                 g_{n,j}'(c)\longrightarrow g'(c).
+ \label{div:entryq:mixture}
+\end{equation}
+The weights are nonnegative and sum to one. We have not presumed
+that their mixture $\Psi_n$ is log-concave or that the weights converge.
+In particular $g'(C_q)=\lambda_q$.
+
+Put $c_n=t_n/a$. For bounded $x$ the new leading coordinate is
+$c_n+x/(\lambda_q\ell)$. Integrating \eqref{div:entryq:mixture},
+using $\log\Psi_n(t_n/N)=0$, gives
+\[
+ \log\Psi_n(u_x)
+  =\ell\int_{c_n}^{c_n+x/(\lambda_q\ell)}G_n'(c)\,dc
+  \longrightarrow x
+\]
+uniformly on each compact $x$ interval. Moreover
+$F_{j,L}(u_x)=n^{-1+o(1)}$ uniformly over the finite start family,
+by \eqref{div:entryq:leadingL} and $c_n\to C_q$.
+These prove \eqref{div:entryq:fineintensity}. Finally,
+$F'_{j,L}(u)/F_{j,L}(u)=\ell^qg_{n,j}'(u\ell^b)$, so
+\eqref{div:entryq:finescale} and derivative convergence prove
+\eqref{div:entryq:individualderivative}.
+\end{proof}
+
+\subsection{Ordered reference and actual first times}
+On the exact envelope probability space write
+\begin{equation}
+ \sigma_{i,R}=N\sum_{v=c_i}^{R-1}\frac{E_{i,v}}{v^q}
+ \quad(R=B,L),\qquad
+ \sigma=\min_i\sigma_{i,L},\qquad I_* =\arg\min_i\sigma_{i,L}.
+ \label{div:entryq:referencetimes}
+\end{equation}
+All $E_{i,v}$ here are independent. The finite sums have continuous
+densities, so $I_*$ is almost surely unique. Equation
+\eqref{div:entryq:envelope} implies the pathwise order
+\begin{equation}
+ \sigma\le U_\tau\le\theta_L\tau,
+ \qquad \sigma/\theta_L\le\tau.
+ \label{div:entryq:orderedtimes}
+\end{equation}
+For each fixed $n$, $\tau$ is almost surely finite: at any actual
+state all agents can sample one specified present physical agent,
+an event of probability $n^{-nq}$ forcing consensus in that row.
+Iteration gives almost sure absorption, and therefore the finite
+support hit. The operational comparison may consequently be used at
+$\tau$ without an infinite-time convention.
+
+By independence and Lemma~\ref{div:entryq:derivative},
+\begin{equation}
+ \PP\bigl((\sigma-t_n)/s_n>x\bigr)
+       =\prod_i(1-F_{c_i,L}(u_x))\longrightarrow e^{-e^x}.
+ \label{div:entryq:referencecdf}
+\end{equation}
+Indeed the maximum summand tends to zero and their sum tends to $e^x$.
+The same limit holds for $(\tau-t_n)/s_n$ by
+\eqref{div:entryq:voidupper}--\eqref{div:entryq:voidlower}, at
+$H_x=\lfloor t_n+s_nx\rfloor$.
+Here Lemma~\ref{div:entryq:bulk} applies with any fixed upper horizon
+larger than $C_qa$, and \eqref{div:entryq:summederror} tends to zero.
+Integer rounding and the clock factor do not change the scalar intensity:
+\[
+ \theta_L-1=O((L/n)^b),\qquad
+ L(\theta_L-1)\to0,\qquad \frac{L}{Nu_x}\to0.
+\]
+For example simplex scaling gives
+$F_{j,L}(\gamma u)\le\gamma^{L-j}F_{j,L}(u)$ for $\gamma\ge1$,
+and the reverse bound in \eqref{div:entryq:simplex} for
+$0<\gamma\le1$. Apply these with the relative perturbations from
+$H_x/N$ and $\theta_LH_x/N$ to $u_x$. Thus both sides of the void
+sandwich converge to $e^{-e^x}$.
+
+We use a small coupling fact rather than equating marginal limits.
+If $X_n\le A_n$ almost surely and both converge in law to the same
+continuous distribution, then $A_n-X_n\to0$ in probability.
+To prove it, put both variables in a large compact interval at
+arbitrarily small tail cost. A gap exceeding $\varepsilon$ then
+crosses one of finitely many grid points of mesh less than
+$\varepsilon/2$. At each such point $z$ the crossing probability is
+exactly $\PP(X_n\le z)-\PP(A_n\le z)$, which tends to zero.
+Sum on the finite grid and enlarge the compact interval.
+
+Apply this fact to
+$X_n=(\sigma/\theta_L-t_n)/s_n$ and
+$A_n=(\tau-t_n)/s_n$. They have the same continuous limit because
+\[
+ (\theta_L-1)t_n/s_n=O(\ell(L/n)^b)\to0
+\]
+and $(\sigma-t_n)/s_n$ is tight. The pathwise order in
+\eqref{div:entryq:orderedtimes} therefore gives
+\begin{equation}
+ \frac{\tau-\sigma/\theta_L}{s_n}\pto0,
+ \qquad \frac{U_\tau-\sigma}{s_n}\pto0,
+ \qquad \frac{\tau-\sigma}{s_n}\pto0.
+ \label{div:entryq:timecloseness}
+\end{equation}
+For the middle assertion use
+$0\le U_\tau-\sigma\le\theta_L\tau-\sigma$;
+for the last also use the negligible clock rescaling.
+
+\subsection{Only early contenders require residual-tail control}
+Fix a window $K>0$ and $0<\varepsilon<1/3$, and put
+$H_K=t_n+(K+1)s_n$. The independent reference residual
+\[
+ R_i=\sigma_{i,L}-\sigma_{i,B}
+       =N\sum_{v=B}^{L-1}E_{i,v}/v^q
+\]
+is independent of its own $B$-arrival and has
+$\E R_i\le C(q)NB^{-b}$. The finite-cap comparison
+\eqref{div:entryq:capcomparison} and the fine intensity imply
+\begin{equation}
+ \sum_i\PP(\sigma_{i,B}\le H_K)\le C_K.
+ \label{div:entryq:earlycount}
+\end{equation}
+Consequently independence of each prefix and its tail, Markov's
+inequality, and a union bound give
+\begin{align}
+ &\PP\{\exists i:\sigma_{i,B}\le H_K,\ R_i>\varepsilon s_n\}\notag\\
+ &\hspace{12mm}\le
+       \frac{C_K C(q)NB^{-b}}{\varepsilon s_n}
+       =O_K(\ell^{4-3q}/\varepsilon)\longrightarrow0.
+ \label{div:entryq:residualpayment}
+\end{align}
+An all-label union bound on the unqualified ordinary residual tail
+would not give this estimate. Only the bounded expected number of
+early contenders is paid.
+
+For the reference near-pair estimate, set
+$Z_i=(\sigma_{i,L}-t_n)/s_n$ and $H_i(x)=\PP(Z_i\le x)$.
+By \eqref{div:entryq:fineintensity} and
+\eqref{div:entryq:individualderivative}, on every compact interval
+\[
+ \sum_iH_i(x)\le C_K,\qquad
+ \sum_iH_i'(x)\le C_K,
+\]
+with a suitably enlarged constant. Independence bounds the expected
+number of ordered pairs with $Z_i\in[-K,K]$ and
+$|Z_j-Z_i|\le3\varepsilon$ by
+\begin{align}
+ \sum_{i\ne j}\int_{-K}^K H_i'(x)
+     [H_j(x+3\varepsilon)-H_j(x-3\varepsilon)]\,dx
+ &\le C_K\varepsilon.
+ \label{div:entryq:pairpayment}
+\end{align}
+Indeed summing the bracket over $j$ costs at most
+$6\varepsilon\sup_{[-K-1,K+1]}\sum_jH_j'$; the remaining
+integral sums to at most $\sum_iH_i(K)$. If $\sigma_2$ is the second
+smallest $L$-arrival, this proves
+\begin{equation}
+ \PP\{\sigma_2-\sigma\le3\varepsilon s_n,
+                      |(\sigma-t_n)/s_n|\le K\}
+       \le C_K\varepsilon.
+ \label{div:entryq:gap}
+\end{equation}
+The constants are uniform over the initial fixed-cap profiles.
+
+\subsection{Isolation in the actual full crossing row}
+\begin{proof}[Proof of Theorem~\ref{div:entryq:theorem}]
+Consider the event on the envelope space that
+\begin{enumerate}
+\item $|(\sigma-t_n)/s_n|\le K$;
+\item $\sigma_2-\sigma>3\varepsilon s_n$;
+\item every reference reaching $B$ by $H_K$ has $R_i\le\varepsilon s_n$;
+\item $U_\tau\le\sigma+\varepsilon s_n$.
+\end{enumerate}
+The third and fourth conditions have probability tending to one by
+\eqref{div:entryq:residualpayment} and
+\eqref{div:entryq:timecloseness}. On the first condition, the second
+fails with probability at most $C_K\varepsilon$ by
+\eqref{div:entryq:gap}. The limiting tail cost of the first condition
+can be made arbitrarily small by increasing $K$, by
+\eqref{div:entryq:referencecdf}.
+
+If an actual label $i\ne I_*$ has at least $B$ holders at $\tau$,
+then \eqref{div:entryq:envelope} implies
+\[
+ \sigma_{i,B}\le U_\tau\le\sigma+\varepsilon s_n\le H_K.
+\]
+The third condition therefore gives
+$\sigma_{i,L}\le\sigma+2\varepsilon s_n$, contradicting the
+second. Hence every actual label other than $I_*$ is below $B$
+at the full first-$L$ row. Some actual label reaches $L$ in that
+row, so it must be $I_*$, uniquely. This also excludes a rival
+$B$-crossing simultaneous with the target crossing; no small-jump
+assumption was made.
+
+First take $n\to\infty$ for fixed $K,\varepsilon$, then
+$\varepsilon\downarrow0$, then $K\to\infty$. This proves isolation.
+The fine first-time limit, $t_n/a\to C_q$ and $s_n/a\to0$, give
+$\PP(\tau\le\lceil C_*a\rceil)\to1$ for every $C_*>C_q$.
+Lemma~\ref{div:entryq:bulk} gives $D_t\le d$ through the entire
+crossing, with probability tending to one on this horizon. Finally
+$N_I(\tau)^q\le nD_\tau\le nd$ proves the overshoot bound.
+
+All estimates used fixed $q,M$, uniform finite-start scalar bounds,
+and constants independent of the profile. The scalar intensity
+normalization removes any need for convergence of class proportions.
+The same compact/grid arguments apply along every deterministic
+sequence of permitted profiles; a sequence approaching a putative
+worst failure probability would contradict them. This proves the
+stated uniformity.
+
+The auxiliary four-condition event can examine future reference tails.
+It was used only to prove the actual, observable statement
+\eqref{div:entryq:entryisolated}. Any subsequent completion proof
+must restart from that observed state, not condition actual future
+rows on this auxiliary event. No class-weight or moment conclusion
+is required here.
+\end{proof}

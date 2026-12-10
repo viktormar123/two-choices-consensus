@@ -1,0 +1,220 @@
+\section{Polynomial moving energy and fixed-accuracy tracking}
+\label{uc:app:energy}
+\noindent\emph{Purpose. Proves polynomial norm and coordinate control used in the low-norm and positive-mass neighborhoods.}\par
+
+We give the full strengthening of the earlier moving-center argument.
+Fix \(K\ge1,C_H>0\), and a deterministic integer
+\(H\le C_H n/\ell+1\). Initialize the exact centers at the actual counts:
+\[
+ \beta_i(0)=N_i(0),\qquad
+ \beta_i(t+1)=\beta_i(t)+\frac{\beta_i(t)(\beta_i(t)-\overline D_t)}n,\qquad
+ \overline D_t=\frac1n\sum_i\beta_i(t)^2.
+\]
+Assume they are positive, have total \(n\), and are at most \(K\ell\)
+through \(H\). Applications needing another grid value verify that
+extra value too. Put \(A=\left\lceil \ell^{10}\right\rceil\),
+\(\tau_A=\inf\{t:M_t\ge A\}\), and
+\[
+ e_i=N_i-\beta_i,\qquad V=\frac1n\sum_i e_i^2,\qquad
+ B=\frac1n\sum_i\beta_i e_i .
+\]
+
+\begin{aplemma}\label{uc:lem:energy}
+There are fixed \(C_V,C_E<\infty,a_E>0\), uniform over all eligible
+profiles, such that for all sufficiently large \(n\), with the threshold
+depending only on \(K,C_H\),
+\begin{align}
+ \PP\left(\sup_{t\le H}V_{t\wedge\tau_A}>C_V\right)
+ &\le \sqrt2\,n^{-c_*/2}+\frac{256HA^3}{n^2}
+ \le C_E n^{-a_E},\label{uc:eq:energytail}\\
+ |D_{t\wedge\tau_A}-\overline D_{t\wedge\tau_A}|
+ &\le w_n:=2\sqrt{KC_V\ell}+C_V
+ \quad(t\le H)\label{uc:eq:normtube}
+\end{align}
+on the complementary event. For every fixed \(h>0\) and one label
+chosen deterministically from the initial state, for all sufficiently large
+\(n\) with a threshold depending only on \(K,C_H,h\),
+\[
+ \PP(\tau_A>H,\ |N_i(H)-\beta_i(H)|>h\ell)
+ \le C_h n^{-a_h}.
+\]
+The full update entering the global stop is included.
+\end{aplemma}
+\begin{proof}
+\textbf{Exact algebra and the local count estimate.}
+Conservation of the two masses gives
+\[
+ D-\overline D=2B+V,\qquad B^2\le\overline D V,\qquad
+ \overline D\le K\ell,\qquad |B|\le K\ell.
+\]
+For the last inequality, both \(\sum_i\beta_iN_i/n\) and
+\(\sum_i\beta_i^2/n\) lie in \([0,K\ell]\).
+At an old state with \(N_i=j\), the exact focal increment is \(I-E\),
+where, independently,
+\[
+ I\sim{\rm Bin}(n-j,j^2/n^2),\qquad
+ E\sim{\rm Bin}(j,D/n-j^2/n^2).
+\]
+Its mean is \(j(j-D)/n\); its variance \(v_i\) is at most
+\(N_i(N_i+D)/n\), and \(\sum_i v_i\le2D\).
+Consequently
+\begin{align}
+ \delta_i:=\EE[\Delta e_i\mid\Fil_t]
+ &=\frac{(N_i+\beta_i-D)e_i-\beta_i(D-\overline D)}n,\label{uc:eq:edrift}\\
+ \EE[\Delta V\mid\Fil_t]
+ &=\frac2n\sum_i e_i\delta_i
+       +\frac1n\sum_i\delta_i^2+\frac1n\sum_i v_i.\label{uc:eq:vdriftidentity}
+\end{align}
+These use independence of updater outputs, not of label increments.
+
+Let \(J=\left\lceil (K+1)\ell\right\rceil\). Before the global stop, splitting
+\(\sum_iN_ie_i^2\) at \(J\) costs at most \(4A^3\) per high
+coordinate. Using \(-2B^2-BV\le K\ell V\) gives
+\[
+ \frac2n\sum_i e_i\delta_i
+ \le\frac{2(J+2K\ell)V}{n}+\frac{8A^3K_J(t)}{n^2},
+\]
+where \(K_J(t)=|\{i:N_i(t)\ge J\}|\).
+Moreover \(|N_i+\beta_i-D|\le2A\),
+\(V\le2D+2\overline D\le4A\), and
+\((D-\overline D)^2\le(8\overline D+2V)V\), so
+\[
+ \frac1n\sum_i\delta_i^2\le\frac{40A^2V}{n^2},\qquad
+ \frac1n\sum_i v_i\le\frac{4K\ell+4V}{n}.
+\]
+For large \(n\), with \(C_3=6K+10\), this proves
+\begin{equation}\label{uc:eq:energydrift}
+ \EE[\Delta V\mid\Fil_t]
+ \le\frac{C_3\ell V}{n}+\frac{4K\ell}{n}
+                        +\frac{8A^3K_J(t)}{n^2}.
+\end{equation}
+No next-state truncation has been used.
+
+For a uniform local estimate set
+\[
+ C_1=3K+3,\quad C_2=(K+2)(2K+3),\quad
+ G=e^{C_1(C_H+1)},\quad
+ \varepsilon_0=\min\!\left(1,\frac1{8GK(C_H+1)}\right),
+\]
+\[
+ \eta_0=\min(1,\varepsilon_0^2/(16K),\varepsilon_0/2),\quad
+ \sigma=\inf\{t:V_t\ge\eta_0\ell\},\quad
+ R=H\wedge\tau_A\wedge\sigma .
+\]
+Before \(R\), \(|D-\overline D|\le\varepsilon_0\ell\).
+Stop a selected count additionally at its first \(J\)-hit. Its centered
+error drift is at most
+\(C_1\ell|e_i|/n+K\varepsilon_0\ell^2/n\) in absolute value, and its
+variance proxy is at most \(C_2\ell^2/n\).
+Let \(S_i\) be this combined stop and
+\(M_i(t)=\sum_{s<t}\ind_{\{s<S_i\}}
+\bigl(\Delta N_i(s)-\EE[\Delta N_i(s)\mid\Fil_s]\bigr)\).
+Reveal the complete updater outputs successively within each round,
+retaining the population history. Each centered focal contribution
+has absolute value at most one. The stopping indicator and the
+Bernoulli parameters are fixed before the row, so the accumulated
+predictable variance through \(H\) is at most
+\(HC_2\ell^2/n\le C_2(C_H+1)\ell\).
+The sums at round endpoints are \(M_i(t)\).
+Scalar Freedman's inequality \cite{freedman75} applied to both signs
+\cite[Theorem~1.1]{tropp-freedman} gives
+\begin{equation}\label{uc:eq:focalbernstein}
+ \PP\bigl(\max|M_i|>z\bigr)
+ \le2\exp\!\left\{-\frac{z^2}
+ {2[C_2(C_H+1)\ell+z/3]}\right\}.
+\end{equation}
+A whole round need not be bounded by one.
+Centers and errors freeze at the same stop, retaining its entering
+increment. Discrete Gronwall gives
+\[
+ \max|e_i|\le
+ G\{\max|M_i|+K\varepsilon_0(C_H+1)\ell\}.
+\]
+A \(J\)-hit has entering error at least \(\ell\), hence requires
+\(\max|M_i|\ge\ell/(2G)\). Thus every label has local-hit probability
+at most \(\rho_*=2n^{-c_*}\), where
+\begin{equation}\label{uc:eq:cstar}
+ c_*=\frac1{8G^2[C_2(C_H+1)+1/(6G)]}>0.
+\end{equation}
+
+\textbf{Rare local excursions and full-update energy variance.}
+Let \(Z_J\) count labels with a \(J\)-hit by \(R\).
+Linearity and Markov's inequality give
+\[
+ \EE[Z_J]\le n\rho_*,\qquad
+ \PP(Z_J>n\sqrt{\rho_*})\le\sqrt{\rho_*}.
+\]
+Pathwise \(K_J(t)\le Z_J\) for \(t<R\). We insert this only after
+the martingale decomposition, never into a drift conditioned on a
+future event.
+
+Condition on any old pre-\(R\) state. A next count has mean at most
+\(2A\). If \(C_i\) excludes one updater, then
+\(\EE[C_i^2]\le4A^2+2A\le6A^2\).
+Replacing that updater's output from \(i\) to \(j\) changes \(V_{t+1}\)
+by
+\[
+ \frac2n[C_j-C_i-\beta_j(t+1)+\beta_i(t+1)] .
+\]
+The unit-square constants cancel. The other outputs are independent
+of this replacement pair. For each fixed pair,
+\(\EE[(C_i-C_j)^2]\le24A^2\) and
+\(|\beta_i(t+1)-\beta_j(t+1)|\le2A\), so the bracket's second moment
+is at most \(56A^2\).
+The replacement pair differs with probability at most \(2D/n\le2A/n\):
+at least one copy must depart from the updater's original label.
+Efron--Stein \cite{es81} therefore gives
+\begin{equation}\label{uc:eq:fullvariance}
+ \Var(V_{t+1}\mid\Fil_t)
+ \le\frac12 n\,\frac4{n^2}\,56A^2\,\frac{2A}{n}
+ \le\frac{256A^3}{n^2}.
+\end{equation}
+All next counts are untruncated, including arbitrarily large crossing
+overshoots.
+
+\textbf{Energy martingale and removal of the energy stop.}
+Define
+\[
+ W_t=\sum_{s<t}\ind_{\{s<R\}}
+             [V_{s+1}-\EE[V_{s+1}\mid\Fil_s]].
+\]
+Its predictable variance is at most \(256HA^3/n^2\).
+The weak maximal inequality for \(W_t^2\) gives
+\(\PP(\max_{t\le H}|W_t|>1)\le256HA^3/n^2\).
+On this good event and \(\{Z_J\le n\sqrt{\rho_*}\}\), the exact
+stopped decomposition, \eqref{uc:eq:energydrift}, and Gronwall imply
+\begin{align*}
+ \sup_{t\le H}V_{t\wedge R}
+ &\le e^{C_3\ell H/n}
+       \left[1+H\left(\frac{4K\ell}{n}
+                            +\frac{8A^3\sqrt{\rho_*}}n\right)\right]\\
+ &\le C_V:=e^{C_3(C_H+1)}[2+4K(C_H+1)]
+\end{align*}
+eventually, since \(A^3\sqrt{\rho_*}/\ell\to0\).
+As \(C_V<\eta_0\ell\) eventually, \(\sigma\) cannot occur by
+\(H\wedge\tau_A\), even simultaneously with that stop. This proves
+\eqref{uc:eq:energytail}. The identity \(D-\overline D=2B+V\) proves
+\eqref{uc:eq:normtube} at the same stopped time. Permissible constants are
+\[
+ a_E=\min(c_*/2,1/2),\qquad
+ C_E=\sqrt2+2048(C_H+1).
+\]
+
+\textbf{One initially selected coordinate.}
+Keep the original energy and local stops when applying
+\eqref{uc:eq:focalbernstein}; it is an unconditional stopped inequality.
+Put \(h_1=\min(h,1)\), \(z=h_1\ell/(4G)\). Its exceptional probability
+is at most \(2n^{-q_h}\), with
+\[
+ q_h=\frac{h_1^2}{32G^2[C_2(C_H+1)+h_1/(12G)]}.
+\]
+On the energy-good event the accumulated environmental forcing is at
+most \(GK(C_H+1)w_n=O(\sqrt\ell)\), eventually below
+\(h_1\ell/4\). Gronwall then gives error at most \(h_1\ell/2\).
+This is smaller than the gap \(\ell\) to the local boundary, so that
+boundary cannot have been reached. On \(\{\tau_A>H\}\) the estimate
+therefore holds at \(H\). Add the energy exception once:
+\(a_h=\min(q_h,a_E)\), \(C_h=2+C_E\) suffice. This is a fixed-\(h\)
+estimate for one label, not simultaneous tracking of all labels.
+\end{proof}
+

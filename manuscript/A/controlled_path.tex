@@ -1,0 +1,305 @@
+\section{A common deterministic control}\label{q2:controlsection}
+This section supplies the compact-profile control used for two choices here
+and for higher fixed sample counts in Appendix~\ref{app:fixed}.
+Its quadratic formulas are stated explicitly at the end.
+
+Fix an integer $q\ge2$, write $m=q-1$, and let $\nu$ be a compactly
+supported probability measure on $[0,\infty)$ with
+$a=\sup\operatorname{supp}\nu>0$. The measure is weighted by holders, not opinions;
+an atom at zero is allowed. Set
+\[
+ \begin{gathered}
+ J_q=\frac{\pi}{q\sin(\pi/q)},\qquad
+ E=(mJ_q)^{-q},\qquad C_q=m^mJ_q^q,\\
+ H_d(z,p)=z^q(e^p-1)+dz(e^{-p}-1),\qquad
+ L_d(z,w)=\sup_{p\in\mathbb R}\{pw-H_d(z,p)\}.
+ \end{gathered}
+\]
+Here $H_d$ is defined for $d,z\ge0$; along the controlled paths both
+will be strictly positive. An action means the integral of $L_d$.
+
+\subsection*{Natural characteristics}
+
+For $0\le h<a^{-m}$ define
+\begin{equation}\label{sc:clock}
+ F(h)=\int(1-h\xi^m)^{-1/m}\nu(d\xi),\qquad
+ u(h)=\frac1m\int_0^h F(s)^m\,ds,\qquad
+ u_* = \lim_{h\uparrow a^{-m}}u(h).
+\end{equation}
+On every compact subinterval the denominators are uniformly positive,
+so differentiation under the integral is valid. Since $F\ge1$,
+$u'\ge1/m$, and $u$ has a smooth inverse $h(u)$ on $[0,u_*)$.
+With $h=h(u)$ put
+\begin{equation}\label{sc:characteristics}
+ w_\xi=\frac1{F(h)(1-h\xi^m)^{1/m}},\qquad
+ x_\xi=\xi w_\xi,\qquad d=\frac{mF'(h)}{F(h)^q},\qquad x=x_a.
+\end{equation}
+The measure $w_\xi\nu(d\xi)$ is a probability measure; its atom at
+zero has mass $\nu(\{0\})/F(h)$, although $x_0=0$. Direct
+differentiation, using $h'=m/F^m$, gives
+\begin{equation}\label{sc:natural}
+ \begin{gathered}
+ d=\int x_\xi^m w_\xi\nu(d\xi),\qquad
+ w_\xi'=w_\xi(x_\xi^m-d),\qquad x_\xi'=x_\xi(x_\xi^m-d),\\
+ x'=x(x^m-d),\qquad 0<d\le x^m,\qquad x\ge a.
+ \end{gathered}
+\end{equation}
+For the norm identity, differentiate $F$ under its integral; the
+derivative integrand is $\xi^m(1-h\xi^m)^{-1-1/m}/m$.
+The logarithmic derivative of the positive $w_\xi$ is $x_\xi^m-d$;
+at $\xi=0$ this is also immediate from $w_0=1/F$. No logarithm of
+$x_0$ is taken. Monotonicity of $\xi(1-h\xi^m)^{-1/m}$ gives
+$x_\xi\le x$, hence the last inequalities in \eqref{sc:natural}.
+Strict positivity of $d$ follows from positive mass away from zero.
+All these coefficients and their time derivatives are bounded on each
+compact interval before $u_*$.
+
+Write $\pi_a=\nu(\{a\})$ and $s=1-ha^m$. Dominated convergence gives
+\begin{equation}\label{sc:edge}
+ s^{1/m}F(h)=\int\left(\frac{s}{1-h\xi^m}\right)^{1/m}\nu(d\xi)
+       \longrightarrow\pi_a.
+\end{equation}
+If $\pi_a>0$, then $F(h)^m\ge\pi_a^m/(1-ha^m)$, so $u_*=\infty$
+and $x(u)\to a/\pi_a$. If $\pi_a=0$, then $x(u)\to\infty$ at
+$u_*$, which may be finite or infinite. In particular, changing variables
+in the following integral yields
+\begin{equation}\label{sc:endpoint-integral}
+ \int_{u_0}^{u}m x(r)^m\,dr
+   =\log\frac{1-h(u_0)a^m}{1-h(u)a^m}.
+\end{equation}
+Its right side diverges as $u\uparrow u_*$ if that endpoint is finite.
+
+\subsection*{Strict time and action bounds}
+
+Let $c=ma^m$, $R=E/c$, and define
+\begin{equation}\label{sc:bounds}
+ \begin{aligned}
+ t_q(a)&=\int_0^R\frac{dv}{v^q+E}
+          +\int_R^\infty\frac{dv}{v^q+cv},\\
+ I_q(a)&=\int_0^R\left[\log\left(1+\frac E{v^q}\right)
+                         -\frac E{v^q+E}\right]dv.
+ \end{aligned}
+\end{equation}
+
+\begin{aptheorem}[Controlled growth]\label{sc:control}
+There is a strictly increasing path $z$, with $z(0)=a$, whose explosion
+time satisfies
+\[
+ 0<\tau_z\le t_q(a)<C_q,\qquad
+ \tau_z<u_*\quad\hbox{if }u_*<\infty.
+\]
+Every finite prefix of this same path has a unique bounded continuous
+nonnegative maximizing momentum and satisfies
+\[
+ 0\le\int_0^t L_{d(u)}(z(u),z'(u))\,du\le I_q(a)<1,
+ \qquad 0\le t<\tau_z.
+\]
+\end{aptheorem}
+
+\begin{proof}
+Put $\mathcal X(x,v)=(x+v)^q-x^q-v^q$ and
+$\mathcal B(u,v)=\mathcal X(x(u),v)-d(u)v$. Define
+\begin{equation}\label{sc:control-ode}
+ v'=v^q+\max\{E,\mathcal B(u,v)\},\qquad v(0)=0,\qquad z=x+v.
+\end{equation}
+The field is continuous in time and locally Lipschitz in $v$ before
+$u_*$. Its solution is nonnegative and strictly increasing, as is $z$.
+The integer binomial expansion and \eqref{sc:natural} give
+\begin{equation}\label{sc:cross}
+ \mathcal B(u,v)\ge(qx^m-d)v\ge m x^m v\ge cv.
+\end{equation}
+The autonomous comparison $y'=y^q+\max\{E,cy\}$, $y(0)=0$, explodes
+at the time $t_q(a)$ in \eqref{sc:bounds}. Its time is strictly less
+than the pure-birth comparison time, because $cv>E$ for $v>R$:
+\[
+ t_q(a)<\int_0^\infty\frac{dv}{v^q+E}
+       =J_qE^{-m/q}=C_q.
+\]
+Here the normalization follows from
+$\int_0^\infty(1+t^q)^{-1}dt
+=q^{-1}\int_0^\infty s^{1/q-1}(1+s)^{-1}ds=J_q$.
+
+We must also exclude a finite natural endpoint occurring first.
+Suppose $u_*<\infty$ and $v$ remains finite at every earlier time.
+For $u\ge u_0>0$ write $r=v/x>0$. From
+$v'\ge(x+v)^q-x^q-dv$ and $x'/x=x^m-d$,
+\[
+ r'\ge x^m[(1+r)^q-1-r]\ge m x^m r(1+r),\qquad
+ \frac d{du}\log\frac r{1+r}\ge m x^m.
+\]
+The second binomial inequality uses the linear coefficient $m$ and
+the quadratic coefficient $q(q-1)/2\ge m$. Equation
+\eqref{sc:endpoint-integral} forces the negative logarithm to become
+positive before $u_*$, a contradiction. Thus the controlled solution
+ends strictly before a finite $u_*$; local continuation there implies
+explosion, since the natural coefficients are still bounded. If
+$u_*=\infty$, comparison with $y$ forces finite explosion. In either
+case that comparison gives $\tau_z\le t_q(a)$; local existence gives
+$\tau_z>0$.
+
+The velocity excess is
+$z'-(z^q-dz)=\max\{E,\mathcal B\}-\mathcal B\ge0$.
+For $z,d>0$, $\partial_pH_d=z^qe^p-dze^{-p}$ is strictly increasing
+from $-\infty$ to $+\infty$. Hence the maximizing momentum is unique,
+nonnegative, and given by
+\begin{equation}\label{sc:momentum}
+ p=\log\frac{z'+\sqrt{(z')^2+4dz^{q+1}}}{2z^q}.
+\end{equation}
+It is continuous and bounded on every finite prefix, including its
+initial point: $z(0)=a>0$, even though $v(0)=0$.
+For $p\ge0$, convexity and $\mathcal X\ge dv$ give
+\begin{align}\label{sc:hamiltonian}
+ H_d(x+v,p)-p x'-H_0(v,p)
+  ={}&x^q(e^p-1-p)+dx(e^{-p}-1+p)\notag\\
+     &+\mathcal X(x,v)(e^p-1)+dv(e^{-p}-1)\ge0,
+\end{align}
+using $1-e^{-p}\le e^p-1$ for the last pair.
+
+Off the active set $\{\mathcal B<E\}$ the momentum is zero and so
+is the action density. At active times $u>0$, $v'=v^q+E$ and
+\eqref{sc:hamiltonian} implies
+\[
+ L_d(z,z')\le\sup_{\theta\in\mathbb R}
+       \{\theta(v^q+E)-v^q(e^\theta-1)\}
+    =(v^q+E)\log(1+E/v^q)-E.
+\]
+By \eqref{sc:cross}, the active set has $v<R$. Since $v$ is strictly
+increasing, changing variables there with $du=dv/(v^q+E)$ bounds the
+action of any prefix by $I_q(a)$: its image is merely a measurable
+subset of $(0,R)$, and the integrand is nonnegative. No connectedness
+of the active set is assumed.
+
+Indeed $f(s)=\log(1+s)-s/(1+s)$ has $f(0)=0$ and
+$f'(s)=s/(1+s)^2>0$ for $s>0$. The integrand $f(E/v^q)$ is
+$O(1+|\log v|)$ at zero and $O(v^{-2q})$ at infinity.
+Integration by parts gives
+\[
+ \int_0^\infty\log(1+E/v^q)\,dv=qJ_qE^{1/q},\qquad
+ \int_0^\infty\frac E{v^q+E}\,dv=J_qE^{1/q},
+\]
+since $v\log(1+E/v^q)$ vanishes at both endpoints for $q>1$.
+Thus the full action comparison integral is
+$mJ_qE^{1/q}=1$, and its positive tail beyond finite $R$ proves
+$I_q(a)<1$. The change of variables can first start at positive time
+and then approach zero: the comparison is integrable and the actual
+momentum is bounded there. Finally $L_d\ge0$ by testing $p=0$.
+\end{proof}
+
+\subsection*{Stability of a bounded prefix}
+
+Choose $\tau_z<U<\min\{u_*,C_q\}$; the preceding strict inequalities
+allow this also when $u_*=\infty$. For a fixed $K>a$, let $t_K$ be
+the first time $z=K$, and let $p_K$ be its momentum on $[0,t_K]$.
+Then $t_K<\tau_z<U$ and $t_K\uparrow\tau_z$ as $K\to\infty$.
+
+\begin{aplemma}[Prefix stability]\label{sc:stability}
+Fix $K>a$ and $I_q(a)<\rho<1$. For every continuous coefficient
+$\widetilde d$ sufficiently close to $d$ uniformly on $[0,t_K]$,
+and $\widetilde a$ sufficiently close to $a$, the solution
+\[
+ \widetilde z'=\widetilde z^q e^{p_K}
+                   -\widetilde d\,\widetilde z e^{-p_K},\qquad
+ \widetilde z(0)=\widetilde a
+\]
+exists throughout $[0,t_K]$ and stays at least $a/2$.
+As $|\widetilde a-a|+\|\widetilde d-d\|_\infty\to0$, it converges
+uniformly to $z$, its endpoint is $K+o(1)$, and
+\[
+ \int_0^{t_K}L_{\widetilde d(u)}
+           (\widetilde z(u),\widetilde z'(u))\,du<\rho.
+\]
+The tolerance may depend on $K$. In particular these conclusions hold
+for $\widetilde d=d$ and $\widetilde a=a-\delta$ as $\delta\downarrow0$.
+\end{aplemma}
+
+\begin{proof}
+The natural $d$ has a positive minimum on this interval, so sufficiently
+small perturbations remain positive. Let $\tau_{\rm ex}$ be the perturbed
+solution's first exit from $[a/2,K+1]$. On this compact interval the tilted
+field is uniformly Lipschitz in its state; its coefficient error is
+bounded by a constant times $\|\widetilde d-d\|_\infty$.
+Gronwall's inequality therefore gives, through any proposed exit,
+\[
+ \sup_{u\le t_K\wedge\tau_{\rm ex}}|\widetilde z(u)-z(u)|
+       \le C_K\bigl(|\widetilde a-a|
+                         +\|\widetilde d-d\|_\infty\bigr).
+\]
+Choose this bound below $\min\{a/4,1/2\}$. Since $z\in[a,K]$, the
+perturbed path is still in $[3a/4,K+1/2]$ at that exit, a contradiction.
+Local continuation proves existence on the full interval and the stated
+convergence. The same equation gives uniform convergence of velocities.
+
+With $\widetilde d$ used consistently in the velocity and action,
+$p_K$ remains the exact maximizing momentum. The action is consequently
+the integral of
+$p_K\widetilde z'-H_{\widetilde d}(\widetilde z,p_K)$.
+All its arguments range over a fixed compact set, so uniform convergence
+implies convergence of the action to that of the original prefix,
+which is at most $I_q(a)<\rho$.
+\end{proof}
+
+\subsection*{The quadratic specialization and its separate algebra}
+
+\begin{aplemma}[Exact quadratic constants]\label{sc:quadratic}\label{q2:controlled}
+For $q=2$, let $\kappa=\pi^2/4$. Then $m=1$, $E=1/\kappa$,
+$C_2=\kappa$. Write $b=a$ for the support top, as in the quadratic
+applications below. The common construction is
+\[
+ F(r)=\int\frac{\nu(d\xi)}{1-r\xi},\quad
+ u(r)=\int\phi_r(\xi)\nu(d\xi),\quad
+ \phi_r(\xi)=\begin{cases}-\log(1-r\xi)/\xi,&\xi>0,\\r,&\xi=0,
+ \end{cases}
+\]
+\begin{equation}\label{gs:cp:control}
+ x_\xi=\frac{\xi}{F(r)(1-r\xi)},\quad d=\frac{F'(r)}{F(r)^2},
+ \qquad v'=v^2+\max\{E,(2x-d)v\},\quad v(0)=0,\quad z=x+v.
+\end{equation}
+Here $r=r(u)$ is the inverse clock. In particular,
+\begin{align}
+ t(b):=t_2(b)&=\frac1{\sqrt E}\arctan\frac{\sqrt E}{b}
+          +\frac1b\log(1+b^2/E)<\kappa,\label{gs:cp:clock}\\
+ I_*(b):=I_2(b)&=\int_0^{E/b}
+       \left[\log(1+E/v^2)-\frac E{v^2+E}\right]dv<1.
+       \label{gs:cp:actiongap}
+\end{align}
+The explosion, finite-endpoint, momentum, action, and stability conclusions
+above hold with these constants.
+\end{aplemma}
+\begin{proof}
+Substitute $m=1$ and $J_2=\pi/2$. The clock follows by integrating
+$(1-r\xi)^{-1}$, including its continuous value at $\xi=0$.
+The time formula evaluates the two integrals in \eqref{sc:bounds}
+using the arctangent primitive and
+$1/[v(v+a)]=[1/v-1/(v+a)]/a$. Their strict comparison with
+$C_2$ was already proved; the action formula is the same specialization.
+\end{proof}
+
+\begin{aplemma}[A weaker quadratic algebraic premise]\label{sc:q2algebra}
+For $q=2$ and every $x,d,v,p\ge0$ with $d\le2x$,
+\[
+ H_d(x+v,p)-p x(x-d)-H_0(v,p)\ge0.
+\]
+\end{aplemma}
+\begin{proof}
+The left side is
+\[
+ x^2(e^p-1-p)+dx(e^{-p}-1+p)
+       +2xv(e^p-1)+dv(e^{-p}-1).
+\]
+Convexity makes the first pair nonnegative. The last pair is
+nonnegative because $2x\ge d$ and $1-e^{-p}\le e^p-1$.
+This argument includes zero variables.
+\end{proof}
+
+\begin{apremark}[Scope and strict targets]\label{sc:scope}
+The full quadratic path uses $d\le x$, the specialization of
+$d\le x^{q-1}$; the weaker algebraic premise $d\le2x$ does not
+imply its monotonicity or time bounds. Under perturbation, $K+o(1)$
+need not be at least $K$: to cross a prescribed target, first choose
+a strictly larger fixed prefix radius. Every interval $[a-\delta,a]$
+has positive $\nu$-mass for $\delta>0$, but this is only a support
+fact. No uniform positive time or action gap as $a\downarrow0$ is
+asserted. These deterministic statements alone neither count successful
+population labels, track the actual norm, nor yield a consensus,
+confidence, or moment bound.
+\end{apremark}

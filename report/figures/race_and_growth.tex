@@ -1,0 +1,18 @@
+% Real population and independent comparison, both on the time scale n/log n.
+\begin{figure}[!htb]
+\centering
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\parbox[c][3.7cm][c]{\linewidth}{\centering
+\input{figures/candidates/race_plot.tex}}
+\caption{Group sizes in one run at $n=2^{20}$.}
+\end{subfigure}\hfill
+\begin{subfigure}[t]{0.48\textwidth}
+\centering
+\parbox[c][3.7cm][c]{\linewidth}{\centering
+\input{figures/candidates/balance_plot.tex}}
+\caption{First explosion among $n$ pure birth processes.}
+\end{subfigure}
+\caption{The race between opinions and the origin of the constant $\pi^2/4$. Panel (a) shows one run from the all-distinct start at $n=2^{20}$, with the vertical axis truncated at $10^4$ holders. The winner (orange) reaches $n$ holders at $T\approx2.19\cdot n/\log n$, the 30 other opinions with the largest peak sizes (blue) remain below 250 holders, and the gray band extends from 1 holder up to the size of the 100th-largest group at each time. Panel (b) plots $1-(1-\Prob(S\le c/\log n))^n$ for three values of $n$, where $S$ is the explosion time of Section~\ref{sec:lower}. This is the probability that at least one of $n$ independent pure birth processes from one holder, with rate $j^2/n$, has exploded by time $c\cdot n/\log n$. It reaches $1/2$ at $c\approx2.08$, $2.33$ and $2.42$, which approach $\pi^2/4\approx2.47$ (vertical line).}
+\label{fig:race}
+\end{figure}

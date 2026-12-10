@@ -1,0 +1,141 @@
+\section{Sharp finite scalar estimates}
+\label{sc:section}
+
+The scalar power-birth transform and its coefficient \(C_q=b^bJ_q^q\)
+come from the classical explosion calculation
+\cite{we}. We give the finite estimates needed here because
+a finite target, a growing starting count, and retained synchronous
+losses require separate control. Nothing in this section asserts
+independence of actual opinion paths.
+
+Let \((E_v)_{v\ge1}\) be independent exponential variables of mean one.
+For integers \(1\le j<A\), define
+\begin{equation}
+ S_{j,A}=\sum_{v=j}^{A-1}\frac{E_v}{v^q},\qquad
+ F_{j,A}(u)=\PP(S_{j,A}\le u),\qquad
+ I_q(t)=\left(\frac{C_q}{t}\right)^{1/b}.
+ \label{sc:definitions}
+\end{equation}
+These are dimensionless scalar holding times. Multiplying \(S_{j,A}\)
+by \(N\) gives the hitting time of \(A\) for the finite pure-birth
+chain with rates \(v^q/N\). Population comparisons use this finite hitting event. The infinite
+sum below supplies only a scalar lower bound.
+
+\subsection{A logarithmic lower tail, uniformly in the starting count}
+
+\begin{aplemma}[Finite-target logarithmic tail]
+\label{sc:log-tail}
+Let \(M_n\ge1\) be a prescribed integer sequence with \(M_n=o(\ell)\).
+For every fixed \(0<t_-<t_+<\infty\),
+\begin{equation}
+ \sup_{\substack{1\le j\le M_n\\t_-\le t\le t_+}}
+ \left|\frac1\ell\log F_{j,A}(t/\ell^b)+I_q(t)\right|
+ \longrightarrow0 .
+ \label{sc:log-tail-uniform}
+\end{equation}
+The supremum over \(j\) is over integers. No prefactor or derivative
+asymptotic is asserted.
+\end{aplemma}
+
+\begin{proof}
+We first work at a fixed positive \(t\), retaining uniformity in \(j\).
+
+\paragraph{Finite Chernoff upper bound.}
+Since \(M_n<A\) eventually, apply Lemma~\ref{lb:laplace} with
+\(L=A\), \(m=j\), \(u=t/\ell^b\) and
+\(s=\xi\ell^q\), where \(\xi=(J_q/t)^{q/b}\).
+The sum \(S_{q,j,A}\) there is \(S_{j,A}\) here, and
+\(su-qJ_qs^{1/q}=-\ell I_q(t)\), so
+\[
+ \log F_{j,A}(t/\ell^b)
+ \le-\ell I_q(t)+\log(1+s)+q+\frac{s}{bA^b}+P_j(s).
+\]
+Since \(A=\lceil\ell^4\rceil\), the error excluding \(P_j(s)\) is
+\(O_{q,t}(\log\ell+\ell^{4-3q})=o(\ell)\).
+Writing \(x_n=M_n/\ell\to0\), the bound~\eqref{lb:prefix} gives
+\[
+ \sup_{j\le M_n}\frac{P_j(s)}\ell
+ \le qx_n\bigl[1+\log(1+\xi^{1/q}/x_n)\bigr]\longrightarrow0.
+\]
+Consequently \(\ell^{-1}\log F_{j,A}(t/\ell^b)\le-I_q(t)+o(1)\)
+uniformly over all permitted starts.
+
+\paragraph{The classical matching lower bound.}
+Let \(S_\infty=\sum_{v\ge1}E_v/v^q\), which is finite almost surely
+because its expectation is finite. The same decreasing integral
+comparison gives
+\[
+ \log\E e^{-sS_\infty}
+   =-qJ_qs^{1/q}+O_q(\log(1+s))\qquad(s\to\infty).
+\]
+De Bruijn's exponential Tauberian theorem
+\cite[\S4.12.5]{bgt87}, in the form of
+\cite[Theorem~1.1]{voss}, applies with
+\(\alpha=1/q\), \(\beta=1/b\) and transform coefficient
+\(r=-qJ_q\). Its coefficient identity
+\(\lvert\alpha r\rvert^{1/\alpha}
+ =\lvert\beta d\rvert^{1/\beta}\) gives
+\[
+ \lim_{u\downarrow0}u^{1/b}\log\PP(S_\infty\le u)
+     =d=-bJ_q^{q/b}.
+\]
+Under the common exponential construction,
+\(S_{j,A}\le S_{1,A}\le S_\infty\), so
+\[
+ F_{j,A}(t/\ell^b)\ge\PP(S_\infty\le t/\ell^b)
+       =\exp\{[-I_q(t)+o(1)]\ell\}.
+\]
+The right side is independent of \(j\). Together with the finite
+Chernoff upper bound, it proves the asserted fixed-time limit
+uniformly over all permitted starts.
+
+\paragraph{Uniformity in time.}
+For every \(j\), \(\log F_{j,A}(t/\ell^b)\) is increasing in \(t\),
+while \(I_q\) is continuous on \([t_-,t_+]\).
+Choose a finite mesh whose adjacent \(I_q\) values differ by less
+than a prescribed \(\eta>0\).
+The already proved uniform-in-\(j\) limit at its finitely many
+endpoints, followed by monotonicity between endpoints, bounds the
+supremum in \eqref{sc:log-tail-uniform} by \(2\eta\) eventually.
+Let \(\eta\downarrow0\).
+\end{proof}
+
+In particular, a deterministic perturbation \(t_n\to t>0\), such as
+integer deadline rounding or a clock factor tending to one, is allowed
+in Lemma~\ref{sc:log-tail}. This precision locates a leading coefficient.
+It is not a relative CDF or a fine fluctuation estimate.
+
+\subsection{The loss estimate needed for the main theorem}
+
+\begin{aplemma}[Leading-scale success with departures]\label{sc:leading-loss}
+Let \(d=d_n\ge1\) be a prescribed deterministic sequence with
+\(d_n=o(\ell^b)\). For the exact kernel \(K_{d_n,A}\) in
+\eqref{se:scalar-row}, write \(p_H\) for its probability of hitting
+\(A\) from one by row \(H\). For every fixed \(0<c_-<c_+<\infty\),
+uniformly over integer deadlines \(c_-a_n\le H\le c_+a_n\),
+\[
+ \log p_H\ge-\ell I_q(H/a_n)-o(\ell).
+\]
+The kernel is legal for all sufficiently large \(n\). The remainder
+may depend on the prescribed sequence \(d_n\).
+\end{aplemma}
+\begin{proof}
+Here \(A=\lceil\ell^4\rceil\) and \(q\) is fixed. Eventually
+\(d_n\le A^b\), \(n\ge16(A+1)^{q+1}\), and \(H\ge A\),
+so Lemma~\ref{uc:lem:scalar} applies with \(a=A\). Its finite CDF
+\(G_{q,A}\) is exactly \(F_{1,A}\), giving
+\[
+ p_H\ge(1-2A^3/n)\exp\{-bJ_b d_n^{1/b}\}
+                F_{1,A}((H-A+1)/N).
+\]
+The logarithm of the prefactor tends to zero, and
+\(d_n^{1/b}=o(\ell)\).
+The shifted deadline has scaled time
+\(H/a_n-(A-1)/a_n\), uniformly differing from \(H/a_n\)
+by \(o(1)\). Lemma~\ref{sc:log-tail} on a slightly larger compact
+positive interval, and continuity of \(I_q\), finish the proof.
+\end{proof}
+
+This leading logarithmic bound is enough for the main consensus-time
+argument. The stronger relative comparison used by the later refined
+results is proved in Section~\ref{sc:relative-section}.
