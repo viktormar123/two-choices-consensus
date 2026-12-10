@@ -741,12 +741,7 @@ Theorems~\ref{thm:main} and~\ref{thm:lower}, Corollaries~\ref{cor:seed} and~\ref
 \section{Use of AI}
 \label{sec:ai}
 
-The proofs were developed jointly by me and AI systems (ChatGPT Astra~6.2,
-Claude Opus~5.5 and Gemini~4 Neon). I proposed approaches and proof steps and
-used AI for literature search, for developing and simplifying arguments, for the simulation
-code and for drafting. AI systems drafted most of the text. I read all of it, directed the revisions and rewrote passages in my own wording. AI reviewers also checked the arguments, and AI systems wrote the Lean proofs described in Appendix~\ref{app:lean}. Simulations check the scale and
-finite-$n$ behavior, not the asymptotic constant. I have reviewed all proofs and all text in
-this report.
+I developed the proofs mainly with ChatGPT. I proposed approaches and proof steps and used ChatGPT to develop and simplify the arguments. I also used AI to search the literature. Claude wrote the simulation code and drafted most of the text. I read all of it, directed the revisions and rewrote passages in my own wording. Claude wrote the Lean proofs described in Appendix~\ref{app:lean}. I reviewed all proofs. I worked through the lower bound and parts of the upper bound by hand. I also used AI reviewers to check the arguments. Appendix~\ref{app:ai} gives details.
 
 \clearpage
 \bibliographystyle{plainnat}
@@ -1190,5 +1185,14 @@ theorem ReportFacts.qlower \{q : \(\mathbb{N}\)\} [NeZero q] (hq : 2 \(\le\) q) 
       atTop (\(\mathcal{N}\) 0)
 \end{Verbatim}
 The command \texttt{\#print axioms} reports that both theorems depend only on Lean's standard axioms \texttt{propext}, \texttt{Classical.choice} and \texttt{Quot.sound}.
+
+\section{Use of AI in detail}
+\label{app:ai}
+
+\paragraph{Choice of problem.} I wanted a consensus problem on a network, close to the trust and network questions of my lab but without trust values. In the first two days (September 30 and October 1), Claude wrote simulators for trust attacks, gossip and 3-Majority and scanned recent arXiv papers. I considered 3-Majority, with D\'ej\`a~Vu as a backup for an implementation project, and chose 2-Choices. It is a simple model with very recent work, including \citet{darchivio2026density}.
+
+\paragraph{Proofs.} I used ChatGPT mainly for the proofs, first Astra~6.0 and later Astra~6.2. I suggested the methods, mostly from the course and the textbook: Chernoff bounds and other concentration inequalities, Markov chains, coupling and martingales. I also chose the order of the results. I first asked for the bounds under extra assumptions and then asked how far they generalize, which led to the seed and diversity results of Section~\ref{sec:corollaries}. After Michael's feedback to be ambitious, I proposed the extension to the $q$-sample rule.  Early on I suggested proof steps. In the final weeks I mainly asked ChatGPT to simplify the proofs. For example, I asked whether we needed a particular function or could remove a variable or a repeated step.
+
+\paragraph{Code, Lean and review.} Claude (Opus~5.5) wrote the simulation code, all of the Lean code and most of the drafted text. I decided to formalize the results in Lean after seeing recent formalizations of classical results, as an extra check that the proofs are correct. The simulations are another check, against a finite-$n$ prediction computed separately (Section~\ref{sec:experiments}). Gemini (4~Neon) reviewed the report section by section. Meta's Muse Spark gave a full technical review. I also asked Google's Deep Review for feedback on the paper. I kept the prompts and responses by date and can provide them on request.
 
 \end{document}
